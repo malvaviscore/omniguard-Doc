@@ -1,0 +1,25 @@
+{{>cabecera}}
+<section class="titular">
+  <div class="ancho angosto">
+    <p class="sobre">Licencia</p>
+    {{#invalido}}<h1>Enlace <em>no disponible</em></h1>
+    <p class="bajada">El enlace no es válido o venció.</p>
+    <p>Si necesita enviar su archivo, responda el correo que recibió.</p>{{/invalido}}
+    {{#numero}}<h1>Adjunte su archivo <em>.req</em></h1>
+    <p class="bajada">Solicitud <strong>{{numero}}</strong></p>
+    {{#aviso}}<p class="alerta" role="alert">{{aviso}}</p>{{/aviso}}
+    {{#recibido}}<p role="status"><strong>Recibimos su archivo.</strong> Le enviaremos la licencia por correo. Si se equivocó de archivo, puede enviar otro.</p>{{/recibido}}
+    {{#completo}}<p role="status">Ya tenemos su archivo; no hace falta enviarlo otra vez.</p>{{/completo}}{{/numero}}
+    {{#abierto}}<ol>
+      <li>En OmniGuard, en el servidor, vaya a Configuración, Licencia.</li>
+      <li>Pulse «Generar solicitud (.req)» para descargar el archivo.</li>
+      <li>Elíjalo aquí y envíelo.</li>
+    </ol>
+    <form method="post" action="{{accion}}" enctype="multipart/form-data">
+      <div class="campo"><label for="req">Archivo de solicitud .req</label><input id="req" name="req" type="file" accept=".req" required aria-describedby="ayuda-req">
+      <p class="nota" id="ayuda-req">Máximo 64 KB.</p></div>
+      <p><button class="boton" type="submit">Enviar archivo</button></p>
+    </form>{{/abierto}}
+  </div>
+</section>
+{{>pie}}

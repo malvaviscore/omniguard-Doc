@@ -1,0 +1,119 @@
+placa;ref;valor;descripcion;footprint_kicad;fabricante;mpn;lcsc;cant;usd_unit;dnp;cara;x;y;rot;grupo;notas
+P;U1;ESP32-WROVER-E-N8R8;Modulo MCU ESP32 8MB flash 8MB PSRAM;epsilon1:ESP32-WROVER-E;Espressif;ESP32-WROVER-E-N8R8;;1;4.20;;top;11.0;16.6;0;MCU;Antena hacia y=0, GPIO16/17 reservados PSRAM
+P;C1;10uF;Desacople 3V3 U1;Capacitor_SMD:C_0805_2012Metric;Samsung;CL21A106KAYNNNE;;1;0.01;;top;;;;MCU;
+P;C2;100nF;Desacople U1;Capacitor_SMD:C_0402_1005Metric;Samsung;CL05B104KO5NNNC;;1;0.002;;top;;;;MCU;
+P;R5;10k;Pull-up EN;Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF1002TCE;;1;0.001;;top;;;;MCU;
+P;C13;1uF;RC de EN;Capacitor_SMD:C_0402_1005Metric;Samsung;CL05A105KA5NQNC;;1;0.003;;top;;;;MCU;
+P;R21;10k;Pull-up GPIO0 BTN_FUNC;Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF1002TCE;;1;0.001;;top;;;;MCU;
+P;R22;100k;Pull-down GPIO2 AMP_SD;Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF1003TCE;;1;0.001;;top;;;;MCU;
+P;R23;10k;Pull-up GPIO4 W5500_INT;Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF1002TCE;;1;0.001;;top;;;;MCU;
+P;R24;10k;Pull-up GPIO5 CS_W5500;Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF1002TCE;;1;0.001;;top;;;;MCU;
+P;R25;10k;Pull-up GPIO13 NFC_IRQ;Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF1002TCE;;1;0.001;;top;;;;MCU;
+P;R26;10k;Pull-up GPIO15 SPI_CS_NFC;Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF1002TCE;;1;0.001;;top;;;;MCU;
+P;R27;4.7k;Pull-up I2C SDA;Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF4701TCE;;1;0.001;;top;;;;MCU;
+P;R28;4.7k;Pull-up I2C SCL;Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF4701TCE;;1;0.001;;top;;;;MCU;
+P;R29;10k;Pull-up GPIO33 BTN_CALL;Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF1002TCE;;1;0.001;;top;;;;MCU;
+P;C29;100nF;Antirrebote BTN_CALL;Capacitor_SMD:C_0402_1005Metric;Samsung;CL05B104KO5NNNC;;1;0.002;;top;;;;MCU;
+P;R30;10k;Pull-up GPIO39 TAMPER;Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF1002TCE;;1;0.001;;top;;;;MCU;
+P;R31;100k;Pull-down GPIO32 I2S_DIN;Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF1003TCE;;1;0.001;;top;;;;MCU;
+P;J7;UART;Pads programacion EN IO0 TX RX 3V3 GND;Connector_PinHeader_1.27mm:PinHeader_1x06_P1.27mm_Vertical;-;-;;1;0.00;DNP;bottom;30.0;40.0;90;MCU;Solo pads, sin montar
+P;U2;W5500;Controlador Ethernet SPI TCP/IP hardware;Package_QFP:LQFP-48_7x7mm_P0.5mm;WIZnet;W5500;;1;2.60;;top;31.0;20.0;0;ETH;
+P;Y1;25MHz;Cristal 3225 CL 18pF;Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm;YXC;X322525MOB4SI;;1;0.12;;top;38.5;12.0;0;ETH;
+P;C14;18pF;Carga cristal Y1;Capacitor_SMD:C_0402_1005Metric;Samsung;CL05C180JB5NNNC;;1;0.002;;top;;;;ETH;
+P;C15;18pF;Carga cristal Y1;Capacitor_SMD:C_0402_1005Metric;Samsung;CL05C180JB5NNNC;;1;0.002;;top;;;;ETH;
+P;R6;12.4k 1%;EXRES1 W5500;Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF1242TCE;;1;0.002;;top;;;;ETH;
+P;C16;100nF;Desacople W5500;Capacitor_SMD:C_0402_1005Metric;Samsung;CL05B104KO5NNNC;;6;0.002;;top;;;;ETH;C16-C21 (6 unidades)
+P;C22;10uF;Bulk W5500;Capacitor_SMD:C_0805_2012Metric;Samsung;CL21A106KAYNNNE;;1;0.01;;top;;;;ETH;
+P;C23;4.7uF;TOCAP W5500;Capacitor_SMD:C_0402_1005Metric;Samsung;CL05A475MP5NRNC;;1;0.005;;top;;;;ETH;
+P;FB1;600R@100MHz;Ferrita AVDD;Inductor_SMD:L_0603_1608Metric;Murata;BLM18AG601SN1D;;1;0.01;;top;;;;ETH;
+P;R7;49.9R 1%;Terminacion TX/RX;Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF49R9TCE;;4;0.002;;top;;;;ETH;R7-R10 (4 unidades)
+P;C24;10nF;Centro de terminacion;Capacitor_SMD:C_0402_1005Metric;Samsung;CL05B103KB5NNNC;;2;0.002;;top;;;;ETH;C24-C25
+P;R11;330R;LED link RJ45;Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF3300TCE;;2;0.001;;top;;;;ETH;R11-R12
+P;J1;HR911105A;RJ45 con magneticos y LEDs, angulo recto;Connector_RJ:RJ45_Hanrun_HR911105A_Horizontal;HanRun;HR911105A;C12074;1;0.55;;bottom;34.5;118.4;180;ETH;Boca hacia abajo (+y). Variante PoE: magjack con tomas centrales
+P;F1;0.5A PTC;Fusible reseteable 24V 1812;Fuse:Fuse_1812_4532Metric;Bourns;MF-MSMF050/24X-2;;1;0.20;;top;8.0;42.0;0;PWR;
+P;D2;SS34;Schottky polaridad 3A 40V;Diode_SMD:D_SMA;MDD;SS34;;1;0.03;;top;16.0;50.0;0;PWR;
+P;D1;SMBJ15A;TVS 15V 600W;Diode_SMD:D_SMB;Littelfuse;SMBJ15A;;1;0.10;;top;8.0;50.0;0;PWR;
+P;C4;10uF 35V;Entrada buck;Capacitor_SMD:C_1206_3216Metric;Samsung;CL31A106KBHNNNE;;2;0.05;;top;;;;PWR;C4-C5
+P;U3;TPS62933DRLR;Buck 3.8-30V 3A a 5V;Package_TO_SOT_SMD:SOT-583-8;Texas Instruments;TPS62933DRLR;;1;0.55;;top;28.0;42.0;0;PWR;
+P;L1;4.7uH;Inductor buck 5V 4x4;Inductor_SMD:L_Sunlord_SWPA4030S;Sunlord;SWPA4030S4R7MT;;1;0.07;;top;36.0;42.0;0;PWR;
+P;C6;100nF;Bootstrap U3;Capacitor_SMD:C_0402_1005Metric;Samsung;CL05B104KO5NNNC;;1;0.002;;top;;;;PWR;
+P;R1;100k 1%;Realimentacion 5V superior;Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF1003TCE;;1;0.001;;top;;;;PWR;
+P;R2;19.1k 1%;Realimentacion 5V inferior (Vref 0.8V);Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF1912TCE;;1;0.001;;top;;;;PWR;
+P;C7;22uF 10V;Salida 5V;Capacitor_SMD:C_0805_2012Metric;Samsung;CL21A226MPQNNNE;;2;0.02;;top;;;;PWR;C7-C8
+P;U4;TLV62569DBVR;Buck 2A 5V a 3.3V;Package_TO_SOT_SMD:SOT-23-5;Texas Instruments;TLV62569DBVR;;1;0.30;;top;28.0;52.0;0;PWR;
+P;L2;2.2uH;Inductor buck 3V3 2520;Inductor_SMD:L_1008_2520Metric;Sunlord;MPH252012S2R2MT;;1;0.05;;top;34.0;52.0;0;PWR;
+P;R3;453k 1%;Realimentacion 3V3 superior;Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF4533TCE;;1;0.001;;top;;;;PWR;
+P;R4;100k 1%;Realimentacion 3V3 inferior (Vref 0.6V);Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF1003TCE;;1;0.001;;top;;;;PWR;
+P;C9;10uF;Entrada U4;Capacitor_SMD:C_0805_2012Metric;Samsung;CL21A106KAYNNNE;;1;0.01;;top;;;;PWR;
+P;C10;22uF;Salida 3V3;Capacitor_SMD:C_0805_2012Metric;Samsung;CL21A226MPQNNNE;;2;0.02;;top;;;;PWR;C10-C11
+P;D3;SS34;OR del 5V de PoE;Diode_SMD:D_SMA;MDD;SS34;;1;0.03;;top;16.0;58.0;0;PWR;
+P;PS1;Ag9905MT;Modulo PoE 802.3af 5V 9W (opcional);epsilon1:Silvertel_Ag9905MT_THT;Silvertel;Ag9905MT;;1;12.00;DNP;bottom;17.5;98.5;0;PWR;Huella propia epsilon1.pretty (hoja Ag9900M/MT V2.4, a verificar). Pines +VDC 1-2, -VDC 3, ADJ 4, VIN+ 5-6, VIN- 7-8
+P;U6;LTV-357T-C;Optoacoplador SOP-4 IN1;Package_SO:SO-4_4.4x3.6mm_P2.54mm;Lite-On;LTV-357T-C;;3;0.06;;top;6.0;78.0;90;IO;U6-U8 en x=6/13/20 rotados 90 grados
+P;R13;2.2k;Serie LED opto desde VIN;Resistor_SMD:R_0603_1608Metric;UNI-ROYAL;0603WAF2201T5E;;3;0.001;;top;;;;IO;R13-R15
+P;D5;1N4148W;Antiparalelo LED opto;Diode_SMD:D_SOD-123;Diodes Inc;1N4148W-7-F;;3;0.02;;top;;;;IO;D5-D7
+P;R16;10k;Pull-up colector opto a 3V3;Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF1002TCE;;3;0.001;;top;;;;IO;R16-R18
+P;C26;10nF;Filtro entrada;Capacitor_SMD:C_0402_1005Metric;Samsung;CL05B103KB5NNNC;;3;0.002;;top;;;;IO;C26-C28
+P;K1;G6K-2F-Y DC5;Rele de senal 5V 1A DPDT SMD;Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y;Omron;G6K-2F-Y DC5;;1;2.40;;top;33.0;82.0;0;IO;
+P;Q1;MMBT3904;NPN driver rele;Package_TO_SOT_SMD:SOT-23;Nexperia;MMBT3904,215;;1;0.02;;top;33.0;72.0;0;IO;
+P;R19;1k;Base Q1;Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF1001TCE;;1;0.001;;top;;;;IO;
+P;R20;10k;Pull-down GPIO12 (strap MTDI);Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF1002TCE;;1;0.001;;top;;;;IO;
+P;D4;1N4148W;Flyback bobina;Diode_SMD:D_SOD-123;Diodes Inc;1N4148W-7-F;;1;0.02;;top;38.0;72.0;0;IO;
+P;J2;6P 3.5mm;Bornera enchufable vertical +12V GND IN1 IN2 IN3 GND (cabezal+ficha);Connector_Phoenix_MC:PhoenixContact_MCV_1,5_6-G-3.5_1x06_P3.50mm_Vertical;Kefa/Degson;15EDGVC-3.5-06P + 15EDGK-3.5-06P;;1;0.80;;bottom;5.5;101.0;90;IO;
+P;J3;3P 3.5mm;Bornera enchufable vertical NO COM NC (cabezal+ficha);Connector_Phoenix_MC:PhoenixContact_MCV_1,5_3-G-3.5_1x03_P3.50mm_Vertical;Kefa/Degson;15EDGVC-3.5-03P + 15EDGK-3.5-03P;;1;0.45;;bottom;5.5;119.0;90;IO;
+P;SW3;Tamper;Pulsador 6x6 THT h=13mm;Button_Switch_THT:SW_PUSH_6mm_H13mm;XKB;TS-1102S-C-A-B;;1;0.04;;bottom;34.0;60.0;0;IO;
+P;U5;MAX98357AETE+;Amplificador I2S clase D 3.2W;Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm;Analog Devices;MAX98357AETE+T;;1;1.60;;top;33.0;116.0;0;AUDIO;
+P;C30;10uF;Desacople U5;Capacitor_SMD:C_0805_2012Metric;Samsung;CL21A106KAYNNNE;;1;0.01;;top;;;;AUDIO;
+P;C31;100nF;Desacople U5;Capacitor_SMD:C_0402_1005Metric;Samsung;CL05B104KO5NNNC;;1;0.002;;top;;;;AUDIO;
+P;J6;SM02B-SRSS-TB;Conector parlante JST SH 2p;Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal;JST;SM02B-SRSS-TB(LF)(SN);;1;0.10;;top;39.0;122.0;0;AUDIO;
+P;U9;74AHCT1G125;Buffer 3.3V a 5V para LED WS2812;Package_TO_SOT_SMD:SOT-23-5;Nexperia;74AHCT1G125GV,125;;1;0.08;;top;12.0;112.0;0;IO;
+P;C32;100nF;Desacople U9;Capacitor_SMD:C_0402_1005Metric;Samsung;CL05B104KO5NNNC;;1;0.002;;top;;;;IO;
+P;J5;2x10 1.27mm H;Conector placa-a-placa hembra SMD;Connector_PinSocket_1.27mm:PinSocket_2x10_P1.27mm_Vertical_SMD;Generico;Female header 2x10 1.27mm SMD;;1;0.35;;top;21.5;101.0;90;B2B;Eje largo en X
+P;H1;M2.5;Agujero de montaje A(39.5,3.5) B(3.5,85) C(40,100) D(14.5,124.5);MountingHole:MountingHole_2.7mm_M2.5;-;-;;4;0.00;;;;;;MEC;H1-H4
+P;PCB1;PCB principal;43x128 mm 4 capas 1.6 mm ENIG;-;JLCPCB;-;;1;1.50;;;;;;PCB;Precio aprox. en lote de 100
+F;U10;PN5321A3HN/C106;Controlador NFC PN532 (SPI modo 0 LSB primero, I0=GND I1=DVDD);Package_DFN_QFN:HVQFN-40-1EP_6x6mm_P0.5mm_EP4.1x4.1mm;NXP;PN5321A3HN/C106,51;;1;4.50;;bottom;14.0;76.0;0;NFC;
+F;Y10;27.12MHz;Cristal 3225 CL 10pF;Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm;YXC;X322527MSB4SI;;1;0.35;;bottom;6.0;76.0;0;NFC;
+F;C40;15pF;Carga Y10;Capacitor_SMD:C_0402_1005Metric;Samsung;CL05C150JB5NNNC;;2;0.002;;bottom;;;;NFC;C40-C41
+F;C42;100nF;Desacople PN532 VBAT/PVDD/DVDD/AVDD;Capacitor_SMD:C_0402_1005Metric;Samsung;CL05B104KO5NNNC;;4;0.002;;bottom;;;;NFC;C42-C45
+F;C46;4.7uF;Bulk TVDD/VBAT PN532;Capacitor_SMD:C_0603_1608Metric;Samsung;CL10A475KO8NNNC;;1;0.005;;bottom;;;;NFC;
+F;L10;560nH;Filtro EMC TX1/TX2;Inductor_SMD:L_0603_1608Metric;Murata;LQW18ANR56G00D;;2;0.10;;bottom;;;;NFC;L10-L11
+F;C47;220pF C0G;C0 filtro EMC;Capacitor_SMD:C_0402_1005Metric;Murata;GRM1555C1H221JA01D;;2;0.005;;bottom;;;;NFC;C47-C48
+F;C49;18pF C0G;C1 adaptacion serie (sintonizar);Capacitor_SMD:C_0402_1005Metric;Murata;GRM1555C1H180JA01D;;2;0.005;;bottom;;;;NFC;C49-C50
+F;C51;100pF C0G;C2 adaptacion paralelo (sintonizar);Capacitor_SMD:C_0402_1005Metric;Murata;GRM1555C1H101JA01D;;2;0.005;;bottom;;;;NFC;C51-C52
+F;R40;1.5R;Amortiguamiento Q antena;Resistor_SMD:R_0603_1608Metric;UNI-ROYAL;0603WAF1R50T5E;;2;0.002;;bottom;;;;NFC;R40-R41
+F;R42;1k;Acople RX (a VMID segun AN10609);Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF1001TCE;;1;0.001;;bottom;;;;NFC;
+F;C53;1nF;Acople RX;Capacitor_SMD:C_0402_1005Metric;Samsung;CL05B102KB5NNNC;;1;0.002;;bottom;;;;NFC;
+F;C54;100nF;VMID;Capacitor_SMD:C_0402_1005Metric;Samsung;CL05B104KO5NNNC;;1;0.002;;bottom;;;;NFC;
+F;R44;10k;Pull-down H_REQ PN532 (no usado en SPI);Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF1002TCE;;1;0.001;;bottom;;;;NFC;I0 a GND e I1 a DVDD directos (sin resistencia)
+F;ANT1;Antena NFC;Antena impresa 36x36 mm 3 vueltas;-;-;-;;1;0.00;;top;21.5;50.0;0;NFC;Cobre de la PCB
+F;FER1;Ferrita 40x40x0.2;Lamina de ferrita adhesiva tras la antena;-;Wurth Elektronik;354004 (o equivalente);;1;0.80;;bottom;21.5;50.0;0;NFC;Mecanico
+F;DS1;OLED 0.96 128x64;Panel OLED SSD1306 FPC 30p;epsilon1:OLED_096_Panel;EastRising;ER-OLED0.96-1W;;1;2.50;;top;21.5;12.6;0;UI;Panel sin placa
+F;J11;FPC 30p 0.5mm;Conector ZIF para FPC del OLED;Connector_FFC-FPC:Hirose_FH12-30S-0.5SH_1x30-1MP_P0.50mm_Horizontal;Hirose;FH12-30S-0.5SH(55);;1;0.60;;bottom;21.5;27.5;0;UI;Verificar paso FPC del panel elegido
+F;C55;1uF;Bomba de carga SSD1306 (C1P/C1N, C2P/C2N);Capacitor_SMD:C_0603_1608Metric;Samsung;CL10A105KB8NNNC;;2;0.003;;bottom;;;;UI;C55-C56
+F;C57;2.2uF;VCOMH;Capacitor_SMD:C_0603_1608Metric;Samsung;CL10A225KO8NNNC;;1;0.004;;bottom;;;;UI;
+F;C58;4.7uF;VBAT;Capacitor_SMD:C_0603_1608Metric;Samsung;CL10A475KO8NNNC;;1;0.005;;bottom;;;;UI;
+F;C59;1uF;VDD;Capacitor_SMD:C_0603_1608Metric;Samsung;CL10A105KB8NNNC;;1;0.003;;bottom;;;;UI;
+F;C65;4.7uF;VCC OLED (bomba interna);Capacitor_SMD:C_0603_1608Metric;Samsung;CL10A475KO8NNNC;;1;0.005;;bottom;;;;UI;
+F;R46;390k;IREF;Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF3903TCE;;1;0.001;;bottom;;;;UI;
+F;R47;10k;Reset OLED (RC);Resistor_SMD:R_0402_1005Metric;UNI-ROYAL;0402WGF1002TCE;;1;0.001;;bottom;;;;UI;
+F;C62;1uF;Reset OLED (RC);Capacitor_SMD:C_0402_1005Metric;Samsung;CL05A105KA5NQNC;;1;0.003;;bottom;;;;UI;
+F;MK1;ICS-43434;Microfono MEMS I2S puerto inferior;Sensor_Audio:InvenSense_ICS-43434-6_3.5x2.65mm;TDK InvenSense;ICS-43434;C5656610;1;1.80;;bottom;4.0;12.0;0;AUDIO;Agujero de sonido 0.8 mm pasante
+F;C63;100nF;Desacople MK1;Capacitor_SMD:C_0402_1005Metric;Samsung;CL05B104KO5NNNC;;1;0.002;;bottom;;;;AUDIO;
+F;D10;WS2812B-2020;LED RGB direccionable;LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm;Worldsemi;WS2812B-2020;;1;0.10;;top;21.5;27.5;0;UI;
+F;C64;100nF;Desacople D10;Capacitor_SMD:C_0402_1005Metric;Samsung;CL05B104KO5NNNC;;1;0.002;;bottom;;;;UI;
+F;SW1;LLAMADA;Pulsador SMD 5.1x5.1x1.5;Button_Switch_SMD:SW_SPST_TL3342;XKB;TS-1187A-B-A-B;;1;0.03;;top;21.5;82.0;0;UI;Tecla 14 mm
+F;SW2;FUNCION;Pulsador SMD 5.1x5.1x1.5;Button_Switch_SMD:SW_SPST_TL3342;XKB;TS-1187A-B-A-B;;1;0.03;;top;21.5;96.0;0;UI;Tecla 8 mm
+F;J10;2x10 1.27mm M;Conector placa-a-placa macho SMD;Connector_PinHeader_1.27mm:PinHeader_2x10_P1.27mm_Vertical_SMD;Generico;Male header 2x10 1.27mm SMD;;1;0.25;;bottom;21.5;101.0;90;B2B;
+F;H11;M2.5;Agujero de montaje A(39.5,3.5) B(3.5,85) C(40,100);MountingHole:MountingHole_2.7mm_M2.5;-;-;;3;0.00;;;;;;MEC;H11-H13
+F;PCB2;PCB frontal;43x108 mm 2 capas 1.6 mm;-;JLCPCB;-;;1;0.60;;;;;;PCB;Precio aprox. en lote de 100
+M;LS1;Parlante 20mm 8R 1W;Parlante 20 x 5 mm con cables y ficha JST SH;-;PUI Audio;AS02008MR-2-LWC30;;1;2.80;;;;;;MEC;
+M;ENC1;Cuerpo carcasa;PC/ABS V-0 UV (inyeccion, impresion 3D para preserie);-;-;carcasa/epsilon1_carcasa.scad;;1;3.00;;;;;;MEC;Estimado
+M;ENC2;Tapa trasera;PC/ABS;-;-;carcasa/epsilon1_carcasa.scad;;1;1.00;;;;;;MEC;Estimado
+M;BRK1;Placa de pared;Acero inox 1.5 mm cortado laser + plegado + tuerca PEM M3;-;-;carcasa/epsilon1_carcasa.scad;;1;1.20;;;;;;MEC;Estimado
+M;SCR1;Tornillo antivandalico;M3x10 Torx con pin, inox;-;-;-;;1;0.25;;;;;;MEC;
+M;SO1;Separador M2.5x14;Hexagonal hembra-hembra (tapa a principal);-;-;-;;4;0.08;;;;;;MEC;
+M;SO2;Separador M2.5x7;Hexagonal macho-hembra (principal a frontal);-;-;-;;3;0.06;;;;;;MEC;
+M;SCR2;Tornillo M2.5x5;Inox (los de la tapa trasera avellanados);-;-;-;;18;0.02;;;;;;MEC;
+M;LP1;Guia de luz;Policarbonato transparente 3 mm;-;-;-;;1;0.10;;;;;;MEC;
+M;KEY1;Teclas;Teclas plasticas 14 mm y 8 mm;-;-;-;;1;0.30;;;;;;MEC;
+M;WIN1;Ventana OLED;Acrilico 0.8 mm;-;-;-;;1;0.20;;;;;;MEC;
+M;GSK1;Junta microfono;Espuma adhesiva;-;-;-;;1;0.05;;;;;;MEC;

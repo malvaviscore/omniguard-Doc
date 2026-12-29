@@ -1,0 +1,52 @@
+{
+  "red": {
+    "label": "Rojo",
+    "nm": "roja",
+    "dir": "",
+    "assets": "assets",
+    "C": {
+      "red": "#ff1f3d", "red2": "#b3001b", "red3": "#8b0000", "black": "#050505", "pearl": "#f6f4f4",
+      "text": "#1a1416", "textLight": "#f2eded", "gray": "#a89a9c", "grayDark": "#6b5f61", "surface": "#0c0809",
+      "btnText": "#fff5f5", "lightGuard": "#d0102b"
+    },
+    "PAL": {
+      "red": "FF1F3D", "red2": "B3001B", "red3": "8B0000", "black": "050505", "pearl": "F6F4F4",
+      "text": "1A1416", "textlight": "F2EDED", "gray": "A89A9C", "graytext": "6B5F61", "grayoff": "7A7577", "rule": "E3DCDD"
+    },
+    "glow": "255,31,61",
+    "nmM": "rojo",
+    "colorWord": "rojo neon",
+    "variants": { "mono": "negro", "ink": "rojo" }
+  },
+  "blue": {
+    "label": "Azul",
+    "nm": "azul",
+    "dir": "variante-azul",
+    "assets": "assets-azul",
+    "C": {
+      "red": "#3d6bff", "red2": "#2448d8", "red3": "#1b2f9a", "black": "#050505", "pearl": "#f5f5f6",
+      "text": "#16171a", "textLight": "#f0f1f4", "gray": "#9ea1aa", "grayDark": "#5f6168", "surface": "#0c0c0e",
+      "btnText": "#f5f7ff", "lightGuard": "#2448d8"
+    },
+    "PAL": {
+      "red": "3D6BFF", "red2": "2448D8", "red3": "1B2F9A", "black": "050505", "pearl": "F5F5F6",
+      "text": "16171A", "textlight": "F0F1F4", "gray": "9EA1AA", "graytext": "5F6168", "grayoff": "7B7E86", "rule": "DCDDE1"
+    },
+    "glow": "61,107,255",
+    "nmM": "azul",
+    "colorWord": "azul vivo",
+    "variants": { "mono": "negro", "ink": "azul" },
+    "map": [
+      ["#ff1f3d", "#3d6bff"], ["#b3001b", "#2448d8"], ["#d0102b", "#2448d8"], ["#8b0000", "#1b2f9a"],
+      ["#050505", "#050505"], ["#0c0809", "#0c0c0e"], ["#14090b", "#0a0a0c"],
+      ["#1a1416", "#16171a"], ["#f2eded", "#f0f1f4"], ["#a89a9c", "#9ea1aa"], ["#6b5f61", "#5f6168"],
+      ["#7a7577", "#7b7e86"], ["#8a8587", "#6e7078"], ["#4a4042", "#2c2d31"], ["#f6f4f4", "#f5f5f6"],
+      ["#e3dcdd", "#dcdde1"], ["#e6e0e1", "#e0e1e5"], ["#d9d2d3", "#d3d4d8"], ["#c9bfc1", "#c5c6cb"],
+      ["#ecebeb", "#ebebed"], ["#d9d5d6", "#d5d6da"], ["#d8d4d5", "#d5d6da"], ["#bdb7b8", "#b5b6bb"],
+      ["#d9b3b9", "#b3c4fb"], ["#fff5f5", "#f5f7ff"]
+    ],
+    "rgbaMap": [
+      ["255,31,61", "61,107,255"], ["5,5,5", "5,5,5"], ["179,0,27", "36,72,216"]
+    ]
+  }
+}

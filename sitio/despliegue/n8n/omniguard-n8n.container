@@ -1,0 +1,36 @@
+# Podman genera el servicio omniguard-n8n a partir de este archivo (/etc/containers/systemd).
+[Unit]
+Description=n8n: avisos por correo de OmniGuard
+After=network-online.target nftables.service
+Wants=network-online.target
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Container]
+ContainerName=omniguard-n8n
+Image=docker.io/n8nio/n8n@sha256:2286ee087456bfec5921c6836645f8d9c7dff310780dee8bfa26e6dadada98e6
+Pull=never
+# Red del equipo, pero n8n solo escucha en 127.0.0.1 (n8n.env).
+Network=host
+User=__UID__
+Group=__GID__
+EnvironmentFile=/etc/omniguard-n8n/n8n.env
+Volume=/var/lib/omniguard-n8n:/datos
+ReadOnly=true
+Tmpfs=/tmp:rw,nosuid,nodev,size=128m
+DropCapability=all
+NoNewPrivileges=true
+LogDriver=journald
+
+[Service]
+Restart=on-failure
+# 143: n8n detenido a pedido.
+SuccessExitStatus=143
+RestartSec=15
+TimeoutStartSec=300
+# Cede el procesador a OmniGuard si hace falta.
+CPUWeight=30
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

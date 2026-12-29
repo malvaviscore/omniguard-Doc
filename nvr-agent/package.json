@@ -1,0 +1,15 @@
+{
+  "name": "omniguard-nvr-agent",
+  "version": "1.26.5",
+  "private": true,
+  "description": "Agente del nodo NVR de OmniGuard: recibe órdenes firmadas del servidor central, gestiona MediaMTX local, informa estado y valida el acceso al video.",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test \"test/*.test.js\""
+  }
+}

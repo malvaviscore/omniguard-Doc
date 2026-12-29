@@ -1,0 +1,169 @@
+# Todo sube: resorte, sombrilla y chorros de vapor hasta 14 m, con Don Tejón en un balcón.
+[datos]
+nombre = Todo sube
+modulo = 3
+inicio = 5 4 0
+objetivo = El mapache está en lo más alto. Suba.
+pista1 = Vigi: ponga el resorte al pie de la tarima y salte encima.
+pista2 = Vigi: parado en el chorro, mantenga Equis con la sombrilla. Después baje planeando.
+pista3 = Vigi: resorte en la tarima oeste y salte sobre él desde el piso de al lado: llega más alto.
+paleta = alarmas
+vista = 11
+[suelo]
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wttyyyyyyyyyyttttttttttttttttttttttw
+wtttttttttttttqqqqqqqqqqtttttttttttw
+wttnnnnnnnnnntqqqqqqqqqqtttttttttttw
+wttnnnnnnnnnntqqqqqqqqqqtttttttttttw
+wttnnnnnnnnnntqqqqqqqqqqtttttttttttw
+wttnnnnnnnnnntqqqqqqqqqqtttttttttttw
+wttnnnnttttttttttttttttttttttttttttw
+wttnnnntqqqqqqqqqqqqqtttttqqqqqttttw
+wttnnnntqqqqqqqqqqqqqtttttqqqqqttttw
+wttnnnntqqqqqqqqqqqqqtttttqqqqqttttw
+wttnnnntqqqqqqqqqqqqqtttttqqqqqttttw
+wttnnnnyqqqqqqqqqqqqqtttttqqqqqttttw
+wttnnnnyqqqqqqqqqqqqqtttttqqqqqttttw
+wtttttttttttttttttttttttttqqqqqttttw
+wttttttttttttttttttttttttttttttttttw
+wttttttttttttttttttttttttttttttttttw
+wttnnnnnnnnnnttttttttttttttttttttttw
+wttnnnnnnnnnnttttttttttttttttttttttw
+wttnnnnnnnnnnttttttttttttttttttttttw
+wttnnnnnnnnnnttttttttttttttttttttttw
+wttnnnnnnnnnnttttttttttttttttttttttw
+wttnnnnnnnnnnttttttttttttttttttttttw
+wttnnnnnnnnnnttttttttttttttttttttttw
+wttttttttttttttttttttttttttttttttttw
+wttttttttttttttttttttttttttttttttttw
+wttttttttttttttttttttttttttttttttttw
+wttttttttttttttttttttttttttttttttttw
+wttttttttttttttttttttttttttttttttttw
+wttttttttttttttttttttttttttttttttttw
+wttttttttttttttttttttttttttttttttttw
+wttttttttttttttttttttttttttttttttttw
+wttttttttttttttttttttttttttttttttttw
+wttttttttttttttttttttttttttttttttttw
+wttttttttttttttttttttttttttttttttttw
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+[altura]
+gggggggggggggggggggggggggggggggggggg
+g44QQQQQQQQQQ4444444444444444444444g
+g4444444444444SSSSSSSSSS44444444444g
+g44EEEEEEEEEE4SSSSSSSSSS44444444444g
+g44EEEEEEEEEE4SSSSSSSSSS44444444444g
+g44EEEEEEEEEE4SSSSSSSSSS44444444444g
+g44EEEEEEEEEE4SSSSSSSSSS44444444444g
+g44mmmm4444444444444444444444444444g
+g44mmmm4wwwwwwwwwwwww44444GGGGG4444g
+g44mmmm4wwwwwwwwwwwww44444GGGGG4444g
+g44mmmm4wwwwwwwwwwwww44444GGGGG4444g
+g44mmmm4wwwwwwwwwwwww44444GGGGG4444g
+g44mmmmrwwwwwwwwwwwww44444GGGGG4444g
+g44mmmmrwwwwwwwwwwwww44444GGGGG4444g
+g4444444444444444444444444GGGGG4444g
+g4444444444444444444444444444444444g
+g4444444444444444444444444444444444g
+g44gggggggggg4444444444444444444444g
+g44gggggggggg4444444444444444444444g
+g44gggggggggg4444444444444444444444g
+g44gggggggggg4444444444444444444444g
+g44gggggggggg4444444444444444444444g
+g44gggggggggg4444444444444444444444g
+g44gggggggggg4444444444444444444444g
+g4444444444444444444444444444444444g
+g4444444444444444444444444444444444g
+g4444444444444444444444444444444444g
+g4444444444444444444444444444444444g
+g4444444444444444444444444444444444g
+g4444444444444444444444444444444444g
+g4444444444444444444444444444444444g
+g4444444444444444444444444444444444g
+g4444444444444444444444444444444444g
+g4444444444444444444444444444444444g
+g4444444444444444444444444444444444g
+gggggggggggggggggggggggggggggggggggg
+[rampa]
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+[objetos]
+patrulla patrulla 30 4 0
+res casillero 10 5 2048 aparato=resorte
+som casillero 4 16 1024 aparato=sombrilla
+v1 vigi 8 8 2048 texto=Vigi:_resorte_al_pie_de_la_tarima._Círculo,_y_salte_encima.
+v2 vigi 9 17 1024 texto=Vigi:_en_el_chorro,_Equis_apretado_y_la_sombrilla_abierta.
+v3 vigi 12 23 1024 texto=Vigi:_del_balcón_lo_mira_Don_Tejón._Los_tanques_lo_tapan.
+v4 vigi 4 25 1024 texto=Vigi:_ponga_aquí_el_resorte_y_caiga_desde_el_piso_alto.
+v5 vigi 9 30 1024 texto=Vigi:_chorro_lento_al_este,_rápido_al_oeste.
+s1 vapor 11 17 0 ciclo=160 dura=110 fase=0 tope=44
+s2 vapor 12 31 0 ciclo=150 dura=95 fase=40 tope=60
+s3 vapor 4 31 0 ciclo=80 dura=55 fase=0 tope=58
+s4 vapor 24 12 0 ciclo=90 dura=45 fase=0 tope=20
+s5 vapor 16 9 0 ciclo=90 dura=45 fase=45 tope=20
+m1 mapache 21 31 2048
+cred credencial 10 34 0
+p1 punto 7 15 0
+p2 punto 10 24 0
+p3 punto 8 30 0
+p4 punto 16 31 0
+t1 tanque 15 25 0
+t2 tanque 18 23 0
+t3 tanque 20 6 0
+t4 tanque 22 6 0
+t5 tanque 33 14 0
+t6 tanque 2 8 0
+u1 tubos 16 3 0
+u2 tubos 33 24 3072
+u3 tubos 32 9 3072
+u4 tubos 22 19 0
+g1 baliza_giro 29 26 0
+g2 baliza_giro 26 3 0
+g3 baliza_giro 22 33 0
+c1 cono 26 5 0
+c2 cono 9 11 0
+s6 vapor 11 25.5 0 ciclo=1 dura=0 fase=0 tope=48
+pal palanca 22 20 0 enlace=s6
+[tejon]
+puesto 27 24 3072 130
+puesto 27 24 2500 100
+puesto 27 24 3600 110
+puesto 28 24 1600 90
+[camaras]
+c1 2 2 60 500 340 Base de la torre
+c2 32 6 90 3600 380 La torre
+c3 24 18 80 3500 330 Balcón
+c4 2 33 96 1500 470 Lo más alto

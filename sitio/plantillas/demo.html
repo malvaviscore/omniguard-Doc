@@ -1,0 +1,30 @@
+{{>cabecera}}
+<section class="titular escudo-grande">
+  <div class="ancho">
+    <p class="sobre">Demo</p>
+    <h1>Solicita una <em>demo</em></h1>
+    <p class="bajada">Conozca OmniGuard en una demostración guiada, con los temas que a usted le interesan.</p>
+    <p class="botones"><a class="boton linea" href="#formulario">Ir al formulario</a></p>
+  </div>
+</section>
+
+<section class="perla">
+  <div class="ancho">
+    <h2>Cómo <em>funciona</em></h2>
+    <ol class="pasos">
+      <li><h3>Complete el formulario</h3><p>Elija qué le interesa ver y qué días y horarios prefiere.</p></li>
+      <li><h3>Acuerde la fecha</h3><p>Le escribimos al correo que indique para coordinar.</p></li>
+      <li><h3>Vea OmniGuard</h3><p>Le mostramos la plataforma y respondemos sus preguntas.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="formulario">
+  <div class="ancho angosto">
+    <h2>Solicite su <em>demo</em> al canal de ventas</h2>
+    <p class="alerta" id="aviso" role="alert" tabindex="-1"{{^aviso}} hidden{{/aviso}}>{{aviso}}</p>
+    {{{formulario}}}
+    <p class="nota">¿Ya conoce OmniGuard? Puede <a href="/licencia">solicitar su licencia</a> directamente.</p>
+  </div>
+</section>
+{{>pie}}

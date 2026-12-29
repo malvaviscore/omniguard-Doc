@@ -1,0 +1,17 @@
+﻿{
+  "name": "omnicontrol-access-sim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulador de dispositivos de control de acceso (MQTT) para probar OmniGuard",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node scripts/probar-simulador.mjs"
+  },
+  "dependencies": {
+    "mqtt": "^5.10.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

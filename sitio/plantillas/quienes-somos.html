@@ -1,0 +1,56 @@
+{{>cabecera}}
+<section class="titular escudo-grande">
+  <div class="ancho">
+    <p class="sobre">Quiénes somos</p>
+    <h1>Qué es <em>OmniGuard</em></h1>
+    <p class="bajada">Una plataforma de seguridad electrónica que reúne en un solo lugar el video, el control de acceso, las alarmas y la automatización.</p>
+    <p>El nombre lo dice: omni, todo; guard, guardián de los accesos, el video y las alarmas.</p>
+  </div>
+</section>
+
+<section class="perla">
+  <div class="ancho columnas">
+    <div>
+      <p class="sobre">Cómo se trabaja</p>
+      <h2>Ver, decidir y <em>actuar</em></h2>
+    </div>
+    <div>
+      <p>Cámaras, accesos, alarmas y automatizaciones trabajan juntos, con una interfaz clara y datos en tiempo real.</p>
+      <p>Cada equipo informa su estado. Cada evento queda registrado. Cada respuesta puede seguir un protocolo.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="ancho">
+    <p class="sobre">En qué creemos</p>
+    <h2>Calma y <em>dominio</em></h2>
+    <dl class="trio">
+      <div><dt>Claridad</dt><dd>Usted ve qué pasa y qué hacer, sin términos rebuscados ni promesas exageradas.</dd></div>
+      <div><dt>Precisión</dt><dd>Cada decisión se apoya en estados, eventos y registros que puede consultar.</dd></div>
+      <div><dt>Confianza</dt><dd>Un procedimiento definido para cada alarma, para responder con calma.</dd></div>
+    </dl>
+  </div>
+</section>
+
+{{#empresa}}
+<section class="perla" id="empresa">
+  <div class="ancho columnas">
+    <div>
+      <p class="sobre">La empresa</p>
+      <h2>Con quién <em>trata</em></h2>
+    </div>
+    <div>
+      {{#empresa_nombre}}<h3>{{empresa_nombre}}</h3>{{/empresa_nombre}}
+      {{#empresa_historia}}<p class="texto">{{empresa_historia}}</p>{{/empresa_historia}}
+      {{#empresa_contacto}}<dl class="ficha">
+        {{#empresa_ciudad}}<div><dt>Ciudad</dt><dd>{{empresa_ciudad}}</dd></div>{{/empresa_ciudad}}
+        {{#empresa_correo}}<div><dt>Correo</dt><dd><a href="mailto:{{empresa_correo}}">{{empresa_correo}}</a></dd></div>{{/empresa_correo}}
+        {{#empresa_telefono}}<div><dt>Teléfono</dt><dd>{{empresa_telefono}}</dd></div>{{/empresa_telefono}}
+      </dl>{{/empresa_contacto}}
+    </div>
+  </div>
+</section>
+{{/empresa}}
+{{>llamada}}
+{{>pie}}

@@ -1,0 +1,11 @@
+# Ejemplo de configuración de ngrok (formato v3). No escriba aquí la clave:
+# se agrega una vez con "ngrok config add-authtoken".
+# Publica SOLO el puerto de la web (3842). Nunca agregue el 8081 (bandeja) ni los puertos de OmniGuard.
+version: 3
+agent:
+  log_level: info
+endpoints:
+  - name: omniguard-sitio
+    # url: https://su-nombre-asignado.ngrok-free.app
+    upstream:
+      url: 3842

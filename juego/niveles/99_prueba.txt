@@ -1,0 +1,163 @@
+# Campo de pruebas del motor: todo lo que Beto puede hacer, en un solo lugar.
+[datos]
+nombre = Campo de pruebas
+modulo = 0
+inicio = 20 3 0
+[suelo]
+MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+M...........................M.....M....M
+M..EEEEEE...................M.....M....M
+M..EEEEEE.................M.M.M.M.M.M..M
+M..EEEEEE.................M.M.M.M.M.M..M
+M.........................M.M.M.M.M.M..M
+M.........................M.M.M.M.M.M..M
+M.aaaaaaaaa...............M.M.M.M.M.M..M
+M.aaaaaaaaa...............M.M.M.M.M.M..M
+M.aaaaaaaaa...............M.M.M.M......M
+M.aaaaaaaaa...............M.M.M.MMMMM..M
+M.aaaaaaaaa...............M.M.M........M
+M.aaaaaaaaa...............M.MMM........M
+M.aaaaaaaaa............................M
+M......................................M
+M........................>>>>>>>>>>....M
+M.............rrrrr....................M
+M......................M...............M
+M......................M...............M
+M......................M...............M
+M.............mmmm.....MfffffffffffffffM
+M.............mmmm.....MfffffffffffffffM
+M......................MfffffffffffffffM
+M.............llll.....M...............M
+M.............llll.....M...............M
+M.............llll.....M...............M
+M......................M...............M
+M.............gggg.....MfffffffffffffffM
+M.............gggg.....MfffffffffffffffM
+M.............gggg.....M...............M
+M.............gggg.....M...............M
+M......................M...............M
+Mpppppppppppppppppp...pppppppppppppppppM
+Mpppppppppppppppppp...pppppppppppppppppM
+Mpppppppppppppppppp...pppppppppppppppppM
+Mpppppppppppppppppp...pppppppppppppppppM
+Mpppppppppppppppppp...pppppppppppppppppM
+Mpppppppppppppppppp...pppppppppppppppppM
+Mpppppppppppppppppp...pppppppppppppppppM
+MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+[altura]
+oooooooooooooooooooooooooooooooooooooooo
+occcccccccccccccccccccccccccqcccccqcccco
+occiiiiiicccccccccccccccccccqcccccqcccco
+occiiiiiicccccccccccccccccqcqcqcqcqcqcco
+occiiiiiiccccckkcccccckkccqcqcqcqcqcqcco
+occccccccccccckkcccccckkccqcqcqcqcqcqcco
+occccccccccccckkcccccckkccqcqcqcqcqcqcco
+ocbbbbbbbbbccckkcccccckkccqcqcqcqcqcqcco
+ocbbbbbbbbbcccjjcccccckkccqcqcqcqcqcqcco
+ocbbbbbbbbbccciicccccckkccqcqcqcqcccccco
+ocbbbbbbbbbccchhccccccccccqcqcqcqqqqqcco
+ocbbbbbbbbbcccggccccccccccqcqcqcccccccco
+ocbbbbbbbbbcccffccccccccccqcqqqcccccccco
+ocbbbbbbbbbccceeccccccccccccccccccccccco
+occcccccccccccddccccccccccccccccccccccco
+occcccccccccccccccccccccccccccccccccccco
+occcccccccccccccccccccccccccccccccccccco
+occjjjjjcmmmmccccccccccoccccccccccccccco
+occjjjjjcmmmmccccccccccoccccccccccccccco
+occjjjjjcmmmmccccccccccoccccccccccccccco
+occcccccccccccccccccccco000000000000000o
+occcccccccccccccccccccco000000000000000o
+occcccccccccccccccccccco000000000000000o
+occccccccccccccccccccccoccccccccccccccco
+occggggggggggccccccccccoccccccccccccccco
+occggggggggggccccccccccoccccccccccccccco
+occggggggggggccccccccccoccccccccccccccco
+occgggggcfffccccccccccco000000000000000o
+occfffffceeeccccccccccco000000000000000o
+occeeeeecdddcccccccccccoccccccccccccccco
+occdddddcccccccccccccccoccccccccccccccco
+occccccccccccccccccccccoccccccccccccccco
+occcccccccccccccccccccccccccccccccccccco
+occcccccccccccccccccccccccccccccccccccco
+occcccccccccccccccccccccccccccccccccccco
+occcccccccccccccccccccccccccccccccccccco
+occcccccccccccccccccccccccccccccccccccco
+occcccccccccccccccccccccccccccccccccccco
+occcccccccccccccccccccccccccccccccccccco
+oooooooooooooooooooooooooooooooooooooooo
+[rampa]
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+..............^^........................
+..............^^........................
+..............^^........................
+..............^^........................
+..............^^........................
+..............^^........................
+..............^^........................
+..............^^........................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+.........^^^............................
+.........^^^............................
+.........^^^............................
+.........^^^............................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+[objetos]
+# id        tipo        x     z   giro  propiedades
+caja1       cajon       10    17    0
+caja2       cajon       13     6    0
+caja3       cajon       26     5    0
+puente1     puente      16    32    0   largo=6 ancho=2 arriba=20 grosor=1 material=m
+movil1      plataforma  2.5   28.5  0   hasta_x=9.5 hasta_z=28.5 lado=2 arriba=12 grosor=1 vel=9 espera=45
+punto1      punto       20     5    0
+punto2      punto       30     7    0
+punto3      punto       30    21    0
+punto4      punto       12    29    0
+tejon_q     estatua     16     6  2048  quien=tejon
+mapa_q      estatua     18.5   5  2048  quien=mapache
+tejon_c     estatua     19    27  1024  quien=tejon hasta_x=25 hasta_z=27
+mapa_c      estatua     29    22  1024  quien=mapache hasta_x=36 hasta_z=22
+arb1        arbusto      2     3    0
+arb2        arbusto      2.8   4    0
+arb3        arbusto     17     3    0
+arb4        arbusto     12    24    0
+arb5        arbusto     20    20    0
+flor1       flores      22     3    0
+flor2       flores      11     4    0
+cartel1     cartel      21.6   6  2048  texto=Campo_de_pruebas
+ar1         arbol       -2     5    0
+ar2         arbol       -2    14    0
+ar3         arbol       -2    23    0
+ar4         arbol        6    41    0
+ar5         arbol       16    42    0
+ar6         arbol       28    41    0
+ar7         arbol       41    30    0
+ar8         arbol       41    12    0
+ar9         arbol       10    -3    0
+ar10        arbol       31    -3    0
+[camaras]
+cam1 20 2 40 0 300 Patio

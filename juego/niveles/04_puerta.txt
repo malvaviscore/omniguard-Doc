@@ -1,0 +1,139 @@
+# Placas de peso: dos cajones, dos mapaches y una puerta que pide dos a la vez.
+[datos]
+nombre = Puerta para dos
+modulo = 2
+inicio = 3 4.5 0
+objetivo = La salida pide dos placas pisadas a la vez.
+pista1 = Vigi: una caja en el hueco de la recepción abre el cuarto de las galletas.
+pista2 = Vigi: una caja y un mapache pesan lo mismo para la placa. La galleta lo deja quieto.
+pista3 = Vigi: el otro cajón está afuera. Vuelva por los archivadores azules y métalo por la puerta.
+paleta = acceso
+vista = 11
+[suelo]
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+YYYYYYYYYYYYYYYYYDDFDDDDDDYYYYYYYYYYYYYY
+YYYYYYYYYYYYYYYYYDDFDDDDDDYYYYYYYYYYYYYY
+YYYYYYYYYYYYYYYYYDDFDDDDDDYYYYYYYYYYYYYY
+YYYYYYYYYYYYYYYYYDDYVVVVVVYQQQQQQQQQQQQY
+YAAAAAAAAAACCCCAAAAAAAAAAAYQQQQQQQQQQQQY
+YAAAAAAAAAACCCCAAAAAAAFFAAYQQQQQQQQQQQQY
+YAAAAAAAAAACCFFAAAAAAAAAAAYQQQQQQQQQQQQY
+YAAAAAAAAAACCCCAAAAAAAAAAAFFFFQQQQQQQQQY
+YAAAAAAAAAACCCCAAAAAAAAAAAFFFFQQQQQQQQQY
+YAAAAAAAAAACCCCAAAAAAAAAAAYQQQQQQQQQQQQY
+YAAAAAAAAAACCCCFFFFAAAAAAAYQQQQQQQQQQQQY
+YAFFAAFFFFACCCCFFFFAAAAAAAYQQQQQQFFFFQQY
+YAAAAAFFFFACCCCFFFFAAAAAAAYQQQQQQFFFFQQY
+YAAAAAFFFFACCCCFFFFAAAAAAADQQQQQQQQQQQQY
+YAAAAAFFFFACCCCAAAAAAAAAAADQQQQQQQQQQQQY
+YAAAAAAAAAACCCCAAAAAAAAAAAYQQQQQQQQQQQQY
+YAAAAAAAAAACCCCAAAAAAAAAAAYQQQQQQQQQQQQY
+YAAAFFFFFFFFCCCAAAAAAAAAAAYQQQQQQQQQQQQY
+YAAAAAAAAAACCCCAAAAFAAAAAAYQQQQQQQQQQQQY
+YAAAAAAAAAACCCCAAAAFAAAAAAYQQQQQQQQQQQQY
+YYYYYDDDDYYYYYYYYYYYYYYYYYYQQQQQQQQQQQQY
+YYYYYQQQQYYYYYYYYYYYYYYYYYYQQQFFQQQQQQQY
+YDDDDDDDDDDDDDYYYYYYYYYYYYYYYYYYYYYYYYYY
+YDDDDDDDDDDDDDYYYYYYYYYYYYYYYYYYYYYYYYYY
+YDDDDDDDDDDDDDYQQQQYYYYYYYYYYYYYYYYYYYYY
+YDDDDDDDDDDDDDYQQQQYYYYYYYYYYYYYYYYYYYYY
+YDDDDDDDDDDDDDDQQQQYYYYYYYYYYYYYYYYYYYYY
+YDDDDDDDDDDDDDDQQQQYYYYYYYYYYYYYYYYYYYYY
+YDDDDDDDDDDDDDYQQQQYYYYYYYYYYYYYYYYYYYYY
+YDDDDDDDDDDDDDYYYYYYYYYYYYYYYYYYYYYYYYYY
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+[altura]
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmmmccjccccccmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmmmccjccccccmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmmmccjccccccmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmmmccmccccccmccccccccccccm
+mcccccccccccccccccccccccccmccccccccccccm
+mcccccccccccccccccccccjjccmccccccccccccm
+mccccccccccccjjcccccccccccmccccccccccccm
+mcccccccccccccccccccccccccmljgcccccccccm
+mcccccccccccccccccccccccccmljgcccccccccm
+mcccccccccccccccccccccccccmccccccccccccm
+mccccccccccccccjjjjcccccccmccccccccccccm
+mcjjccjjjjcccccjjjjcccccccmccccccjjjjccm
+mcccccjjjjcccccjjjjcccccccmccccccjjjjccm
+mcccccjjjjcccccjjjjccccccccccccccccccccm
+mcccccjjjjcccccccccccccccccccccccccccccm
+mcccccccccccccccccccccccccmccccccccccccm
+mcccccccccccccccccccccccccmccccccccccccm
+mcccjjjjjjjjccccccccccccccmccccccccccccm
+mccccccccccccccccccjccccccmccccccccccccm
+mccccccccccccccccccjccccccmccccccccccccm
+mmmmmccccmmmmmmmmmmmmmmmmmmccccccccccccm
+mmmmmeeeemmmmmmmmmmmmmmmmmmcccjjcccccccm
+mcccccccccccccmmmmmmmmmmmmmmmmmmmmmmmmmm
+mcccccccccccccmmmmmmmmmmmmmmmmmmmmmmmmmm
+mccccccccccaccmccccmmmmmmmmmmmmmmmmmmmmm
+mcccccccccccccmccccmmmmmmmmmmmmmmmmmmmmm
+mccccccccccccccccccmmmmmmmmmmmmmmmmmmmmm
+mccccccccccccccccccmmmmmmmmmmmmmmmmmmmmm
+mcccccccccccccmccccmmmmmmmmmmmmmmmmmmmmm
+mcccccccccccccmmmmmmmmmmmmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+[objetos]
+patrulla patrulla 35 12 3072
+c0 cajon 8 6 0
+p0 placa 11 6 0 enlace=chica
+chica puerta 14 3 0 largo=2 eje=1
+gal casillero 17 4 3072 aparato=galletas
+v1 vigi 5 5 2048 texto=Vigi:_empuje_la_caja_con_Cuadrado_hasta_el_hueco_de_la_placa.
+v3 vigi 33 20 2048 texto=Vigi:_suba_por_los_archivadores_para_volver_adentro.
+salida puerta 26 16 0 largo=2 eje=1
+p1 placa 21 16 0 enlace=salida
+p2 placa 21 22 0 enlace=salida
+c1 cajon 15 22 0
+c2 cajon 31 16 0
+m1 mapache 16.5 23.5 2048
+m2 mapache 23 20 2048
+cred credencial 23 29 0
+k1 punto 6 7 0
+k2 punto 6.5 12 0
+k3 punto 23 13 0
+k4 punto 32 19 0
+k5 punto 12 25 0
+d0 escritorio 2 13 1024
+d1 escritorio 2 16 1024
+d2 escritorio 8 25 0
+d3 escritorio 18 25 0
+d4 escritorio 23.7812 25 3072
+d5 escritorio 2 2 0
+d6 escritorio 12 2 0
+ma0 maceta 1.32812 1.32812 0
+ma2 maceta 1.32812 11.3281 0
+ma3 maceta 25.2812 11.3281 0
+ma4 maceta 1.32812 26.2812 0
+ma5 maceta 25.2812 26 0
+ma6 maceta 12 20 0
+ma8 maceta 38.2812 9.32812 0
+ma9 maceta 18.2812 30.2812 0
+so1 sofa 7 1.4375 0
+so2 sofa 6 26.1719 2048
+so3 sofa 15 11.4375 0
+ex1 expendedora 1.38281 6 1024
+ex2 expendedora 25.2266 24 3072
+tq1 torniquete 4 8.125 0
+cu1 cuadro 3 8 0
+cu2 cuadro 11 8 0
+cu3 cuadro 4 26 0
+cu4 cuadro 15 26 0
+cu6 cuadro 23 30 0
+ca2 cono 37 13 0
+mc montacargas 37 24 2048
+[tejon]
+puesto 4 24 0 90
+puesto 4 17 3072 70
+puesto 10 17 0 60
+puesto 10 24 1024 70
+[camaras]
+c1 3 12 44 650 470 Sala central
+c2 24 24 44 2650 480 Puerta de salida
+c3 37 25 40 2500 450 Cochera

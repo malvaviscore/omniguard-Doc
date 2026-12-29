@@ -1,0 +1,297 @@
+# Vehículo de ronda, persecución y patines cohete.
+[datos]
+nombre = Entrega urgente
+modulo = 4
+inicio = 17 16 0
+paleta = perimetro
+vista = 10
+objetivo = El mapache huyó en un carrito de golf.
+pista1 = Vigi: empuje el cajón al taller, tome la batería y abra el portón.
+pista2 = Vigi: al volante, las tablas del medio acortan. Tres topes.
+pista3 = Vigi: patines con Círculo y derecho a la rampa. Ella hace el resto.
+[suelo]
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+RRRRRccccccccccccccccccccccccccccccccccccccccccccccccccccccRRRRR
+RRRRRccccccccccccccccccccccccccccccccccccccccccccccccccccccRRRRR
+RRRRRccccccccccccccccccccccccccccccccccccccccccccccccccccccRRRRR
+RRRRRcccnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnncccRRRRR
+RRRRRcccnccccccccccccccccccccccccccccccccccccccccccccccncccRRRRR
+RRRRRcccnccccccccccccccccccccccccccccccccccccccccccccccncccRRRRR
+RRRRRcccnccccccccccccccccccccccccccccccccccccccccccccccncccRRRRR
+RRRRRcccncccRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRcccncccRRRRR
+RRRRRcccncccjjjjjjjjjjjjjjzzzzzzzzzzzjjjjjjjjjjjjjjjcccncccRRRRR
+RRRRRcccncccttttttttttttttmmmmmmmmmmmtttttttttttttttcccncccRRRRR
+RRRRRcccncccttttttttttttttmmmmmmmmmmmtttttttttttttttcccncccRRRRR
+RRRRRcccncccjjjjjjjjjjjjjjzzzzzzzzzzzjjjjjjjjjjjjjjjcccncccRRRRR
+RRRRRcccncccRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRcccncccRRRRR
+RRRRRcccncccRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRcccncccRRRRR
+RRRRRcccncccRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRcccncccRRRRR
+RRRRRcccncccRRRRRRRRRRRRRRRRRRRRRRRRRRmmzzzzmmmtttttcccncccRRRRR
+RRRRRcccncccRRRRRRRRRRRRRRRRRRRRRRRRRRmmzzzzmmmtttttcccncccRRRRR
+RRRRRcccncccRRRRRRRRRRRRRRRRRRRRRRRRRRmmzzzzmmmtttttcccncccRRRRR
+RRRRRcccncccRRRRRRRRRRRRRRRRRRRRRRRRRRmmzzzzmmmtttttcccncccRRRRR
+RRRRRcccncccRRRRRRRRRRRRRRRRRRRRRRRRRRmmzzzzmmmtttttcccncccRRRRR
+RRRRRcccncccRRRRRRRRRRRRRRRRRRRRRRRRRRmmzzzzmmmtttttcccncccRRRRR
+RRRRRcccncccRRRRRRRRRRRRRRRRRRRRRRRRRRmmzzzzmmmtttttcccncccRRRRR
+RRRRRcccncccrjjjjjjjjjjjjjjjjjjRRRRRRRRRRRRRRRRRtttRcccncccRRRRR
+RRRRRcccncccrjjjjjjjjjjjjjjjjjjtttttttzzzzzzmmmtttttcccncccRRRRR
+RRRRRcccncccrjjjjjjjjjjjjjjjjjjtttttttzzzzzzmmmtttttcccncccRRRRR
+RRRRRcccncccrjjjjjjjjjjjjjjjjjjtttttttzzzzzzmmmtttttcccncccRRRRR
+RRRRRcccncccrjjjjjjjjjjjjjjjjjjnnnnnnnzzzzzzmmmnnnnncccncccRRRRR
+RRRRRcccncccrjjjjjjjjjjjjjjjjjjtttttttzzzzzzmmmtttttcccncccRRRRR
+RRRRRcccncccrjjjjjjjjjjjjjjjjjjtttttttzzzzzzmmmtttttcccncccRRRRR
+RRRRRcccncccrjjjjjjjjjjjjjjjjjjtttttttzzzzzzmmmtttttcccncccRRRRR
+RRRRRcccncccrjjjjjjjjjjjjjjjjjjRRRRRRRRRRRRRRRRRRRRRcccncccRRRRR
+RRRRRcccncccrjjjjjjjjjjjjjjjjjjRRRRRRRRRRRRRRRRRRRRRcccncccRRRRR
+RRRRRcccncccrjjjjjjjjjjmmmmmjjjRRRRRRRRRRRRRRRRRRRRRcccncccRRRRR
+RRRRRcccncccrjjjjjjjjjjmmmmmjjjRRRRRRRRRRRRRRRRRRRRRcccncccRRRRR
+RRRRRcccncccrjjjjjjjjjjmmmmmjjjRRRRRRRRRRRRRRRRRRRRRcccncccRRRRR
+RRRRRcccncccrjjjjjjjjjjmmmmmjjjRRRRRRRRRRRRRRRRRRRRRcccncccRRRRR
+RRRRRcccnccctjjjjjjjjjjmmmmmjjjRRRRRRRRRRRRRRRRRRRRRcccncccRRRRR
+RRRRRcccncccttjjjjjjjjjjjjjjjjjRRRRRRRRRRRRRRRRRRRRRcccncccRRRRR
+RRRRRcccnccctjjjjjjjjjjjjjjjjjjRRRRRRRRRRRRRRRRRRRRRcccncccRRRRR
+RRRRRcccncccrjjjjjjjjjjjjjjjjjjRRRRRRRRRRRRRRRRRRRRRcccncccRRRRR
+RRRRRcccncccrjtttttttjjjjjjjjjjRRRRRRRRRRRRRRRRRRRRRcccncccRRRRR
+RRRRRcccncccrjtttttttjjjjjjjjjjRRRRRRRRRRRRRRRRRRRRRcccncccRRRRR
+RRRRRcccncccrjtttttttjjjjjjjjjjRRRRRRRRRRRRRRRRRRRRRcccncccRRRRR
+RRRRRcccncccrjtttttttjjjjjjjjjjRRRRRRRRRRRRRRRRRRRRRcccncccRRRRR
+RRRRRcccncccrjtttttttjjjjjjjjjjRRRRRRRRRRRRRRRRRRRRRcccncccRRRRR
+RRRRRcccncccrjjjjjjjjjjjjjjjjjjRRRRRRRRRRRRRRRRRRRRRcccncccRRRRR
+RRRRRcccncccrrrrrrrrrrrrrrrrrrrRRRRRRRRRRRRRRRRRRRRRcccncccRRRRR
+RRRRRcccnccccccccccccccccccccccccccccccccccccccccccccccncccRRRRR
+RRRRRcccnccccccccccccccccccccccccccccccccccccccccccccccncccRRRRR
+RRRRRcccnccccccccccccccccccccccccccccccccccccccccccccccncccRRRRR
+RRRRRcccnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnncccRRRRR
+RRRRRccccccccccccccccccccccccccccccccccccccccccccccccccccccRRRRR
+RRRRRccccccccccccccccccccccccccccccccccccccccccccccccccccccRRRRR
+RRRRRccccccccccccccccccccccccccccccccccccccccccccccccccccccRRRRR
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+[altura]
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkccccccccccccccdeffffffffffffffedcccccccccccccccccccccckkkkk
+kkkkkccccccccccccccdeffffffffffffffedcccccccccccccccccccccckkkkk
+kkkkkccccccccccccccdeffffffffffffffedcccccccccccccccccccccckkkkk
+kkkkkccccccccccccccdeffffffffffffffedcccccccccccccccccccccckkkkk
+kkkkkccccccccccccccdeffffffffffffffedcccccccccccccccccccccckkkkk
+kkkkkccccccccccccccdeffffffffffffffedcccccccccccccccccccccckkkkk
+kkkkkccccccccccccccdeffffffffffffffedcccccccccccccccccccccckkkkk
+kkkkkccccccciiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiccccccckkkkk
+kkkkkccccccccccccccccccccc66666666666cccccccccccccccccccccckkkkk
+kkkkkcccccccccccccccccccccccccccccccccccccccccccccccccccccckkkkk
+kkkkkcccccccccccccccccccccccccccccccccccccccccccccccccccccckkkkk
+kkkkkccccccccccccccccccccc66666666666cccccccccccccccccccccckkkkk
+kkkkkdddddddiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiccccccckkkkk
+kkkkkeeeeeeeiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiccccccckkkkk
+kkkkkfffffffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiccccccckkkkk
+kkkkkfffffffiiiiiiiiiiiiiiiiiiiiiiiiiiee6666edccccccccccccckkkkk
+kkkkkfffffffiiiiiiiiiiiiiiiiiiiiiiiiiiee6666edccccccccccccckkkkk
+kkkkkfffffffiiiiiiiiiiiiiiiiiiiiiiiiiiee6666edccccccccccccckkkkk
+kkkkkfffffffiiiiiiiiiiiiiiiiiiiiiiiiiiee6666edccccccccccccckkkkk
+kkkkkeeeeeeeiiiiiiiiiiiiiiiiiiiiiiiiiiee6666edccccccccccccckkkkk
+kkkkkdddddddiiiiiiiiiiiiiiiiiiiiiiiiiiee6666edccccccccccccckkkkk
+kkkkkccccccciiiiiiiiiiiiiiiiiiiiiiiiiiee6666edccccccccccccckkkkk
+kkkkkcccccccccccccccccccccccccciiiiiiiiiiiiiiiiiccciccccccckkkkk
+kkkkkccccccccccccccccccccccccccccccccc666666edccccccccccccckkkkk
+kkkkkccccccccccccccccccccccccccccccccc666666edccccccccccccckkkkk
+kkkkkccccccccccccccccccccccccccccccccc666666edccccccccccccckkkkk
+kkkkkccccccccccccccccccccccccccccccccc666666edccccccccccccckkkkk
+kkkkkccccccccccccccccccccccccccccccccc666666edccccccccccccckkkkk
+kkkkkccccccccccccccccccccccccccccccccc666666edccccccccccccckkkkk
+kkkkkccccccccccccccccccccccccccccccccc666666edccccccccccccckkkkk
+kkkkkcccccccccccccccccccccccccciiiiiiiiiiiiiiiiiiiiiccccccckkkkk
+kkkkkcccccccccccccccccccccccccciiiiiiiiiiiiiiiiiiiiiccccccckkkkk
+kkkkkcccccccccccccccccclllllccciiiiiiiiiiiiiiiiiiiiiccccccckkkkk
+kkkkkcccccccccccccccccclllllccciiiiiiiiiiiiiiiiiiiiiccccccckkkkk
+kkkkkcccccccccccccccccclllllccciiiiiiiiiiiiiiiiiiiiiccccccckkkkk
+kkkkkcccccccccccccccccclllllccciiiiiiiiiiiiiiiiiiiiiccccccckkkkk
+kkkkkcccccccccccccccccclllllccciiiiiiiiiiiiiiiiiiiiiccccccckkkkk
+kkkkkcccccccccccccccccccccccccciiiiiiiiiiiiiiiiiiiiiccccccckkkkk
+kkkkkcccccccccccccccccccccccccciiiiiiiiiiiiiiiiiiiiiccccccckkkkk
+kkkkkcccccccccccccccccccccccccciiiiiiiiiiiiiiiiiiiiiccccccckkkkk
+kkkkkcccccccccccccccccccccccccciiiiiiiiiiiiiiiiiiiiiccccccckkkkk
+kkkkkcccccccccccccccccccccccccciiiiiiiiiiiiiiiiiiiiiccccccckkkkk
+kkkkkcccccccccccccccccccccccccciiiiiiiiiiiiiiiiiiiiiccccccckkkkk
+kkkkkcccccccccccccccccccccccccciiiiiiiiiiiiiiiiiiiiiccccccckkkkk
+kkkkkcccccccccccccccccccccccccciiiiiiiiiiiiiiiiiiiiiccccccckkkkk
+kkkkkcccccccccccccccccccccccccciiiiiiiiiiiiiiiiiiiiiccccccckkkkk
+kkkkkcccccccccccccccccccccccccciiiiiiiiiiiiiiiiiiiiiccccccckkkkk
+kkkkkcccccccccccccccccccccccdefffffffffedcccccccccccccccccckkkkk
+kkkkkcccccccccccccccccccccccdefffffffffedcccccccccccccccccckkkkk
+kkkkkcccccccccccccccccccccccdefffffffffedcccccccccccccccccckkkkk
+kkkkkcccccccccccccccccccccccdefffffffffedcccccccccccccccccckkkkk
+kkkkkcccccccccccccccccccccccdefffffffffedcccccccccccccccccckkkkk
+kkkkkcccccccccccccccccccccccdefffffffffedcccccccccccccccccckkkkk
+kkkkkcccccccccccccccccccccccdefffffffffedcccccccccccccccccckkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+[rampa]
+................................................................
+................................................................
+................................................................
+................................................................
+................................................................
+..................>>>..............<<<..........................
+..................>>>..............<<<..........................
+..................>>>..............<<<..........................
+..................>>>..............<<<..........................
+..................>>>..............<<<..........................
+..................>>>..............<<<..........................
+..................>>>..............<<<..........................
+................................................................
+................................................................
+................................................................
+................................................................
+.....vvvvvvv....................................................
+.....vvvvvvv....................................................
+.....vvvvvvv....................................................
+................................................................
+.............................................<<.................
+.............................................<<.................
+.............................................<<.................
+.............................................<<.................
+.....^^^^^^^.................................<<.................
+.....^^^^^^^.................................<<.................
+.....^^^^^^^.................................<<.................
+................................................................
+.............................................<<.................
+.............................................<<.................
+.............................................<<.................
+.............................................<<.................
+.............................................<<.................
+.............................................<<.................
+.............................................<<.................
+................................................................
+................................................................
+................................................................
+................................................................
+................................................................
+................................................................
+................................................................
+................................................................
+................................................................
+................................................................
+................................................................
+................................................................
+................................................................
+................................................................
+................................................................
+................................................................
+................................................................
+...........................>>>.........<<<......................
+...........................>>>.........<<<......................
+...........................>>>.........<<<......................
+...........................>>>.........<<<......................
+...........................>>>.........<<<......................
+...........................>>>.........<<<......................
+...........................>>>.........<<<......................
+................................................................
+................................................................
+................................................................
+................................................................
+................................................................
+[objetos]
+fw0 borde 5 14 1024 clase=1
+fw1 borde 5 30 1024 clase=1
+fw2 borde 5 44 1024 clase=1
+fe0 borde 58 18 3072 clase=1
+fe1 borde 58 34 3072 clase=1
+fe2 borde 58 50 3072 clase=1
+fn0 borde 22 58 2048 clase=1
+fs0 borde 22 5 0 clase=1
+fn1 borde 42 58 2048 clase=1
+fs1 borde 42 5 0 clase=1
+va0 borde 11 28 1024 clase=2
+va1 borde 11 42 1024 clase=2
+va2 borde 52 30 1024 clase=2
+va3 borde 20 52 0 clase=2
+va4 borde 44 52 0 clase=2
+va5 borde 24 11 0 clase=2
+va6 borde 46 11 0 clase=2
+va7 borde 30 47 0 clase=2
+va8 borde 30 50 0 clase=2
+ch0 borde 9 31 0 clase=3
+ch1 borde 27 54 700 clase=3
+ch2 borde 54 38 1400 clase=3
+ch3 borde 34 7 2100 clase=3
+ch4 borde 18 48 2800 clase=3
+le0 borde 11 46 3072 clase=4
+le1 borde 52 51 1024 clase=4
+le2 borde 5 22 1024 clase=4
+le3 borde 58 26 3072 clase=4
+le4 borde 14 58 2048 clase=4
+cn0 cono 6 9 0
+cn1 cono 6 54 0
+cn2 cono 57 54 0
+cn3 cono 57 9 0
+cn4 cono 24 48 0
+cn5 cono 38 49 0
+patrulla patrulla 16 15 1024
+v1 vigi 20 19 2048 texto=Vigi:_el_vehículo_no_tiene_batería._Mire_arriba_del_taller.
+rondin rondin 16 21 3072
+bat bateria 25 24 0
+k1 cajon 21 29 0
+pue puerta 12 20 0 largo=3 eje=1
+pal palanca 27 14 0 enlace=pue
+v2 vigi 24 14 1024 texto=Vigi:_esa_palanca_abre_el_portón_del_camino.
+carrito carrito 8 25 0
+m1 mapache 8 25 0
+pat casillero 50 34.5 2048 aparato=patines
+v3 vigi 50 30 1024 texto=Vigi:_patines_cohete._Tome_impulso_en_la_rampa_y_salte.
+v4 vigi 45.5 39 1024 texto=Vigi:_allá_brilla_algo._Hace_falta_mucho_impulso.
+cred credencial 38.5 40 0
+p1 punto 16 18 0
+p2 punto 51 31 0
+p3 punto 36 32 0
+k2 contenedor 16 31 0
+k3 contenedor 28 19 1024
+q0 pila 14 35 0
+t0 tambor 25 19 0
+t1 tambor 34 34 0
+a0 arbusto 14 28 0
+a1 arbusto 26 31 0
+a2 arbusto 18 34 0
+cs caseta 28 30 3072
+mol molino 29 34 0
+arb0 arbol 2 10 0 arriba=20
+arb1 arbol 2 50 0 arriba=20
+arb2 arbol 61 20 0 arriba=20
+arb3 arbol 61 48 0 arriba=20
+arb4 arbol 20 61 0 arriba=20
+arb5 arbol 44 61 0 arriba=20
+arb6 arbol 30 2 0 arriba=20
+cv0 roca 5 15 0
+cv1 roca 5 44 700
+cv2 roca 20 58 1400
+cv3 roca 44 58 200
+cv4 roca 58 39 2100
+cv5 roca 58 13 2800
+cv6 roca 30 5 500
+cv7 arbusto 22 33 0
+cv8 arbusto 17 31 0
+cv9 arbusto 5 30 0
+cv10 arbusto 58 30 0
+cv11 arbusto 36 30 0
+[tejon]
+puesto 14 35 1024 240
+puesto 29 35 3072 60
+puesto 29 17 3072 90
+puesto 29 35 3072 30
+[camaras]
+c1 13 13 44 512 440 Depósito
+c2 50 39 42 2600 450 Puente roto
+c3 10 30 42 3900 430 Camino oeste

@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>OmniGuard — video</title>
+<script src="data.js"></script><script src="vigi3d.js"></script>
+<style>
+@font-face{font-family:Raj;font-weight:400;src:url("file:///C:/Users/fabia/OneDrive/Documentos/Arduino/cludecode/omnicontrol/brand/OmniGuard-Azul/editables/photoshop/fuentes/Rajdhani-Regular.ttf")}
+@font-face{font-family:Raj;font-weight:500;src:url("file:///C:/Users/fabia/OneDrive/Documentos/Arduino/cludecode/omnicontrol/brand/OmniGuard-Azul/editables/photoshop/fuentes/Rajdhani-Medium.ttf")}
+@font-face{font-family:Raj;font-weight:600;src:url("file:///C:/Users/fabia/OneDrive/Documentos/Arduino/cludecode/omnicontrol/brand/OmniGuard-Azul/editables/photoshop/fuentes/Rajdhani-SemiBold.ttf")}
+@font-face{font-family:Raj;font-weight:700;src:url("file:///C:/Users/fabia/OneDrive/Documentos/Arduino/cludecode/omnicontrol/brand/OmniGuard-Azul/editables/photoshop/fuentes/Rajdhani-Bold.ttf")}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#05060A;color:#E8EBF2;font-family:Raj,sans-serif;font-weight:500}
+#stage{position:absolute;inset:0;overflow:hidden}
+#bg{position:absolute;inset:-64px;background-image:linear-gradient(rgba(61,107,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(61,107,255,.055) 1px,transparent 1px);background-size:64px 64px}
+#bgglow{position:absolute;inset:0;background:radial-gradient(1100px 700px at 50% 42%,rgba(36,72,216,.20),transparent 70%),radial-gradient(1400px 900px at 50% 50%,transparent 55%,rgba(0,0,0,.75))}
+.scene{position:absolute;inset:0;display:none}
+.abs,.scene [data-k],.scene [style^="left:"],.scene [style*=";left:"],.scene [style^="right:"],.scene [style*=";right:"]{position:absolute}
+.scene .rel{position:relative}
+.card{background:linear-gradient(180deg,#10141D,#0C0F16);border:1px solid #222A39;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.ic{display:inline-block;vertical-align:middle}
+.ic svg{width:100%;height:100%;display:block}
+.muted{color:#8A93A6}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-weight:600;font-size:20px;background:#151B27;border:1px solid #2A3447;color:#C9D1E3}
+#title{position:absolute;left:60px;top:36px;display:flex;align-items:center;gap:14px;font-size:30px;font-weight:700;letter-spacing:.5px}
+#title .num{color:#3D6BFF;font-size:30px}
+#title .bar{width:4px;height:30px;background:#3D6BFF;border-radius:2px}
+#logo{position:absolute;right:56px;top:40px;height:38px}
+#narr{position:absolute;left:30px;top:828px;width:230px;height:240px}
+#narr canvas{position:absolute;left:0;top:0;width:230px;height:230px}#narr .bang{position:absolute;left:170px;top:18px;font-size:54px;font-weight:700;color:#FF3B30;text-shadow:0 0 14px rgba(255,59,48,.9)}
+#narr .halo{position:absolute;left:0;top:10px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(61,107,255,.55),transparent 65%)}
+#cap{position:absolute;left:300px;right:300px;top:952px;height:110px;display:flex;align-items:center;justify-content:center;text-align:center}
+#cap span{display:inline-block;max-width:1320px;font-size:36px;line-height:1.2;font-weight:600;padding:10px 26px;border-radius:14px;background:rgba(5,6,10,.78);border:1px solid rgba(61,107,255,.25);color:#F0F2F7}
+#cursor{position:absolute;left:0;top:0;width:34px;height:40px;z-index:50;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
+.ripple{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:3px solid #7C9AFF;z-index:49}
+#black{position:absolute;inset:0;background:#000;z-index:100;pointer-events:none}
+/* ventana de la consola */
+.win{z-index:0;left:200px;top:110px;width:1520px;height:780px;background:#0A0D13;border:1px solid #232B3A;border-radius:16px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.65)}
+.wbar{position:absolute;left:0;right:0;top:0;height:55px;display:flex;align-items:center;gap:6px;padding:0 16px;background:#0F131B;border-bottom:1px solid #1F2633}
+.wlogo{height:24px;margin-right:18px}
+.tab{padding:7px 14px;border-radius:8px;color:#7D869A;font-size:19px;font-weight:600;white-space:nowrap}
+.tab.on{background:rgba(61,107,255,.16);color:#fff;box-shadow:inset 0 -2px 0 #3D6BFF}
+.wusr{margin-left:auto;color:#8A93A6;font-size:17px;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.wbody{position:absolute;left:0;top:55px;right:0;bottom:0}
+.panel{background:#0E121A;border:1px solid #1E2533;border-radius:12px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;font-weight:700;font-size:22px;border:1px solid #2A3447;background:#161C29;color:#DDE3F0}
+.btn.blue{background:#2448D8;border-color:#3D6BFF;color:#fff}
+.btn.green{background:#14532D;border-color:#22C55E;color:#DCFCE7}
+.btn.red{background:#5B1212;border-color:#FF3B30;color:#FFE4E2}
+/* cámaras simuladas */
+.feed{position:absolute;inset:0;overflow:hidden;background:#0B1020;border-radius:10px}
+.feed svg.fs{position:absolute;inset:0;width:100%;height:100%}
+.feed::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
+.flbl{position:absolute;left:12px;top:10px;font-size:18px;font-weight:700;display:flex;gap:6px;align-items:center;background:rgba(0,0,0,.55);padding:3px 10px;border-radius:6px;z-index:2}
+.fts{position:absolute;right:12px;bottom:10px;font-size:16px;font-weight:600;color:#E5E7EB;background:rgba(0,0,0,.5);padding:2px 8px;border-radius:5px;z-index:2;font-variant-numeric:tabular-nums}
+.flive{position:absolute;right:12px;top:10px;font-size:15px;font-weight:700;color:#FF6B61;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:5px;z-index:2}
+.tagline{font-size:40px;font-weight:600;color:#C9D3EA;letter-spacing:1px}
+.bubble{background:#F0F1F4;color:#0A0A0C;font-weight:700;font-size:40px;padding:10px 26px;border-radius:22px}
+.bubble::after{content:"";position:absolute;left:30px;bottom:-16px;border:10px solid transparent;border-top:12px solid #F0F1F4}
+.node{display:flex;align-items:center;gap:14px;padding:0 20px;font-size:28px;font-weight:700}
+.h1{font-size:30px;font-weight:700}
+.sub{font-size:21px;color:#8A93A6;font-weight:500}
+.ok{color:#22C55E}.bad{color:#FF3B30}.warn{color:#F5B301}.acc{color:#7C9AFF}
+</style></head>
+<body><div id="stage">
+<div id="bg"></div><div id="bgglow"></div>
+<div id="scenes"></div>
+<div id="title"><span class="bar"></span><span class="num"></span><span class="txt"></span></div>
+<img id="logo">
+<div id="narr"><div class="halo"></div><canvas width="300" height="300"></canvas><div class="bang">!</div></div>
+<div id="cap"><span></span></div>
+<div class="ripple" id="rip"></div>
+<svg id="cursor" viewBox="0 0 34 40"><path d="M3 2 L3 32 L11 25 L16 37 L22 34.5 L17 23 L28 23 Z" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round"/></svg>
+<div id="black"></div>
+</div>
+<script>
+const D = window.DATA, B = D.brand, ICON = D.icons;
+const AZ = B + '/OmniGuard-Azul/logos/svg/';
+const VIGI = (p) => B + '/mascota/svg/vigi-' + p + '-azul.svg';
+const E = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+const ease = (x) => ((x = E(x)), x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const out = (x) => ((x = E(x)), 1 - Math.pow(1 - x, 3));
+const back = (x) => { x = E(x); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const P = (t, a, d) => E((t - a) / d);
+const L = (a, b, p) => a + (b - a) * p;
+function tf(el, o = {}) {
+  if (!el) return;
+  if (o.o !== undefined) el.style.opacity = o.o;
+  const x = o.x || 0, y = o.y || 0, s = o.s === undefined ? 1 : o.s, r = o.r || 0;
+  el.style.transform = `translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)` + (o.extra || '');
+}
+const pop = (el, p) => tf(el, { o: E(p * 4), s: p <= 0 ? 0.6 : L(0.6, 1, back(p)) });
+const up = (el, p, d = 30) => tf(el, { o: ease(p), y: (1 - ease(p)) * d });
+const fade = (el, o) => { if (el) el.style.opacity = o; };
+const ic = (n, s, c = 'currentColor', extra = '') => `<span class="ic" style="width:${s}px;height:${s}px;color:${c};${extra}">${ICON[n]}</span>`;
+const X = {
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  eye: '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  film: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  printer: '<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',
+  db: '<ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/>',
+  monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  speaker: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  nfc: '<path d="M8 8a6 6 0 0 1 0 8M11 6a9 9 0 0 1 0 12M14 4a12 12 0 0 1 0 16"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>',
+  arrow: '<path d="M9 6l6 6-6 6"/>',
+};
+const xi = (n, s, c = 'currentColor', sw = 1.7) => `<svg class="ic" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${X[n]}</svg>`;
+
+/* ---------- cámaras simuladas ---------- */
+const FEEDSVG = [
+  // 0 fachada exterior de noche
+  `<rect width="320" height="180" fill="#0D1630"/><rect y="0" width="320" height="70" fill="#131F44"/>
+   <rect x="40" y="30" width="170" height="120" fill="#1A2138"/>${[0,1,2,3].map(r=>[0,1,2,3,4].map(c=>`<rect x="${52+c*31}" y="${40+r*22}" width="20" height="13" fill="${(r*5+c)%3? '#2A3354':'#E8C76A'}" opacity="${(r*5+c)%3?1:.8}"/>`).join('')).join('')}
+   <rect x="106" y="120" width="38" height="30" fill="#0A0E1A"/><rect x="0" y="150" width="320" height="30" fill="#1C2233"/>
+   <rect x="230" y="60" width="70" height="90" fill="#161C2F"/><circle cx="270" cy="58" r="6" fill="#F5E6A8" opacity=".7"/>
+   <g class="mv"><circle cx="0" cy="128" r="5" fill="#9AA6C2"/><rect x="-5" y="133" width="10" height="17" rx="3" fill="#6E7BA0"/></g>`,
+  // 1 hall interior
+  `<rect width="320" height="180" fill="#1B1F2B"/><polygon points="0,180 320,180 240,110 80,110" fill="#2A3040"/>
+   ${[0,1,2,3,4].map(i=>`<line x1="${80+i*40}" y1="110" x2="${-40+i*100}" y2="180" stroke="#3A4256" stroke-width="1"/>`).join('')}
+   <rect x="80" y="30" width="160" height="80" fill="#222838"/><rect x="120" y="55" width="80" height="55" fill="#0F1320"/>
+   <rect x="20" y="40" width="40" height="120" fill="#262C3C"/><rect x="260" y="40" width="40" height="120" fill="#262C3C"/>
+   <rect x="160" y="122" width="90" height="22" rx="3" fill="#3B4560"/>
+   <g class="mv"><circle cx="0" cy="118" r="7" fill="#C9B8A0"/><rect x="-7" y="125" width="14" height="26" rx="4" fill="#4C6FD8"/></g>`,
+  // 2 estacionamiento
+  `<rect width="320" height="180" fill="#262A33"/>${[0,1,2,3,4,5,6].map(i=>`<line x1="${20+i*48}" y1="40" x2="${i*48-10}" y2="100" stroke="#C8CCD4" stroke-width="2" opacity=".6"/>`).join('')}
+   <rect x="0" y="0" width="320" height="38" fill="#1A1E26"/>
+   ${[[30,58,'#7A2E2E'],[126,58,'#2E4A7A'],[222,58,'#6C6F78']].map(([x,y,c])=>`<rect x="${x}" y="${y}" width="40" height="26" rx="5" fill="${c}"/>`).join('')}
+   <rect x="0" y="110" width="320" height="70" fill="#2E323C"/><line x1="0" y1="145" x2="320" y2="145" stroke="#E8C76A" stroke-dasharray="14 10" stroke-width="2" opacity=".7"/>
+   <g class="mv"><rect x="-30" y="122" width="58" height="30" rx="7" fill="#C0C6D2"/><rect x="-18" y="126" width="30" height="10" rx="2" fill="#2B3445"/></g>`,
+  // 3 bodega 360 (ojo de pez)
+  `<rect width="320" height="180" fill="#05070C"/><circle cx="160" cy="90" r="88" fill="#1F232C"/>
+   ${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return `<line x1="${160+Math.cos(a)*25}" y1="${90+Math.sin(a)*25}" x2="${160+Math.cos(a)*86}" y2="${90+Math.sin(a)*86}" stroke="#3A3F4C" stroke-width="10"/>`}).join('')}
+   <circle cx="160" cy="90" r="25" fill="#2B303B"/><circle cx="160" cy="90" r="88" fill="none" stroke="#000" stroke-width="6"/>
+   <g class="mv"><circle cx="0" cy="0" r="7" fill="#D8B98F"/></g>`,
+];
+function feed(kind, label, type, key = '') {
+  return `<div class="feed" data-kind="${kind}"><svg class="fs" ${key ? `data-k="${key}"` : ''} viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" style="transform-origin:50% 50%">${FEEDSVG[kind]}</svg>
+  <div class="flbl">${ic(type, 20)} ${label}</div><div class="flive">● EN VIVO</div><div class="fts">20/12/2026 14:32:00</div></div>`;
+}
+function updFeeds(root, t) {
+  const s = 14 * 3600 + 32 * 60 + 5 + Math.floor(t);
+  const ts = `20/12/2026 ${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  root.querySelectorAll('.feed').forEach((f) => {
+    f.querySelector('.fts').textContent = ts;
+    const k = +f.dataset.kind, mv = f.querySelector('.mv');
+    if (k === 0) mv.setAttribute('transform', `translate(${(t * 22) % 360 - 20},0)`);
+    if (k === 1) mv.setAttribute('transform', `translate(${100 + Math.sin(t * 0.6) * 80},0)`);
+    if (k === 2) mv.setAttribute('transform', `translate(${(t * 45) % 400 - 40},0)`);
+    if (k === 3) mv.setAttribute('transform', `translate(${160 + Math.cos(t * 0.7) * 55},${90 + Math.sin(t * 0.7) * 55})`);
+    f.querySelector('.flive').style.opacity = 0.55 + 0.45 * Math.round((Math.sin(t * 3) + 1) / 2);
+  });
+}
+const TABS = ['Monitor', 'Video en vivo', 'Alarmas', 'Control de acceso', 'Mapas', 'Telefonía', 'Operadores'];
+const WX = 201, WY = 166; // origen del cuerpo de la ventana en la página
+function win(active, inner) {
+  return `<div class="win" data-k="win"><div class="wbar"><img class="wlogo" src="${AZ}horizontal-blanco.svg">${TABS.map((t) => `<span class="tab ${t === active ? 'on' : ''}">${t}</span>`).join('')}<span class="wusr">${xi('user', 18)} operador1 · Anexo 2001</span></div><div class="wbody">${inner}</div></div>`;
+}
+function miniUI() {
+  return `<div style="position:absolute;inset:10px;border-radius:6px;background:#0A0D13;overflow:hidden">
+   <div style="height:16px;background:#0F131B;border-bottom:1px solid #1F2633;display:flex;gap:4px;padding:4px 6px">${[1,0,0,0,0].map(a=>`<i style="width:26px;height:7px;border-radius:3px;background:${a?'#3D6BFF':'#262E3E'}"></i>`).join('')}</div>
+   <div style="position:absolute;left:6px;right:6px;top:22px;bottom:6px;display:grid;grid-template-columns:1fr 1fr;gap:4px">${['#1A2B55','#2A2F3E','#262A33','#1F232C'].map(c=>`<i style="background:${c};border-radius:3px"></i>`).join('')}</div></div>`;
+}
+
+/* ---------- cursor ---------- */
+function cpath(t, keys) {
+  if (t <= keys[0][0]) return [keys[0][1], keys[0][2]];
+  for (let i = 1; i < keys.length; i++) {
+    if (t <= keys[i][0]) { const p = ease((t - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0])); return [L(keys[i - 1][1], keys[i][1], p), L(keys[i - 1][2], keys[i][2], p)]; }
+  }
+  const k = keys[keys.length - 1]; return [k[1], k[2]];
+}
+
+/* ---------- escenas ---------- */
+const SC = {};
+const MODS = [['Video', 'camara-domo'], ['Alarmas', 'sirena'], ['Control de acceso', 'lector-tarjetas'], ['Mapas', 'mapa-enlazado'], ['Telefonía', 'intercomunicador']];
+
+SC.intro = {
+  build: () => `
+   <div data-k="glow" style="left:520px;top:200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(61,107,255,.45),transparent 65%)"></div>
+   ${[0,1,2].map(i=>`<div data-k="r${i}" style="left:670px;top:310px;width:300px;height:300px;border-radius:50%;border:2px solid #3D6BFF"></div>`).join('')}
+   <img data-k="shield" src="${AZ}escudo-azul.svg" style="left:710px;top:310px;width:220px">
+   <img data-k="word" src="${AZ}wordmark-blanco.svg" style="left:560px;top:640px;width:520px">
+   <div data-k="tag" class="tagline" style="left:420px;top:760px;width:800px;text-align:center">Plataforma de seguridad integral</div>
+   <div data-k="mods" style="left:420px;top:840px;width:800px;display:flex;justify-content:center;gap:34px">${MODS.map(([n,i])=>`<div class="rel" style="display:flex;flex-direction:column;align-items:center;gap:6px;color:#7C9AFF">${ic(i,40)}<span style="font-size:18px;color:#AEB7CC;font-weight:600">${n}</span></div>`).join('')}</div>
+   <canvas data-k="vigi" width="560" height="560" style="left:1150px;top:250px;width:460px;height:460px"></canvas>
+   <div data-k="bub" class="bubble" style="left:1450px;top:250px">¡Hola!</div>`,
+  update(lt, S) {
+    const { e, K } = S;
+    pop(e.shield, P(lt, 0.1, 0.8));
+    fade(e.glow, 0.8 * ease(P(lt, 0.1, 1)) * (0.85 + 0.15 * Math.sin(lt * 2)));
+    for (let i = 0; i < 3; i++) { const ph = ((lt * 0.45) + i / 3) % 1; tf(e['r' + i], { o: (1 - ph) * 0.5 * E((lt - 0.6) * 2), s: 0.7 + ph * 1.3 }); }
+    up(e.word, P(lt, 0.7, 0.7));
+    up(e.tag, P(lt, K('qué es'), 0.7));
+    [...e.mods.children].forEach((c, i) => up(c, P(lt, K('módulos') - 0.4 + i * 0.15, 0.5), 20));
+    const p = P(lt, 0.25, 0.7);
+    tf(e.vigi, { o: E(p * 3), y: (1 - back(p)) * -90 });
+    S.vg = S.vg || makeVigi(e.vigi);
+    S.vg('feliz', Math.max(lt, 0), S.sc.env[Math.floor((lt - S.sc.lead) * D.fps)] || 0, { wave: lt > 0.8 && lt < 4.5, yaw: -2 * Math.PI * (1 - out(P(lt, 0.25, 1.4))) });
+    pop(e.bub, P(lt, 0.6, 0.4)); e.bub.style.opacity = E(P(lt, 0.6, 0.15)) * (1 - P(lt, 3.6, 0.4));
+  },
+};
+
+SC.que = {
+  build() {
+    const pos = [[960, 200], [1245, 407], [1136, 743], [784, 743], [675, 407]];
+    return `<div data-k="hub" style="left:0;top:0;width:1920px;height:1080px;transform-origin:960px 500px">
+     <svg style="position:absolute;inset:0" width="1920" height="1080">${pos.map(([x, y], i) => `<line data-k="l${i}" x1="960" y1="490" x2="${x}" y2="${y}" stroke="#3D6BFF" stroke-width="3" stroke-opacity=".55" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`).join('')}</svg>
+     <div data-k="core" style="left:860px;top:390px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#152255,#0B1028);border:2px solid #3D6BFF;box-shadow:0 0 60px rgba(61,107,255,.45);display:flex;align-items:center;justify-content:center"><img src="${AZ}escudo-azul.svg" style="width:96px"></div>
+     ${MODS.map(([n, ic2], i) => `<div data-k="n${i}" class="card node" style="left:${pos[i][0] - 130}px;top:${pos[i][1] - 44}px;width:260px;height:88px">${ic(ic2, 42, '#7C9AFF')}<span>${n}</span></div>`).join('')}
+    </div>
+    <div data-k="desk" class="card" style="left:1180px;top:320px;width:280px;height:200px">${miniUI()}</div>
+    <div data-k="deskl" class="h1" style="left:1180px;top:535px;width:280px;text-align:center;display:flex;gap:10px;justify-content:center;align-items:center">${xi('monitor', 30, '#7C9AFF')} Escritorio</div>
+    <div data-k="eq" style="left:1478px;top:370px;font-size:90px;font-weight:700;color:#3D6BFF">=</div>
+    <div data-k="web" class="card" style="left:1560px;top:320px;width:280px;height:200px">${miniUI()}</div>
+    <div data-k="webl" class="h1" style="left:1560px;top:535px;width:280px;text-align:center;display:flex;gap:10px;justify-content:center;align-items:center">${xi('globe', 30, '#7C9AFF')} Web</div>
+    <div data-k="same" class="tagline" style="left:1140px;top:640px;width:740px;text-align:center;font-size:34px">Misma consola, en cualquier equipo</div>`;
+  },
+  update(lt, S) {
+    const { e, K } = S;
+    pop(e.core, P(lt, K('plataforma') - 0.3, 0.7));
+    const tk = [K('el video'), K('las alarmas'), K('el control'), K('los mapas'), K('la telefonía')];
+    tk.forEach((k, i) => { e['l' + i].setAttribute('stroke-dashoffset', 1 - out(P(lt, k - 0.5, 0.5))); pop(e['n' + i], P(lt, k - 0.15, 0.5)); });
+    const ph = ease(P(lt, K('Y lo mejor'), 1));
+    e.hub.style.transform = `translateX(${-470 * ph}px) scale(${1 - 0.28 * ph})`;
+    pop(e.desk, P(lt, K('escritorio') - 0.2, 0.5)); up(e.deskl, P(lt, K('escritorio'), 0.5), 15);
+    pop(e.web, P(lt, K('la web') - 0.1, 0.5)); up(e.webl, P(lt, K('la web'), 0.5), 15);
+    pop(e.eq, P(lt, K('idénticas') - 0.2, 0.5));
+    up(e.same, P(lt, K('puedes operar') - 0.2, 0.6));
+  },
+};
+
+SC.arq = {
+  build() {
+    const svc = [
+      ['db', 250, 250, 'db', 'Base de datos', 'Configuración, eventos e incidentes', []],
+      ['mq', 250, 640, 'controlador-acceso', 'Broker MQTT', 'Dispositivos de campo', ['sensor-movimiento', 'lector-tarjetas', 'cerradura', 'sirena']],
+      ['vd', 1290, 250, 'camara-domo', 'Video en tiempo real', 'Cámaras RTSP → WebRTC', ['camara-bala', 'camara-domo', 'camara-ptz', 'camara-360']],
+      ['as', 1290, 640, 'telefono-ip', 'Asterisk', 'Intercomunicadores SIP', ['intercomunicador', 'telefono-ip']],
+    ];
+    const lines = [['ldb', 780, 520, 630, 325], ['lmq', 780, 550, 630, 715], ['lvd', 1140, 520, 1290, 325], ['las', 1140, 550, 1290, 715], ['lc1', 775, 232, 900, 450], ['lc2', 1145, 232, 1020, 450]];
+    return `<svg style="position:absolute;inset:0" width="1920" height="1080">${lines.map(([k, x1, y1, x2, y2]) => `<line data-k="${k}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#3D6BFF" stroke-width="3" stroke-opacity=".6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`).join('')}</svg>
+     ${lines.map(([k]) => [0, 1].map((j) => `<div data-k="${k}p${j}" style="left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#9DB4FF;box-shadow:0 0 12px #3D6BFF"></div>`).join('')).join('')}
+     <div data-k="c1" class="card node" style="left:650px;top:150px;width:250px;height:82px;font-size:26px">${xi('monitor', 34, '#7C9AFF')} Escritorio</div>
+     <div data-k="c2" class="card node" style="left:1020px;top:150px;width:250px;height:82px;font-size:26px">${xi('globe', 34, '#7C9AFF')} Web</div>
+     <div data-k="srv" class="card" style="left:780px;top:450px;width:360px;height:165px;border-color:#3D6BFF;box-shadow:0 0 50px rgba(61,107,255,.35);padding:22px">
+       <div style="display:flex;gap:14px;align-items:center">${ic('servidor', 54, '#7C9AFF')}<div><div class="h1" style="font-size:27px;white-space:nowrap">Servidor OmniGuard</div><div class="sub">Núcleo central</div></div></div>
+       <div style="display:flex;gap:8px;margin-top:22px">${['Windows', 'Linux'].map((o, i) => `<span data-k="os${i}" class="chip" style="position:relative;font-size:18px">${o}</span>`).join('')}</div></div>
+     ${svc.map(([k, x, y, icn, t, s, dev]) => `<div data-k="${k}" class="card" style="left:${x}px;top:${y}px;width:380px;height:150px;padding:20px">
+        <div style="display:flex;gap:14px;align-items:center">${icn === 'db' ? xi('db', 46, '#7C9AFF') : ic(icn, 46, '#7C9AFF')}<div><div class="h1" style="font-size:27px">${t}</div><div class="sub" style="font-size:19px">${s}</div></div></div>
+        <div style="display:flex;gap:14px;margin-top:16px;color:#AEB7CC">${dev.map((d) => ic(d, 30)).join('')}</div></div>`).join('')}`;
+  },
+  update(lt, S) {
+    const { e, K } = S;
+    pop(e.c1, P(lt, 0.2, 0.5)); pop(e.c2, P(lt, 0.4, 0.5));
+    const ks = K('servidor central') - 0.3;
+    pop(e.srv, P(lt, ks, 0.6));
+    ['Windows', 'Linux'].forEach((w, i) => pop(e['os' + i], P(lt, K(w) - 0.15, 0.4)));
+    const times = { ldb: K('base de datos'), lmq: K('MQTT'), lvd: K('distribuye el video'), las: K('Asterisk'), lc1: ks + 0.4, lc2: ks + 0.6 };
+    const ends = { ldb: [780, 520, 630, 325], lmq: [780, 550, 630, 715], lvd: [1140, 520, 1290, 325], las: [1140, 550, 1290, 715], lc1: [775, 232, 900, 450], lc2: [1145, 232, 1020, 450] };
+    for (const k in times) {
+      const t0 = times[k];
+      e[k].setAttribute('stroke-dashoffset', 1 - out(P(lt, t0 - 0.4, 0.5)));
+      const [x1, y1, x2, y2] = ends[k];
+      for (let j = 0; j < 2; j++) {
+        const on = E((lt - t0 - 0.2) * 2);
+        let p = ((lt - t0) * 0.55 + j * 0.5) % 1; if (j === 1) p = 1 - p;
+        tf(e[k + 'p' + j], { o: on * Math.sin(Math.PI * p), x: L(x1, x2, p), y: L(y1, y2, p) });
+      }
+    }
+    pop(e.db, P(lt, times.ldb - 0.15, 0.5)); pop(e.mq, P(lt, times.lmq - 0.15, 0.5)); pop(e.vd, P(lt, times.lvd - 0.15, 0.5)); pop(e.as, P(lt, times.las - 0.15, 0.5));
+  },
+};
+
+const CAMS = [['Acceso principal', 'camara-bala', 'Bala'], ['Hall', 'camara-domo', 'Domo'], ['Estacionamiento', 'camara-ptz', 'PTZ'], ['Bodega', 'camara-360', '360°'], ['Pasillo', 'camara-domo', 'Domo'], ['Patio', 'camara-bala', 'Bala']];
+const GRID = { x: 316, y: 60, w: 1186, h: 649 };
+const cellR = (i) => { const w = (GRID.w - 12) / 2, h = (GRID.h - 12) / 2; return [GRID.x + (i % 2) * (w + 12), GRID.y + Math.floor(i / 2) * (h + 12), w, h]; };
+SC.video = {
+  build() {
+    const side = `<div class="panel" style="position:absolute;left:12px;top:12px;width:288px;height:697px">
+      <div style="position:absolute;left:16px;top:12px;font-size:22px;font-weight:700">Cámaras</div>
+      ${CAMS.map(([n, i, t], k) => `<div data-k="li${k}" style="left:10px;top:${48 + k * 70}px;width:268px;height:60px;border-radius:10px;display:flex;align-items:center;gap:12px;padding:0 12px;background:#131926;border:1px solid #1F2737">${ic(i, 32, '#7C9AFF')}<div><div style="font-size:21px;font-weight:700">${n}</div><div class="muted" style="font-size:16px">${t}</div></div></div>`).join('')}</div>`;
+    const tools = ['1×1', '2×2', '3×3', '4×4'].map((m, i) => `<div data-k="m${i}" class="btn" style="left:${316 + i * 78}px;top:12px;width:70px;height:36px;font-size:18px">${m}</div>`).join('');
+    const cells = [0, 1, 2, 3].map((i) => {
+      const [n, , , kind] = [...[CAMS[0], CAMS[1], CAMS[3], CAMS[2]][i], [0, 1, 3, 2][i]];
+      const c = [CAMS[0], CAMS[1], CAMS[3], CAMS[2]][i];
+      const inner = i === 3
+        ? `<div data-k="empty" style="inset:0;border:2px dashed #2F3A50;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#5D6780;font-size:24px">Arrastra una cámara aquí</div><div data-k="f3" style="inset:0">${feed(2, c[0], c[1], 'f3svg')}</div>
+           <div data-k="ptz" style="right:24px;bottom:52px;width:300px;height:200px">
+             <div style="position:absolute;right:0;bottom:0;width:180px;height:180px;border-radius:50%;background:rgba(10,13,19,.75);border:2px solid #3D6BFF">
+               ${[0, 90, 180, 270].map((a) => `<div style="position:absolute;left:66px;top:66px;width:48px;height:48px;transform:rotate(${a}deg) translateX(58px);color:#DDE3F0">${xi('arrow', 48)}</div>`).join('')}
+               <div style="position:absolute;left:70px;top:70px;width:40px;height:40px;border-radius:50%;background:#2448D8"></div></div>
+             <div class="btn" style="position:absolute;left:0;top:30px;width:64px;height:56px">${xi('plus', 30)}</div>
+             <div class="btn" style="position:absolute;left:0;top:100px;width:64px;height:56px">${xi('minus', 30)}</div></div>`
+        : feed(kind, c[0], c[1]);
+      return `<div data-k="c${i}" style="overflow:hidden;border-radius:10px">${inner}</div>`;
+    }).join('');
+    return win('Video en vivo', side + tools + cells) + `<div data-k="ghost" class="card" style="left:0;top:0;width:240px;height:56px;display:flex;align-items:center;gap:10px;padding:0 12px;border-color:#3D6BFF;font-weight:700;font-size:20px">${ic('camara-ptz', 28, '#7C9AFF')} Estacionamiento</div>`;
+  },
+  update(lt, S) {
+    const { e, K } = S;
+    const km = K('mosaico'), kd = K('arrastras'), kdb = K('doble clic'), kp = K('si es PTZ'), kmv = K('la mueves'), kz = K('zoom');
+    // mosaico: de 1×1 a 2×2
+    const pm = ease(P(lt, km + 0.15, 0.6));
+    e.m0.classList.toggle('blue', pm < 0.5); e.m1.classList.toggle('blue', pm >= 0.5);
+    const pe = ease(P(lt, kdb + 0.45, 0.6));
+    [0, 1, 2, 3].forEach((i) => {
+      const r = cellR(i);
+      let [x, y, w, h] = i === 0 ? [L(GRID.x, r[0], pm), L(GRID.y, r[1], pm), L(GRID.w, r[2], pm), L(GRID.h, r[3], pm)] : r;
+      if (i === 3) { x = L(r[0], GRID.x, pe); y = L(r[1], GRID.y, pe); w = L(r[2], GRID.w, pe); h = L(r[3], GRID.h, pe); }
+      Object.assign(e['c' + i].style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', zIndex: i === 3 ? 5 : 1 });
+      if (i > 0) e['c' + i].style.opacity = i === 3 ? 1 : E(pm * 2) * (1 - pe);
+      if (i === 3) e.c3.style.opacity = E(pm * 2);
+    });
+    // arrastrar
+    const t0 = kd + 0.1, t1 = kd + 1.5;
+    const [ex, ey] = [WX + cellR(3)[0] + cellR(3)[2] / 2, WY + cellR(3)[1] + cellR(3)[3] / 2];
+    const item = [WX + 12 + 10 + 134, WY + 12 + 48 + 140 + 30];
+    const drop = lt >= t1;
+    fade(e.f3, drop ? 1 : 0); fade(e.empty, drop ? 0 : 1);
+    // tipos
+    [K('bala'), K('domo'), K('PTZ'), K('trescientos')].forEach((k, i) => {
+      const h = P(lt, k - 0.1, 0.15) * (1 - P(lt, k + 0.9, 0.6));
+      e['li' + i].style.background = `rgba(61,107,255,${0.08 + 0.32 * h})`;
+      e['li' + i].style.borderColor = h > 0.3 ? '#3D6BFF' : '#1F2737';
+    });
+    const dragging = lt > t0 && lt < t1;
+    // PTZ
+    fade(e.ptz, P(lt, kp - 0.2, 0.4));
+    const pan = ease(P(lt, kmv, 1.6)), zm = ease(P(lt, kz + 0.1, 1.2));
+    e.f3svg.style.transform = `translateX(${-90 * pan}px) scale(${1 + 0.7 * zm})`;
+    const joy = [WX + GRID.x + GRID.w - 24 - 90, WY + GRID.y + GRID.h - 52 - 90];
+    const plus = [WX + GRID.x + GRID.w - 24 - 300 + 32, WY + GRID.y + GRID.h - 52 - 200 + 58];
+    const keys = [[0, 960, 620], [km - 0.4, WX + 394 + 35, WY + 30], [kd - 0.3, item[0], item[1]], [t0, item[0], item[1]], [t1, ex, ey], [kdb, ex - 120, ey - 60], [kp - 0.2, ex - 120, ey - 60], [kmv - 0.1, joy[0] + 58, joy[1]], [kz - 0.2, joy[0] + 58, joy[1]], [kz, plus[0], plus[1]]];
+    const [cx, cy] = cpath(lt, keys);
+    tf(e.ghost, { o: dragging ? 0.92 : 0, x: cx + 14, y: cy + 10 });
+    return { x: cx, y: cy, o: E((lt - 0.3) * 2), clicks: [km + 0.05, t0, t1, kdb + 0.15, kdb + 0.32, kmv, kz + 0.05, kz + 0.45] };
+  },
+};
+
+SC.alarmas = {
+  build() {
+    const row = (k, ttl, src, tm, st, col, y) => `<div data-k="${k}" style="left:10px;top:${y}px;width:520px;height:92px;border-radius:10px;background:#131926;border:1px solid #1F2737;padding:12px 16px 12px 22px;overflow:hidden">
+      <div data-k="${k}bar" style="left:0;top:0;bottom:0;width:6px;background:${col}"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:24px;font-weight:700">${ttl}</span><span data-k="${k}st" class="chip" style="position:relative;font-size:16px;padding:3px 10px">${st}</span></div>
+      <div class="muted" style="font-size:19px;margin-top:4px">${src} · ${tm}</div></div>`;
+    const list = `<div class="panel" style="position:absolute;left:12px;top:12px;width:552px;height:697px">
+      <div style="position:absolute;left:18px;top:14px;font-size:24px;font-weight:700">Alarmas</div>
+      ${row('rn', 'Puerta forzada', 'Sensor bodega', '14:32', 'Nueva', '#FF3B30', 60)}
+      ${row('r1', 'Apertura prolongada', 'Puerta principal', '13:58', 'Cerrada', '#3A4256', 60)}
+      ${row('r2', 'Tamper', 'Lector bodega', '12:10', 'Cerrada', '#3A4256', 164)}</div>`;
+    const tiles = [['Sensor bodega', 'sensor-puerta'], ['Lector acceso', 'lector-tarjetas'], ['Sirena patio', 'sirena'], ['Cámara bodega', 'camara-360']];
+    const stA = `<div data-k="pa" style="left:580px;top:12px;width:926px;height:697px" class="panel">
+      <div style="position:absolute;left:20px;top:14px;font-size:24px;font-weight:700">Estado de dispositivos</div>
+      ${tiles.map(([n, i], k) => `<div data-k="t${k}" style="left:${20 + (k % 2) * 446}px;top:${70 + Math.floor(k / 2) * 230}px;width:430px;height:210px;border-radius:12px;background:#131926;border:1px solid #1F2737;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px">${ic(i, 64, '#7C9AFF')}<div style="font-size:26px;font-weight:700">${n}</div><div data-k="t${k}s" class="ok" style="position:relative;font-size:20px;font-weight:700">● Normal</div></div>`).join('')}</div>`;
+    const stB = `<div data-k="pb" style="left:580px;top:12px;width:926px;height:697px" class="panel">
+      <div style="position:absolute;left:20px;top:14px;display:flex;gap:12px;align-items:center"><span style="font-size:28px;font-weight:700">Puerta forzada — Sensor bodega</span><span class="chip" style="position:relative;font-size:17px;color:#FFB4AE;border-color:#7A2420;background:#2A0F0F">Prioridad alta</span></div>
+      <div style="left:20px;top:66px;width:540px;height:304px">${feed(3, 'Bodega', 'camara-360')}</div>
+      <div style="left:584px;top:72px;width:320px;font-size:21px;line-height:1.7"><div class="muted">Ubicación</div><div style="font-weight:700">Bodega · Planta principal</div><div class="muted" style="margin-top:10px">Cámara asociada</div><div style="font-weight:700">Bodega (360°)</div><div class="muted" style="margin-top:10px">Estado</div><div data-k="bst" class="warn" style="position:relative;font-weight:700">En atención</div></div>
+      <div style="left:20px;top:392px;font-size:22px;font-weight:700">Registro del incidente</div>
+      <div style="left:20px;top:428px;width:884px;height:170px;border-radius:10px;background:#0A0D13;border:1px solid #2A3447;padding:14px 16px;font-size:23px;line-height:1.4"><span data-k="typed" style="position:relative"></span><span data-k="caret" style="position:relative;color:#7C9AFF">|</span></div>
+      <div class="btn blue" style="left:664px;top:618px;width:240px;height:58px">Guardar incidente</div></div>`;
+    const modal = `<div data-k="dim" style="left:0;top:0;width:1520px;height:780px;background:rgba(3,4,8,.7)"></div>`;
+    const mdl = `<div data-k="mdl" class="card" style="left:590px;top:250px;width:740px;height:440px;padding:30px;border-color:#FF3B30;box-shadow:0 0 60px rgba(255,59,48,.25)">
+      <div style="display:flex;gap:14px;align-items:center">${ic('sirena', 46, '#FF6B61')}<span style="font-size:34px;font-weight:700">Disparo manual de alarma</span></div>
+      <div class="muted" style="margin-top:22px;font-size:21px">Motivo</div>
+      <div style="margin-top:6px;height:56px;border-radius:10px;background:#0A0D13;border:1px solid #2A3447;padding:12px 16px;font-size:23px">Persona sospechosa en estacionamiento</div>
+      <div class="muted" style="margin-top:22px;font-size:21px">Pueden dispararla</div>
+      <div style="display:flex;gap:12px;margin-top:10px">${['Operador', 'Supervisor', 'Administrador'].map((r, i) => `<span data-k="role${i}" class="chip" style="position:relative;font-size:22px;padding:8px 18px">${xi('user', 20)} ${r}</span>`).join('')}</div>
+      <div data-k="fire" class="btn red" style="left:470px;top:350px;width:240px;height:62px">Disparar alarma</div></div>`;
+    const toast = `<div data-k="toast" class="card" style="left:760px;top:84px;width:400px;height:64px;display:flex;align-items:center;gap:14px;padding:0 20px;border-color:#FF3B30;background:#2A0F0F;z-index:10">${xi('speaker', 34, '#FF6B61')}<span style="font-size:26px;font-weight:700;color:#FFD5D1">ALARMA · Puerta forzada</span></div>`;
+    return win('Alarmas', list + stA + stB + modal) + toast + mdl;
+  },
+  update(lt, S) {
+    const { e, K, root } = S;
+    const ks = K('sensor se activa'), kg = K('genera una alarma'), ka = K('El operador la atiende'), kc = K('revisa la cámara'), kr = K('registra el incidente'), kad = K('Además'), end = S.sc.dur;
+    const act = P(lt, ks, 0.1);
+    const blink = Math.round((Math.sin(lt * 9) + 1) / 2);
+    e.t0.style.borderColor = act ? (blink ? '#FF3B30' : '#7A2420') : '#1F2737';
+    e.t0.style.background = act ? 'rgba(255,59,48,.12)' : '#131926';
+    e.t0s.className = act ? 'bad' : 'ok'; e.t0s.textContent = act ? '● Activado' : '● Normal';
+    const pn = out(P(lt, kg, 0.5));
+    tf(e.r1, { y: 104 * pn }); tf(e.r2, { y: 104 * pn });
+    tf(e.rn, { o: pn, x: (1 - pn) * -60 });
+    const att = lt > ka + 0.15;
+    e.rnst.textContent = att ? 'En atención' : 'Nueva';
+    e.rnst.style.color = att ? '#F5B301' : '#FFB4AE';
+    e.rn.style.background = att ? 'rgba(61,107,255,.14)' : (lt > kg ? `rgba(255,59,48,${0.08 + 0.12 * blink})` : '#131926');
+    e.rn.style.borderColor = att ? '#3D6BFF' : '#7A2420';
+    const ring = lt > kg && !att;
+    e.win.style.boxShadow = ring ? `0 0 0 ${2 + 2 * blink}px rgba(255,59,48,.7), 0 30px 90px rgba(0,0,0,.65)` : '';
+    tf(e.toast, { o: P(lt, kg, 0.25) * (1 - P(lt, ka + 0.3, 0.3)), y: (1 - out(P(lt, kg, 0.4))) * -20, r: ring ? Math.sin(lt * 30) * 1.2 : 0 });
+    const pb = P(lt, ka + 0.2, 0.4);
+    fade(e.pa, 1 - pb); fade(e.pb, pb);
+    const txt = 'Se verifica por cámara: puerta trasera forzada. Se envía guardia a la bodega.';
+    const n = Math.floor(txt.length * P(lt, kr, 3.2));
+    e.typed.textContent = txt.slice(0, n);
+    fade(e.caret, lt > kr - 0.5 && lt < kad ? Math.round((Math.sin(lt * 8) + 1) / 2) : 0);
+    // disparo manual
+    const pm = P(lt, kad - 0.2, 0.5);
+    fade(e.dim, pm); pop(e.mdl, pm);
+    [K('operadores,'), K('supervisores'), K('administradores')].forEach((k, i) => {
+      const h = P(lt, k - 0.1, 0.25);
+      e['role' + i].style.background = h > 0.5 ? '#2448D8' : '#151B27';
+      e['role' + i].style.borderColor = h > 0.5 ? '#7C9AFF' : '#2A3447';
+      e['role' + i].style.color = h > 0.5 ? '#fff' : '#C9D1E3';
+      tf(e['role' + i], { s: 1 + 0.12 * Math.sin(Math.PI * h) });
+    });
+    const kf = end - 1.3;
+    e.fire.style.filter = lt > kf && lt < kf + 0.3 ? 'brightness(1.6)' : '';
+    const row = [WX + 12 + 10 + 260, WY + 12 + 60 + 46];
+    const fireP = [590 + 470 + 120, 250 + 350 + 31];
+    const keys = [[0, 1250, 700], [ka - 0.6, row[0], row[1]], [kr, 1300, 660], [kad + 0.3, 1300, 660], [kf - 0.6, fireP[0], fireP[1]]];
+    const [cx, cy] = cpath(lt, keys);
+    return { x: cx, y: cy, o: E((lt - 1) * 2), clicks: [ka + 0.1, kf] };
+  },
+};
+
+SC.acceso = {
+  build: () => `
+   <div data-k="dc" class="card" style="left:150px;top:120px;width:760px;height:720px">
+     <div style="position:absolute;left:36px;top:26px;display:flex;gap:12px;align-items:center">${ic('puerta', 40, '#7C9AFF')}<span class="h1" style="font-size:32px">Puerta principal</span></div>
+     <div style="left:60px;top:100px;width:300px;height:470px;border:6px solid #2A3345;border-radius:8px;background:#05070C;perspective:900px">
+       <div data-k="leaf" style="left:6px;top:6px;right:6px;bottom:6px;transform-origin:left center;border-radius:4px;border:3px solid #3D6BFF;background:linear-gradient(90deg,#182035,#1D2740)">
+         <div style="position:absolute;right:22px;top:205px;width:12px;height:46px;border-radius:6px;background:#8A93A6"></div></div>
+       <div data-k="lockic" style="left:110px;top:190px;width:70px;height:70px;color:#FF6B61">${xi('lock', 70, '#FF6B61', 2)}</div></div>
+     <div style="left:420px;top:210px;width:130px;height:200px;border-radius:14px;background:#111622;border:1px solid #2A3447;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">${ic('lector-tarjetas', 56, '#AEB7CC')}<div data-k="led" style="position:relative;width:26px;height:26px;border-radius:50%"></div></div>
+     <div class="muted" style="left:420px;top:420px;font-size:20px">Lector 1</div>
+     <div style="left:420px;top:110px;font-size:21px" class="muted">Estado</div>
+     <div data-k="st" style="left:420px;top:136px;font-size:32px;font-weight:700"></div>
+     <div class="btn green" style="left:40px;top:600px;width:210px;height:66px">Abrir</div>
+     <div class="btn red" style="left:270px;top:600px;width:210px;height:66px">Bloquear</div>
+     <div class="btn blue" style="left:500px;top:600px;width:210px;height:66px">Normal</div></div>
+   <div data-k="cardw" style="left:1010px;top:130px;width:640px;height:400px;perspective:1200px">
+     <div data-k="cred" style="left:0;top:0;width:640px;height:400px;border-radius:26px;background:linear-gradient(135deg,#1B2C6B,#0B1028 60%,#101830);border:2px solid #3D6BFF;box-shadow:0 30px 70px rgba(0,0,0,.6);overflow:hidden">
+       <div style="left:0;top:0;right:0;height:84px;background:linear-gradient(90deg,#2448D8,#3D6BFF);display:flex;align-items:center;gap:14px;padding:0 26px"><img src="${AZ}escudo-blanco.svg" style="height:50px"><img src="${AZ}wordmark-blanco.svg" style="height:30px"><span style="margin-left:auto;font-size:20px;font-weight:700;background:rgba(0,0,0,.25);padding:4px 12px;border-radius:8px">DESFire EV2</span></div>
+       <div data-k="idg" style="left:30px;top:110px;display:flex;gap:22px;align-items:center"><div style="width:120px;height:140px;border-radius:14px;background:#1A2540;display:flex;align-items:center;justify-content:center">${xi('user', 80, '#7C9AFF', 1.4)}</div>
+         <div><div style="font-size:40px;font-weight:700">Ana Pérez</div><div class="muted" style="font-size:22px">ID 004127 · Logística</div></div></div>
+       <div data-k="zn" style="left:30px;top:278px;display:flex;gap:10px;align-items:center"><span class="muted" style="font-size:20px;margin-right:4px">Zonas</span>${['Recepción', 'Oficinas', 'Bodega'].map((z) => `<span class="chip" style="position:relative;font-size:19px;padding:4px 12px">${z}</span>`).join('')}</div>
+       <div data-k="vg" style="left:30px;top:336px;font-size:22px"><span class="muted">Vigencia</span> <b>01/01/2026 – 31/12/2027</b></div>
+       <div style="right:26px;top:110px;color:#7C9AFF">${xi('nfc', 54, '#7C9AFF')}</div></div></div>
+   <div data-k="pr" class="card" style="left:1110px;top:600px;width:440px;height:220px;padding:24px">
+     <div style="display:flex;gap:14px;align-items:center">${xi('printer', 54, '#7C9AFF')}<div><div class="h1" style="font-size:26px">Impresora de credenciales</div><div data-k="pst" class="muted" style="position:relative;font-size:20px">Lista</div></div></div>
+     <div style="left:24px;top:118px;width:240px;height:12px;border-radius:6px;background:#1A2130;overflow:hidden"><div data-k="pbar" style="left:0;top:0;bottom:0;width:0;background:#3D6BFF"></div></div>
+     <div class="btn blue" style="left:290px;top:140px;width:126px;height:50px;font-size:20px">Imprimir</div></div>
+   <div data-k="mini" style="left:1250px;top:560px;width:160px;height:100px;border-radius:10px;background:linear-gradient(135deg,#2448D8,#0B1028);border:2px solid #3D6BFF"></div>`,
+  update(lt, S) {
+    const { e, K } = S;
+    const ka = K('abrir'), kb = K('bloquear'), kn = K('estado normal'), kc = K('credenciales'), ki = K('identidad'), kz = K('zonas'), kv = K('vigencia'), kp = K('imprimen');
+    const st = lt < ka + 0.1 ? 'n' : lt < kb + 0.1 ? 'o' : lt < kn + 0.1 ? 'l' : 'n';
+    const op = ease(P(lt, ka + 0.1, 0.6)) * (1 - ease(P(lt, kb + 0.1, 0.5)));
+    e.leaf.style.transform = `rotateY(${-70 * op}deg)`;
+    const col = { n: '#3D6BFF', o: '#22C55E', l: '#FF3B30' }[st];
+    e.leaf.style.borderColor = col;
+    e.led.style.background = col; e.led.style.boxShadow = `0 0 18px ${col}`;
+    e.st.textContent = { n: 'Normal', o: 'Abierta', l: 'Bloqueada' }[st]; e.st.style.color = col;
+    pop(e.lockic, st === 'l' ? P(lt, kb + 0.1, 0.4) : 0); if (st !== 'l') e.lockic.style.opacity = 0;
+    const pc = P(lt, kc - 0.3, 0.9);
+    e.cred.style.opacity = E(pc * 3);
+    e.cred.style.transform = `rotateY(${L(70, -8, out(pc)) + Math.sin(lt * 0.8) * 2}deg) rotateX(${4 + Math.sin(lt * 0.6) * 2}deg)`;
+    up(e.idg, P(lt, ki - 0.2, 0.5), 20); up(e.zn, P(lt, kz - 0.2, 0.5), 20); up(e.vg, P(lt, kv - 0.2, 0.5), 20);
+    up(e.pr, P(lt, kp - 1.2, 0.5), 30);
+    const pp = P(lt, kp + 0.2, 1.6);
+    e.pbar.style.width = (pp * 100) + '%';
+    e.pst.textContent = pp <= 0 ? 'Lista' : pp < 1 ? 'Imprimiendo…' : '✓ Credencial impresa';
+    e.pst.style.color = pp >= 1 ? '#22C55E' : '#8A93A6';
+    const pm = P(lt, kp + 0.2, 0.9);
+    tf(e.mini, { o: pm > 0 && pm < 1 ? 1 : 0, y: pm * 70, s: 1 - 0.2 * pm });
+    const btn = (i) => [150 + 40 + 105 + i * 230, 120 + 600 + 33];
+    const prb = [1110 + 290 + 63, 600 + 140 + 25];
+    const keys = [[0, 760, 520], [ka - 0.2, ...btn(0)], [kb - 0.2, ...btn(1)], [kn - 0.2, ...btn(2)], [kp - 0.5, ...btn(2)], [kp, prb[0], prb[1]]];
+    const [cx, cy] = cpath(lt, keys);
+    return { x: cx, y: cy, o: E((lt - 0.5) * 2), clicks: [ka, kb, kn, kp + 0.1] };
+  },
+};
+
+const MK = [['ca', 'camara-domo', 230, 420], ['cb', 'camara-bala', 1000, 560], ['dr', 'puerta', 620, 653], ['sn', 'sensor-movimiento', 1100, 92], ['it', 'intercomunicador', 720, 590]];
+SC.mapas = {
+  build() {
+    const side = `<div class="panel" style="position:absolute;left:12px;top:12px;width:250px;height:697px"><div style="position:absolute;left:16px;top:12px;font-size:22px;font-weight:700">Mapas</div>
+      ${['Planta principal', 'Bodega', 'Estacionamiento'].map((m, i) => `<div style="left:10px;top:${50 + i * 62}px;width:230px;height:52px;border-radius:10px;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:20px;font-weight:600;background:${i ? '#131926' : 'rgba(61,107,255,.18)'};border:1px solid ${i ? '#1F2737' : '#3D6BFF'}">${ic('mapa-enlazado', 24, '#7C9AFF')} ${m}</div>`).join('')}</div>`;
+    const walls = ['M40 40H1186V653H660', 'M580 653H40V40', 'M420 40V330', 'M420 420V653', 'M820 40V260', 'M820 350V653', 'M40 330H300', 'M820 350H1186'];
+    const rooms = [['Recepción', 230, 560], ['Oficinas', 230, 170], ['Hall', 620, 330], ['Bodega', 1000, 190], ['Estacionamiento', 1000, 470]];
+    const map = `<div class="panel" style="position:absolute;left:276px;top:12px;width:1230px;height:697px;overflow:hidden;background:#0C1017">
+      <svg style="position:absolute;inset:0" width="1230" height="697">${walls.map((d, i) => `<path data-k="w${i}" d="${d}" fill="none" stroke="#5B6B8C" stroke-width="7" stroke-linecap="square" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`).join('')}
+      ${rooms.map(([n, x, y], i) => `<text data-k="rt${i}" x="${x}" y="${y}" text-anchor="middle" fill="#3E4A63" font-family="Raj" font-weight="700" font-size="30">${n}</text>`).join('')}</svg>
+      ${MK.map(([k, icn, x, y]) => `<div data-k="${k}" style="left:${x - 30}px;top:${y - 30}px;width:60px;height:60px;border-radius:50%;background:#0F1626;border:3px solid #3D6BFF;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.6)">${ic(icn, 32, '#C9D6FF')}<div data-k="${k}d" style="right:-4px;top:-4px;width:18px;height:18px;border-radius:50%;background:#22C55E;border:3px solid #0C1017"></div></div>`).join('')}</div>`;
+    const menu = `<div data-k="menu" class="card" style="left:1090px;top:600px;width:380px;height:124px;padding:8px;z-index:6">
+      <div data-k="mi0" style="left:8px;top:8px;width:364px;height:50px;border-radius:8px;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:22px;font-weight:700">${xi('eye', 26, '#7C9AFF')} Previsualizar</div>
+      <div style="left:8px;top:64px;width:364px;height:50px;white-space:nowrap;border-radius:8px;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:22px;font-weight:700;color:#5D6780">${xi('film', 26, '#5D6780')} Buscar grabaciones <span style="font-size:15px;margin-left:auto">Próximamente</span></div></div>`;
+    const flt = `<div data-k="flt" class="card" style="left:620px;top:250px;width:620px;height:400px;z-index:7;border-color:#3D6BFF;overflow:hidden">
+      <div style="left:0;top:0;right:0;height:46px;background:#111827;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:20px;font-weight:700">${ic('camara-bala', 24, '#7C9AFF')} Estacionamiento · Bala<span style="margin-left:auto;color:#8A93A6">${xi('x', 22)}</span></div>
+      <div style="left:8px;top:54px;right:8px;bottom:8px">${feed(2, 'Estacionamiento', 'camara-bala')}</div></div>`;
+    return win('Mapas', side + map) + menu + flt;
+  },
+  update(lt, S) {
+    const { e, K } = S;
+    const kpl = K('planos'), kc = K('cámaras'), kpu = K('puertas'), kse = K('sensores'), ki = K('intercomunicadores'), ke = K('estado'), kcd = K('clic derecho'), kpv = K('previsualizas');
+    for (let i = 0; i < 8; i++) e['w' + i].setAttribute('stroke-dashoffset', 1 - out(P(lt, kpl - 0.6 + i * 0.12, 1.2)));
+    for (let i = 0; i < 5; i++) fade(e['rt' + i], P(lt, kpl + 0.6 + i * 0.1, 0.5));
+    const tm = { ca: kc, cb: kc + 0.2, dr: kpu, sn: kse, it: ki };
+    for (const k in tm) {
+      pop(e[k], P(lt, tm[k] - 0.15, 0.45));
+      const pulse = lt > ke ? 0.5 + 0.5 * Math.sin((lt - ke) * 5) : 0;
+      tf(e[k + 'd'], { s: 1 + 0.35 * pulse });
+      e[k].style.boxShadow = lt > ke ? `0 0 ${10 + 16 * pulse}px rgba(34,197,94,.55)` : '0 6px 18px rgba(0,0,0,.6)';
+    }
+    const cb = [WX + 276 + 1000, WY + 12 + 560];
+    const tc = Math.max(kpv + 0.3, kcd + 1.4);
+    const pm = P(lt, kcd + 0.25, 0.25) * (1 - P(lt, tc + 0.1, 0.15));
+    tf(e.menu, { o: pm, s: L(0.92, 1, pm) });
+    const mi = [1090 + 150, 600 + 33];
+    e.mi0.style.background = lt > tc - 0.4 && lt < tc + 0.2 ? 'rgba(61,107,255,.25)' : 'transparent';
+    pop(e.flt, P(lt, tc + 0.2, 0.5));
+    const keys = [[kcd - 1.2, 900, 450], [kcd, cb[0], cb[1]], [tc - 0.4, mi[0], mi[1]], [tc + 0.6, mi[0], mi[1]], [tc + 1.4, 1500, 820]];
+    const [cx, cy] = cpath(lt, keys);
+    return { x: cx, y: cy, o: E((lt - (kcd - 1.4)) * 3), clicks: [kcd + 0.1, tc], right: kcd + 0.1 };
+  },
+};
+
+SC.telefonia = {
+  build: () => `
+   <div data-k="ic" style="left:300px;top:220px;width:250px;height:440px;border-radius:30px;background:linear-gradient(180deg,#1E2433,#121620);border:2px solid #2E3850;box-shadow:0 30px 70px rgba(0,0,0,.6)">
+     <div style="left:95px;top:36px;width:60px;height:60px;border-radius:50%;background:#05070C;border:4px solid #39445E"><div style="position:absolute;left:16px;top:16px;width:20px;height:20px;border-radius:50%;background:#2448D8"></div></div>
+     ${Array.from({ length: 30 }, (_, i) => `<div style="left:${60 + (i % 6) * 24}px;top:${130 + Math.floor(i / 6) * 24}px;width:9px;height:9px;border-radius:50%;background:#39445E"></div>`).join('')}
+     <div data-k="ib" style="left:85px;top:290px;width:80px;height:80px;border-radius:50%;background:#14203F;border:3px solid #3D6BFF;display:flex;align-items:center;justify-content:center">${xi('bell', 40, '#C9D6FF')}</div></div>
+   <div style="left:250px;top:690px;width:350px;text-align:center"><div class="h1">Intercom Portería</div><div class="sub">Anexo 2003</div></div>
+   ${Array.from({ length: 6 }, (_, i) => `<div data-k="wv${i}" style="left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid #7C9AFF;border-left-color:transparent;border-bottom-color:transparent;transform:rotate(45deg)"></div>`).join('')}
+   <div data-k="pn" class="card" style="left:1060px;top:140px;width:640px;height:720px;padding:26px">
+     <div style="display:flex;align-items:center;gap:14px">${xi('phone', 40, '#7C9AFF')}<span class="h1" style="font-size:32px">Teléfono</span><span data-k="ext" class="chip" style="position:relative;margin-left:auto;color:#BBF7D0;border-color:#166534;background:#0D2418">● Registrado · Anexo 2001</span></div>
+     <div class="muted" style="left:26px;top:100px;font-size:22px">Intercomunicadores</div>
+     ${[['Portería', '2003'], ['Bodega', '2004'], ['Estacionamiento', '2005']].map(([n, x], i) => `<div data-k="row${i}" style="left:26px;top:${140 + i * 92}px;width:588px;height:80px;border-radius:12px;background:#131926;border:1px solid #1F2737;display:flex;align-items:center;gap:14px;padding:0 16px">${ic('intercomunicador', 36, '#7C9AFF')}<div><div style="font-size:24px;font-weight:700">${n}</div><div class="muted" style="font-size:18px">Anexo ${x}</div></div><div data-k="cs${i}" class="btn green" style="position:relative;margin-left:auto;width:132px;height:48px;font-size:20px">${xi('phone', 20)} Llamar</div></div>`).join('')}</div>
+   <div data-k="pop" class="card" style="left:1080px;top:470px;width:600px;height:320px;padding:28px;border-color:#22C55E;box-shadow:0 0 50px rgba(34,197,94,.25);z-index:5">
+     <div style="display:flex;gap:22px;align-items:center"><div data-k="ring" style="position:relative;width:90px;height:90px;border-radius:50%;background:#0D2418;border:3px solid #22C55E;display:flex;align-items:center;justify-content:center">${xi('phone', 44, '#22C55E')}</div>
+       <div><div data-k="ptit" class="muted" style="position:relative;font-size:22px">Llamada entrante</div><div style="font-size:34px;font-weight:700">Intercom Portería</div><div class="muted" style="font-size:22px">Anexo 2003</div></div></div>
+     <div data-k="bA" class="btn green" style="left:28px;top:220px;width:260px;height:64px">Contestar</div>
+     <div data-k="bR" class="btn red" style="left:310px;top:220px;width:260px;height:64px">Rechazar</div>
+     <div data-k="bH" class="btn red" style="left:28px;top:220px;width:542px;height:64px">Colgar</div></div>`,
+  update(lt, S) {
+    const { e, K } = S;
+    const kr = K('recibe las llamadas') - 0.9, kan = kr + 1.6, kpl = K('puede llamar'), kcl = K('un solo clic') - 0.4, kx = K('su propio anexo');
+    const ring = lt > kr && lt < kan;
+    const pp = P(lt, kr, 0.4) * (1 - P(lt, kpl - 0.3, 0.3));
+    tf(e.pop, { o: pp, s: L(0.9, 1, out(P(lt, kr, 0.4))), r: ring ? Math.sin(lt * 40) * 0.6 : 0 });
+    tf(e.ring, { s: ring ? 1 + 0.08 * Math.sin(lt * 20) : 1 });
+    const inCall = lt >= kan;
+    fade(e.bA, inCall ? 0 : 1); fade(e.bR, inCall ? 0 : 1); fade(e.bH, inCall ? 1 : 0);
+    const secs = Math.max(0, Math.floor(lt - kan));
+    e.ptit.textContent = inCall ? `En llamada · 00:${String(secs).padStart(2, '0')}` : 'Llamada entrante';
+    e.ptit.style.color = inCall ? '#22C55E' : '#8A93A6';
+    e.ib.style.boxShadow = lt > kr - 0.3 && lt < kpl ? `0 0 ${20 + 15 * Math.sin(lt * 8)}px #3D6BFF` : '';
+    const call = lt > kan && lt < kpl - 0.3;
+    for (let i = 0; i < 6; i++) {
+      const p = ((lt * 0.7) + i / 6) % 1, dir = i % 2 === 0;
+      const x = dir ? L(570, 1050, p) : L(1050, 570, p);
+      tf(e['wv' + i], { o: call ? Math.sin(Math.PI * p) : 0, x, y: 440, r: dir ? 45 : 225 });
+    }
+    const hx = P(lt, kx - 0.1, 0.3) * (1 - P(lt, kx + 1.2, 0.4));
+    tf(e.ext, { s: 1 + 0.1 * hx });
+    const calling = lt > kcl + 0.1;
+    e.cs1.innerHTML = calling ? `${xi('phone', 20)} Llamando…` : `${xi('phone', 20)} Llamar`;
+    e.cs1.style.width = calling ? '160px' : '132px';
+    e.row1.style.borderColor = calling ? (Math.round((Math.sin(lt * 7) + 1) / 2) ? '#22C55E' : '#166534') : '#1F2737';
+    const ans = [1080 + 28 + 130, 470 + 220 + 32];
+    const callB = [1060 + 26 + 588 - 16 - 66, 140 + 140 + 92 + 40];
+    const keys = [[kr, 1400, 400], [kan - 0.2, ans[0], ans[1]], [kpl, ans[0], ans[1]], [kcl - 0.1, callB[0], callB[1]]];
+    const [cx, cy] = cpath(lt, keys);
+    return { x: cx, y: cy, o: E((lt - kr) * 2), clicks: [kan, kcl] };
+  },
+};
+
+const PERMS = ['Configuración del sistema', 'Supervisar operadores', 'Video en vivo', 'Atender alarmas', 'Disparo manual'];
+const ROLES = [['Administrador', 'shield', [1, 1, 1, 1, 1]], ['Supervisor', 'star', [0, 1, 1, 1, 1]], ['Operador', 'user', [0, 0, 1, 1, 1]]];
+SC.operadores = {
+  build: () => ROLES.map(([r, icn, p], i) => `<div data-k="rc${i}" class="card" style="left:${200 + i * 530}px;top:170px;width:470px;height:640px;padding:30px">
+     <div style="display:flex;gap:16px;align-items:center"><div style="width:72px;height:72px;border-radius:50%;background:#14203F;border:2px solid #3D6BFF;display:flex;align-items:center;justify-content:center">${xi(icn, 38, '#7C9AFF')}</div><span style="font-size:38px;font-weight:700">${r}</span></div>
+     ${PERMS.map((pm, j) => `<div style="left:30px;top:${140 + j * 92}px;width:410px;height:74px;border-radius:12px;background:#131926;border:1px solid #1F2737;display:flex;align-items:center;padding:0 18px;font-size:23px;font-weight:600">${pm}<span data-k="k${i}${j}" style="position:relative;margin-left:auto">${p[j] ? xi('check', 34, '#22C55E', 2.4) : xi('x', 30, '#FF3B30', 2.4)}</span></div>`).join('')}</div>`).join(''),
+  update(lt, S) {
+    const { e, K } = S;
+    const kq = K('quién usa'), kp = K('qué puede hacer'), hl = [K('administrador'), K('supervisor'), K('u operador')];
+    for (let i = 0; i < 3; i++) {
+      pop(e['rc' + i], P(lt, kq - 0.2 + i * 0.3, 0.5));
+      const h = P(lt, hl[i] - 0.1, 0.2) * (1 - P(lt, hl[i] + 1.2, 0.5));
+      e['rc' + i].style.borderColor = h > 0.3 ? '#3D6BFF' : '#222A39';
+      e['rc' + i].style.boxShadow = h > 0.3 ? '0 0 50px rgba(61,107,255,.35)' : '0 18px 50px rgba(0,0,0,.45)';
+      for (let j = 0; j < 5; j++) pop(e[`k${i}${j}`], P(lt, kp + 0.2 + (i * 5 + j) * 0.09, 0.35));
+    }
+  },
+};
+
+SC.cierre = {
+  build: () => `
+   <div data-k="soon" class="chip" style="left:860px;top:160px;font-size:26px;padding:8px 22px;color:#C9D6FF;border-color:#3D6BFF">Próximamente</div>
+   <div data-k="a1" class="card" style="left:330px;top:260px;width:600px;height:420px;padding:36px">
+     <div style="display:flex;gap:20px;color:#7C9AFF">${ic('nvr', 90)}${ic('almacenamiento', 90)}</div>
+     <div style="font-size:40px;font-weight:700;margin-top:30px">Grabación en servidores NVR</div>
+     <div class="sub" style="font-size:24px;margin-top:10px">Busca grabaciones desde el video y desde el mapa.</div></div>
+   <div data-k="a2" class="card" style="left:990px;top:260px;width:600px;height:420px;padding:36px">
+     <div style="display:grid;grid-template-columns:repeat(12,34px);gap:8px;color:#7C9AFF">${Array.from({ length: 36 }, (_, i) => `<span data-k="g${i}" style="position:relative">${ic(['camara-domo', 'camara-bala', 'camara-ptz', 'camara-360'][i % 4], 34)}</span>`).join('')}</div>
+     <div style="font-size:40px;font-weight:700;margin-top:30px">Hasta miles de cámaras</div>
+     <div class="sub" style="font-size:24px;margin-top:10px">Nodos NVR que reparten la carga del video.</div></div>
+   ${[0, 1, 2].map((i) => `<div data-k="r${i}" style="left:810px;top:260px;width:300px;height:300px;border-radius:50%;border:2px solid #3D6BFF"></div>`).join('')}
+   <div data-k="glow" style="left:660px;top:110px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(61,107,255,.42),transparent 65%)"></div>
+   <img data-k="shield" src="${AZ}escudo-azul.svg" style="left:860px;top:290px;width:200px">
+   <img data-k="word" src="${AZ}wordmark-blanco.svg" style="left:700px;top:580px;width:520px">
+   <div data-k="tag" class="tagline" style="left:460px;top:700px;width:1000px;text-align:center;font-size:46px;color:#E8EBF2">Tu seguridad, todo bajo control.</div>
+   <canvas data-k="vigi" width="480" height="480" style="left:1290px;top:250px;width:400px;height:400px"></canvas>`,
+  update(lt, S) {
+    const { e, K } = S;
+    const kg = K('Grabación'), km = K('miles'), kb = K('OmniGuard…') - 0.5;
+    const out1 = 1 - P(lt, kb, 0.5);
+    up(e.soon, P(lt, 0.1, 0.5), 15); e.soon.style.opacity *= out1;
+    pop(e.a1, P(lt, kg - 0.3, 0.5)); e.a1.style.opacity *= out1;
+    pop(e.a2, P(lt, km - 0.3, 0.5)); e.a2.style.opacity *= out1;
+    for (let i = 0; i < 36; i++) fade(e['g' + i], P(lt, km + i * 0.04, 0.2));
+    const pb = P(lt, kb + 0.3, 0.8);
+    pop(e.shield, pb);
+    fade(e.glow, 0.85 * ease(pb));
+    for (let i = 0; i < 3; i++) { const ph = ((lt * 0.45) + i / 3) % 1; tf(e['r' + i], { o: (1 - ph) * 0.45 * ease(pb), s: 0.7 + ph * 1.3 }); }
+    up(e.word, P(lt, kb + 0.7, 0.6));
+    up(e.tag, P(lt, K('tu seguridad') - 0.2, 0.7));
+    const pv = P(lt, kb + 0.6, 0.7);
+    tf(e.vigi, { o: E(pv * 3), y: (1 - back(pv)) * -90 });
+    if (lt > kb) { S.vg = S.vg || makeVigi(e.vigi); S.vg('feliz', lt, S.sc.env[Math.floor((lt - S.sc.lead) * D.fps)] || 0, { wave: true, yaw: -2 * Math.PI * (1 - out(pv)) }); }
+  },
+};
+
+/* ---------- montaje ---------- */
+const META = {
+  intro: { pose: null }, que: { n: '01', t: '¿Qué es OmniGuard?', pose: 'vigilando' }, arq: { n: '02', t: 'Cómo está construido', pose: 'vigilando' },
+  video: { n: '03', t: 'Video en vivo', pose: 'buscando' }, alarmas: { n: '04', t: 'Alarmas e incidentes', pose: 'alerta' }, acceso: { n: '05', t: 'Control de acceso', pose: 'vigilando' },
+  mapas: { n: '06', t: 'Mapas', pose: 'buscando' }, telefonia: { n: '07', t: 'Telefonía e intercomunicadores', pose: 'feliz' }, operadores: { n: '08', t: 'Operadores y permisos', pose: 'vigilando' }, cierre: { pose: null },
+};
+function chunks(sc) {
+  const parts = [];
+  sc.texto.split(/(?<=[.!?:])\s+/).forEach((s) => {
+    if (s.length <= 100) return parts.push(s);
+    const words = s.split(' '); let cur = '';
+    const target = Math.ceil(s.length / Math.ceil(s.length / 95));
+    words.forEach((w) => { if ((cur + ' ' + w).trim().length > target && /[,;]$/.test(cur)) { parts.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); });
+    if (cur) parts.push(cur);
+  });
+  const total = sc.texto.length; let acc = 0;
+  return parts.map((p) => { const a = sc.lead + sc.audio * (acc / total); acc += p.length + 1; return { p, a, b: sc.lead + sc.audio * Math.min(1, acc / total) }; });
+}
+const scenesEl = document.getElementById('scenes');
+const ST = D.scenes.map((sc, i) => {
+  const root = document.createElement('section'); root.className = 'scene'; root.innerHTML = SC[sc.id].build(); scenesEl.appendChild(root);
+  const e = {}; root.querySelectorAll('[data-k]').forEach((el) => (e[el.dataset.k] = el));
+  const K = (w, off = 0) => { const k = sc.texto.indexOf(w); if (k < 0) { console.error('K miss ' + sc.id + ' ' + w); return 999; } return sc.lead + sc.audio * (k / sc.texto.length) + off; };
+  return { sc, root, e, K, chunks: chunks(sc) };
+});
+const $ = (s) => document.querySelector(s);
+const titleEl = $('#title'), logoEl = $('#logo'), narr = $('#narr'), narrCv = $('#narr canvas'), bang = $('#narr .bang'), drawNarr = makeVigi(narrCv), halo = $('#narr .halo'), cap = $('#cap span'), cur = $('#cursor'), rip = $('#rip'), black = $('#black');
+logoEl.src = AZ + 'horizontal-blanco.svg';
+let lastPose = '';
+window.render = function (t) {
+  $('#bg').style.transform = `translate(${-(t * 6) % 64}px,${-(t * 3) % 64}px)`;
+  let ci = 0;
+  ST.forEach((S, i) => { if (t >= S.sc.start) ci = i; });
+  let cursorSpec = null;
+  ST.forEach((S, i) => {
+    const lt = t - S.sc.start;
+    const on = (i === ci) || (i === ci + 1 && lt >= -0.4);
+    S.root.style.display = on ? 'block' : 'none';
+    if (!on) return;
+    S.root.style.zIndex = i;
+    S.root.style.opacity = i === 0 ? E(lt / 0.8) : E((lt + 0.4) / 0.5);
+    const r = SC[S.sc.id].update(lt, S);
+    updFeeds(S.root, t);
+    if (i === ci) cursorSpec = r;
+  });
+  const S = ST[ci], lt = t - S.sc.start, m = META[S.sc.id];
+  // título y logo
+  const tIn = m.n ? E((lt + 0.2) / 0.5) : 0;
+  titleEl.style.opacity = tIn; titleEl.querySelector('.num').textContent = m.n || ''; titleEl.querySelector('.txt').textContent = m.t || '';
+  logoEl.style.opacity = m.n ? 1 : E(1 - (S.sc.id === 'intro' ? 1 : lt / 0.5));
+  if (S.sc.id === 'cierre') logoEl.style.opacity = 1 - E(lt / 0.5);
+  if (S.sc.id === 'intro') logoEl.style.opacity = E((lt - S.sc.dur + 0.4) / 0.4);
+  // narrador
+  if (m.pose) {
+    narr.style.opacity = S.sc.id === 'que' ? E(lt / 0.6) : 1;
+    const f = Math.floor((lt - S.sc.lead) * D.fps), env = S.sc.env[f] || 0;
+    drawNarr(m.pose, t, env);
+    bang.style.display = m.pose === 'alerta' && (t * 2.5) % 1 < 0.5 ? 'block' : 'none';
+    halo.style.opacity = 0.15 + env * 0.85; halo.style.transform = `scale(${0.85 + env * 0.25})`;
+  } else narr.style.opacity = S.sc.id === 'cierre' ? 1 - E(lt / 0.5) : 0;
+  // subtítulos
+  const ch = S.chunks.find((c) => lt >= c.a - 0.05 && lt < c.b + 0.25);
+  if (ch) { if (cap.textContent !== ch.p) cap.textContent = ch.p; cap.style.opacity = E((lt - ch.a + 0.05) / 0.15) * E((ch.b + 0.25 - lt) / 0.15); cap.style.display = 'inline-block'; }
+  else cap.style.display = 'none';
+  // cursor
+  if (cursorSpec && cursorSpec.o > 0) {
+    let s = 1; (cursorSpec.clicks || []).forEach((c) => { const d = lt - c; if (d >= 0 && d < 0.18) s = 0.85; });
+    cur.style.display = 'block'; cur.style.opacity = cursorSpec.o; cur.style.transform = `translate(${cursorSpec.x - 3}px,${cursorSpec.y - 2}px) scale(${s})`;
+    let rp = null; (cursorSpec.clicks || []).forEach((c) => { const d = lt - c; if (d >= 0 && d < 0.5) rp = { d, right: cursorSpec.right === c }; });
+    if (rp) { rip.style.display = 'block'; rip.style.borderColor = rp.right ? '#F5B301' : '#7C9AFF'; rip.style.opacity = 1 - rp.d / 0.5; rip.style.left = cursorSpec.x + 'px'; rip.style.top = cursorSpec.y + 'px'; rip.style.transform = `scale(${0.4 + rp.d * 2.4})`; }
+    else rip.style.display = 'none';
+  } else { cur.style.display = 'none'; rip.style.display = 'none'; }
+  black.style.opacity = E((t - (D.total - 1.0)) / 1.0);
+  return true;
+};
+window.TOTAL = D.total;
+const qs = new URLSearchParams(location.search);
+if (qs.has('t')) window.render(+qs.get('t'));
+</script></body></html>

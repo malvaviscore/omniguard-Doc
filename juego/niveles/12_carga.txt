@@ -1,0 +1,238 @@
+# Viento cambiante, globos y sombrilla entre mesetas.
+[datos]
+nombre = Carga aérea
+modulo = 4
+inicio = 6 4 0
+paleta = perimetro
+vista = 11
+objetivo = Baje al mapache de la meseta más alta.
+pista1 = Vigi: ate globos al cajón y córtelo junto a la primera meseta.
+pista2 = Vigi: desde la meseta del oeste, planee al este con viento del este.
+pista3 = Vigi: ate al mapache mientras come y corte la cuerda cerca de la patrulla.
+[suelo]
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+RjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjjjjjjppppppppppjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjjjjjjppppppppppjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjjjjjjppppppppppjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjjjjjjppppppppppjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjjjjjjppppppppppjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjjjjjjppppppppppjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjjjjjjppppppppppjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjjjjjjppppppppppjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjjjjjjppppppppppjtttttttjjjjjjjjjjR
+RjjjjjjjjjjjjjjjjjjppppppppppjtttttttjjjjjjjjjjR
+RjjjjjjjjjjjjjjjjjjppppppppppjtttttttjjjjjjjjjjR
+RjjjjjjjjjjjjjjjjjjppppppppppjtttttttjjjjjjjjjjR
+RjjjjjjjjjjjjjtttjjppppppppppjtttttttjjjjjjjjjjR
+RjjjjjjjjjjjjjtttjjppppppppppjtttttttjjjjjjjjjjR
+RjjjjjjjjjjjjjtttjjppppppppppjtttttttjjjjjjjjjjR
+RjjjjjjjjjjjjjtttjjppppppppppjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjtttjjppppppppppjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjtttjjppppppppppjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjtttjjppppppppppjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjtttjjppppppppppjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjtttjjppppppppppjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjtttjjppppppppppjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjtttjjppppppppppjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjtttjjppppppppppjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjtttjjppppppppppjjjjjjjjjjjjjjjjjjR
+RjjrrrrrjjjjjjtttjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RjjrjjjrjjjjjjtttjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RjjrjjjrjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RjjrjjjrjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RjjrrrrrjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjjjjjjjjjjjjjjjjjttttjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjjjjjjjjjjjjjjjjjttttjjjjjjjjjjjjjR
+RjpppppppppppjjjjjjjjjjjjjjjjjttttjjjjjjjjjjjjjR
+RjpppppppppppjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RjpppppppppppjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RjpppppppppppjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RjpppppppppppjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RjpppppppppppjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RjpppppppppppjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RjpppppppppppjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+[altura]
+MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+MccccccccccccccccccccccccccccccccccccccccccccccM
+MccccccccccccccccccccccccccccccccccccccccccccccM
+McAAAAAAAAAAAAAAAAAccccccccccqqqqqqqqqqqqqqqqccM
+McAAAAAAAAAAAAAAAAAccccccccccqqqqqqqqqqqqqqqqccM
+McAAAAAAAAAAAAAAAAAaaaaaaaaaaqqqqqqqqqqqqqqqqccM
+McAAAAAAAAAAAAAAAAAaaaaaaaaaaqqqqqqqqqqqqqqqqccM
+McAAAAAAAAAAAAAAAAAaaaaaaaaaaqqqqqqqqqqqqqqqqccM
+McAAAAAAAAAAAAAAAAAaaaaaaaaaaqqqqqqqqqqqqqqqqccM
+McAAAAAAAAAAAAAAAAAaaaaaaaaaaqqqqqqqqqqqqqqqqccM
+McAAAAAAAAAAAAAAAAAaaaaaaaaaaqqqqqqqqqqqqqqqqccM
+McAAAAAAAAAAAAAAAAAaaaaaaaaaaqqqqqqqqqqqqqqqqccM
+McAAAAAAAAAAAAAAAAAaaaaaaaaaaqqqqqqqqqqqqqqqqccM
+McAAAAAAAAAAAAAAAAAaaaaaaaaaaqqqqqqqqqqqqqqqqccM
+McAAAAAAAAAAAAAAAAAaaaaaaaaaaqqqqqqqqqqqqqqqqccM
+McAAAAAAAAAAAAAAAAAaaaaaaaaaaqqqqqqqqqqqqqqqqccM
+McAAAAAAAAAAAAAAAAAaaaaaaaaaaqqqqqqqqqqqqqqqqccM
+McAAAAAAAAAAAAzzzccaaaaaaaaaaqqqqqqqqqqqqqqqqccM
+McAAAAAAAAAAAAyyyccaaaaaaaaaaqqqqqqqqqqqqqqqqccM
+McAAAAAAAAAAAAxxxccaaaaaaaaaaqqqqqqqqqqqqqqqqccM
+McAAAAAAAAAAAAwwwccaaaaaaaaaaqqqqqqqqqqqqqqqqccM
+McAAAAAAAAAAAAwwwccaaaaaaaaaaqqqqqqqqqqqqqqqqccM
+McccccccccccccvvvccaaaaaaaaaaccccccccccccccccccM
+McccccccccccccuuuccaaaaaaaaaaccccccccccccccccccM
+MccccccccccccctttccaaaaaaaaaaccccccccccccccccccM
+McccccccccccccsssccaaaaaaaaaaccccccccccccccccccM
+McccccccccccccrrrccaaaaaaaaaaccccccccccccccccccM
+McccccccccccccqqqccaaaaaaaaaaccccccccccccccccccM
+McccccccccccccpppccaaaaaaaaaaccccccccccccccccccM
+McccccccccccccoooccaaaaaaaaaaccccccccccccccccccM
+McccccccccccccnnnccccccccccccccccccccccccccccccM
+McccccccccccccmmmccccccccccccccccckkkkkkkkkkkccM
+McccccccccccccmmmmmmmmmccccccccccckkkkkkkkkkkccM
+McccccccccccccmmmmmmmmmccccccccccckkkkkkkkkkkccM
+McccccccccccccmmmmmmmmmccccccccccckkkkkkkkkkkccM
+McccccccccccccmmmmmmmmmccccccccccckkkkkkkkkkkccM
+McccccccccccccmmmmmmmmmcccccccghijkkkkkkkkkkkccM
+McccccccccccccmmmmmmmmmcccccccghijkkkkkkkkkkkccM
+McccccccccccccmmmmmmmmmcccccccghijkkkkkkkkkkkccM
+McccccccccccccmmmmmmmmmccccccccccckkkkkkkkkkkccM
+McccccccccccccmmmmmmmmmccccccccccckkkkkkkkkkkccM
+McccccccccccccmmmmmmmmmccccccccccckkkkkkkkkkkccM
+MccccccccccccccccccccccccccccccccccccccccccccccM
+MccccccccccccccccccccccccccccccccccccccccccccccM
+MccccccccccccccccccccccccccccccccccccccccccccccM
+MccccccccccccccccccccccccccccccccccccccccccccccM
+MccccccccccccccccccccccccccccccccccccccccccccccM
+MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+[rampa]
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+..............^^^...............................
+..............^^^...............................
+..............^^^...............................
+..............^^^...............................
+................................................
+..............^^^...............................
+..............^^^...............................
+..............^^^...............................
+..............^^^...............................
+..............^^^...............................
+..............^^^...............................
+..............^^^...............................
+..............^^^...............................
+..............^^^...............................
+..............^^^...............................
+................................................
+................................................
+................................................
+................................................
+..............................>>>>..............
+..............................>>>>..............
+..............................>>>>..............
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+[objetos]
+patrulla patrulla 24 7 0
+cas casillero 6 9 2048 aparato=globos
+v1 vigi 9 9 2048 texto=Vigi:_el_cajón_está_encerrado._Por_arriba_no_hay_reja.
+k1 cajon 6 15 0
+v2 vigi 11 17 2048 texto=Vigi:_sople_quien_sople,_Cuadrado_corta_la_cuerda.
+som casillero 6 34 1024 aparato=sombrilla
+v5 vigi 12 13 2048 texto=Vigi:_¿apurado?_Cuadrado_junto_a_una_veleta_cambia_el_viento.
+v3 vigi 12 36 3072 texto=Vigi:_salte_al_este_con_viento_del_este._Mantenga_Equis.
+ven casillero 32 42 2048 aparato=ventilador
+gal casillero 41 30 3072 aparato=galletas
+v4 vigi 31 31 3072 texto=Vigi:_galleta,_globos_y_paciencia._El_viento_hace_el_resto.
+m1 mapache 37 37 2048
+cred globocred 21 21 0
+p1 punto 9 6 0
+p2 punto 17 9 0
+p3 punto 9 32 0
+p4 punto 31 30 0
+w1 manga 11 11 0
+w3 manga 11 42 0
+w4 manga 42 42 0
+w5 manga 27 8 0
+w6 manga 10 13 0
+w7 manga 16 34 0
+w8 manga 35 37 0
+ro0 roca 21 26 0
+ro1 roca 26 33 900
+ro2 roca 21 38 1800
+ro3 roca 25 20 2700
+a0 arbusto 23 30 0
+a1 arbusto 20 41 0
+a2 arbusto 27 39 0
+a3 arbusto 26 24 0
+a4 arbusto 18 4 0
+a5 arbusto 42 38 0
+a6 arbusto 8 40 0
+j0 tambor 2 20 0
+j1 pila 12 2 0
+j2 tambor 40 3 0
+j3 pila 45 20 0
+j4 tambor 17 35 0
+j5 pila 42 8 0
+carpa carpa 40 10 3072
+mol molino 4 42 0
+cs caseta 32 3 0
+arb0 arbol -2 8 0 arriba=20
+arb1 arbol -2 36 0 arriba=20
+arb2 arbol 50 14 0 arriba=20
+arb3 arbol 50 40 0 arriba=20
+arb4 arbol 12 50 0 arriba=20
+arb5 arbol 36 50 0 arriba=20
+cv0 pila 5 28 0
+cv1 contenedor 8 40 1024
+cv2 arbusto 10 29 0
+cv3 arbusto 4 37 0
+cv4 arbusto 14 43 0
+cv5 roca 16 40 0
+cv6 tambor 3 43 0
+cv7 contenedor 33 40 0
+cv8 pila 42 35 0
+cv9 arbusto 31 42 0
+cv10 arbusto 43 28 0
+cv11 roca 35 43 600
+cv12 tambor 39 43 0
+cv13 pila 20 7 0
+cv14 arbusto 19 12 0
+cv15 tambor 21 14 0
+cv16 contenedor 38 8 0
+cv17 pila 43 13 0
+cv18 arbusto 10 3 0
+cv19 arbusto 8 7 0
+[tejon]
+puesto 23 22 0 100
+puesto 23 34 3072 100
+puesto 23 37 1024 90
+puesto 23 22 2048 100
+[camaras]
+c1 4 3 48 400 440 Partida
+c2 24 14 44 0 450 Hondonada
+c3 43 28 50 3400 440 Meseta alta

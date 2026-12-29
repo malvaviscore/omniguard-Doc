@@ -1,0 +1,21 @@
+[Unit]
+Description=MediaMTX (streaming de video para OmniGuard)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=server
+WorkingDirectory=/home/server/omnicontrol/deploy
+ExecStart=/home/server/.local/bin/mediamtx /home/server/omnicontrol/deploy/mediamtx.yml
+Restart=on-failure
+RestartSec=3
+# Endurecimiento básico
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=read-only
+PrivateTmp=true
+# Carpeta de grabaciones (el resto de /home queda de solo lectura)
+ReadWritePaths=-/home/server/omnicontrol/server/data/recordings
+
+[Install]
+WantedBy=multi-user.target

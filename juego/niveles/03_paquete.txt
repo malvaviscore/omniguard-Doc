@@ -1,0 +1,160 @@
+# Cintas, caja con patas, cajón abierto y consola.
+[datos]
+nombre = Paquete en tránsito
+modulo = 1
+inicio = 7 3 0
+paleta = bodega
+objetivo = Traiga al mapache del otro lado del muro.
+pista1 = Vigi: hay una caja en el casillero. Quieto, con ella puesta, nadie lo ve.
+pista2 = Vigi: con la caja no se carga. Meta al mapache en el cajón abierto de la cinta.
+pista3 = Vigi: Triángulo, cámara 2, Equis: la cinta se invierte. Viaje detrás.
+[suelo]
+MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+MbbbbbbbbbbbbbbbbbbbbbMbbbbbbbkkkkkkEEEEEEEM
+MbbbbbbbbEEEEEbbbbbbbbMbbbbbbbkkkkkkEkkkkkkM
+MbbbbbbbbEEEEEbbbbbbbbMbbbbbbbkkkkkkkkkkkkkM
+MbbbbbbbbEEEEEbbbbbbbbMbbbbbbbkkkkkkkkkkkkkM
+MbbbbbbbbbbbbbbbbbbbbbMbbbbbbbkkkkkkEkkkkkkM
+MbbbbbbbbbbbbbbbbbbbbbMbbbbbbbkkkkkkEEEEEEEM
+MbbbbbbbbbbbbbbbbbbbbbMbbbbbbbkkkkkkkkkkkkkM
+MbbbbbbbbbbbbbbbbbbbbbMbbbbbbbbbbbbbbbbbbbbM
+MbbbbbbbbbbbbbbbbbbbbbMbbbbbbbbbbbbbbbbbbbbM
+MbbbbbbbbbbbbbbbbbbbbbMbbbbbMMMMMMMbbbbbbbbM
+MbbbbbbbbbbbbbbbbbbbbbMbbbbbbbbbbbbbbbbbbbbM
+MbbbbbbbbbbbbbbbbbbbbbMbbbbbbbbbbbbbbbbbbbbM
+MbbbbbbbbbbbbbbbbbbbbbMbbbbbbbbbbbbbbbbbbbbM
+Mbbb<<<<<<<<<<<bbbbbbbMbbbbbbbbbbbbbbbbbbbbM
+MbbbbbbbbbbbbbbbbbbbbbMbbbbbbbbbbbbbbbbbbbbM
+MbbbbbbbbbbbbbbbbbbbbbMbbbbbbbbbbbbbbbbbbbbM
+MbbbbbbbbbbbbbbbbbbbbbMbbbbbbbbbbbbbbbbbbbbM
+MbbbbbbbbbbbbbbbbbbbbbMbbbbbbbbbbbbbbbbbbbbM
+MbbbbbbbbbbbbbbbbbbbbbMbbbbbbbbbbbbbbbbbbbbM
+MbbbbbbbbbbbbbbbbhhhhhMhhhhhhbbbbbbbbbbbbbbM
+Mbbbbbbbbbbbbbbbbh>>>>>>>>>>hbbbbbbbbbbbbbbM
+MbbbbbbbbbbbbbbbbhhhhhMhhhhhhbbbbbbbbbbbbbbM
+MbbbbbbbbbbbbbbbbbbbbbMbbbbbbbbbbbbbbbbbbbbM
+MbbbbbbbbbbbbbbbbbbbbbMbbbbbbbbbbbbbbbbbbbbM
+MkkkkkkkkkbbbbbbbbbbbbMbbbbbbbbbbbbbbbbbbbbM
+MkkkkkkkkkbbbbbbbbbbbbMbbbbbbbbbbbbbbbbbbbbM
+MkkkkkkkkkbbbbbbbbbbbbMbbbbbbbbbbbbbbbbbbbbM
+MkkkkkkkkkbbbbbbbbbbbbMbbbbbbbbbbbbbbbbbbbbM
+MkkkkkkkkkbbbbbbbbbbbbMbbbbbbbbbbbbbbbbbbbbM
+MkkkkkkkkkbbbbbbbbbbbbMbbbbbbbbbbbbbbbbbbbbM
+MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+[altura]
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+mccccccccccccccccccccckcccccccddddddlllllllm
+mcccccccclllllcccccccckcccccccddddddlddddddm
+mcccccccclllllcccccccckcccccccdddddddddddddm
+mcccccccclllllcccccccckcccccccdddddddddddddm
+mccccccccccccccccccccckcccccccddddddlddddddm
+mccccccccccccccccccccckcccccccddddddlllllllm
+mccccccccccccccccccccckcccccccdddddddddddddm
+mccccccccccccccccccccckccccccccccccccccccccm
+mccccccccccccccccccccckccccccccccccccccccccm
+mccccccccccccccccccccckccccckkkkkkkccccccccm
+mccccccccccccccccccccckccccccccccccccccccccm
+mccccccccccccccccccccckccccccccccccccccccccm
+mccccccccccccccccccccckccccccccccccccccccccm
+mccccccccccccccccccccckccccccccccccccccccccm
+mccccccccccccccccccccckccccccccccccccccccccm
+mccccccccccccccccccccckccccccccccccccccccccm
+mccccccccccccccccccccckccccccccccccccccccccm
+mccccccccccccccccccccckccccccccccccccccccccm
+mccccccccccccccccccccckccccccccccccccccccccm
+mccccccccccccccccccccckccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccckccccccccccccccccccccm
+mccccccccccccccccccccckccccccccccccccccccccm
+mccccccccccccccccccccckccccccccccccccccccccm
+mccccccccccccccccccccckccccccccccccccccccccm
+mccccccccccccccccccccckccccccccccccccccccccm
+mccccccccccccccccccccckccccccccccccccccccccm
+mccccccccccccccccccccckccccccccccccccccccccm
+mccccccccccccccccccccckccccccccccccccccccccm
+mccccccccccccccccccccckccccccccccccccccccccm
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+[rampa]
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+............................................
+[objetos]
+patrulla patrulla 4 4 0
+caj casillero 13 3 0 aparato=caja
+v1 vigi 15 8 2048 texto=Vigi:_póngase_la_caja_y_viaje_quieto_en_la_cinta.
+gal casillero 40 28 2048 aparato=galletas
+v2 vigi 29 13 2048 texto=Vigi:_mapache_al_cajón,_y_la_cinta_se_invierte_desde_la_cámara_2.
+cin cinta 27 10 0 hasta_x=18 hasta_z=10 remoto=1 vuelve=40
+caja1 cajonabierto 27 10 0
+m1 mapache 36 21 2048
+jaula puerta 36 27 0 largo=2 eje=1
+placa placa 34 27 0 enlace=jaula
+palanca palanca 34 23 0 enlace=jaula
+peso cajon 31 27 0
+v3 vigi 31 22 2048 texto=Vigi:_la_jaula_abre_con_la_palanca_y_peso_en_la_placa.
+movil plataforma 3.5 25.5 0 hasta_x=11.5 hasta_z=25.5 lado=2 arriba=16 grosor=1 vel=8 espera=60
+cred credencial 11 28 0
+p1 punto 16 7 0
+p2 punto 31 7 0
+p3 punto 7 8 0
+k1 contenedor 10 13 0
+k2 contenedor 17 20 1024
+k3 contenedor 33 16 0
+k4 contenedor 30 4 0
+k5 contenedor 37 8 1024
+q1 pila 6 14 0
+q2 pila 19 5 1024
+q3 pila 25 4 0
+q4 pila 40 14 0
+q5 pila 33 30 1024
+q6 pila 2 22 0
+t1 tambor 2 10 0
+t2 tambor 20 29 0
+t3 tambor 25 29 0
+t4 tambor 41 2 0
+mc montacargas 16 26 2048
+mc2 montacargas 39 4 0
+ta1 tarima 12 6 0
+ta2 tarima 27 19 1024
+b1 barrera 31 12 1024
+b2 barrera 15 14 1024
+c1 cono 17 8 0
+c2 cono 17 12 0
+c3 cono 28 8 0
+c4 cono 28 12 0
+[tejon]
+puesto 27 15 2650 180
+puesto 27 15 512 90
+[camaras]
+c1 6 2 40 512 420 Entrada
+c2 31 6 40 3584 470 Muelle de la cinta
+c3 38 29 44 2500 420 Fondo este

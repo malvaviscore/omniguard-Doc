@@ -1,0 +1,19 @@
+</main>
+<aside class="accesos" aria-label="Soporte y contacto">
+  <div class="ancho">
+    <a href="/licencia#preguntas">Preguntas frecuentes</a>
+    <a href="/licencia#formulario">Solicitar una licencia</a>
+    <a href="/demo#formulario">Solicitar una demo</a>
+    {{#empresa_correo}}<a href="mailto:{{empresa_correo}}">{{empresa_correo}}</a>{{/empresa_correo}}
+    {{#empresa_telefono}}<span>{{empresa_telefono}}</span>{{/empresa_telefono}}
+  </div>
+</aside>
+<footer class="pie">
+  <div class="ancho">
+    <img src="/img/logo.svg" width="407" height="109" alt="OmniGuard" loading="lazy">
+    <p class="eslogan">Todo bajo control.</p>
+    <p>{{#empresa_nombre}}{{empresa_nombre}} · {{/empresa_nombre}}{{#empresa_ciudad}}{{empresa_ciudad}} · {{/empresa_ciudad}}<a href="/privacidad">Aviso de privacidad</a></p>
+  </div>
+</footer>
+</body>
+</html>

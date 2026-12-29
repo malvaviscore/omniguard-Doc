@@ -1,0 +1,7 @@
+python-pptx
+lxml
+pillow
+fonttools
+brotli
+pymupdf
+psd-tools

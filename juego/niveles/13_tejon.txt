@@ -1,0 +1,145 @@
+# Don Tejón: la guarida (final). Tres pasos: la trampilla, los pilares y los tres ventiladores.
+[datos]
+nombre = Don Tejón
+modulo = 4
+inicio = 21 3 0
+paleta = guarida
+vista = 9
+objetivo = Lleve a Don Tejón a la patrulla.
+pista1 = Vigi: el despertador va sobre la cinta. La palanca de la tarima la da vuelta.
+pista2 = Vigi: póngase delante de un pilar y apártese cuando embista. Mareado, Cuadrado.
+pista3 = Vigi: placa 1, después placa 2 con el cajón y el ventilador 3 desde la consola.
+[suelo]
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WHHHHHZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZHHHHHW
+WHHHHHZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZHHHHHW
+WHHHHHZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZHHHHHW
+WHHHHHZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZHHHHHW
+WZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WHHHHZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WHHHHZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WHHHHZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WHHHHZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWZZWWWWWWWWWWW
+W......WXXXXXXXXXXXXXXXXXW.................W
+W......WXvXXXXXXXXXXXXXXXW.................W
+W......WXvXXXXXXXXXXXXXXXW.................W
+W......WrvrrrrrrrrrrrrrrrW.................W
+W........v.................................W
+W........v.................................W
+WHH......v.................................W
+WHH......v.................................W
+WHH........................................W
+WHH...............................HHHH.....W
+W.................................HHHH.....W
+W.................................HHHH.....W
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+[altura]
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+mgggggccccccccccccccccccccccccccccccccgggggm
+mgggggccccccccccccccccccccccccccccccccgggggm
+mgggggccccccccccccccccccccccccccccccccgggggm
+mgggggccccccccccccccccccccccccccccccccgggggm
+mccccccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccccccm
+mggggccccccccccccccccccccccccccccccccccccccm
+mggggccccccccccccccccccccccccccccccccccccccm
+mggggccccccccccccccccccccccccccccccccccccccm
+mggggccccccccccccccccccccccccccccccccccccccm
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmccmmmmmmmmmmm
+mccccccmcccccccccccccccccmcccccccccccccccccm
+mccccccmcccccccccccccccccmcccccccccccccccccm
+mccccccmcccccccccccccccccmcccccccccccccccccm
+mccccccmcccccccccccccccccmcccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccccccm
+mmmccccccccccccccccccccccccccccccccccccccccm
+mmmccccccccccccccccccccccccccccccccccccccccm
+mmmccccccccccccccccccccccccccccccccccccccccm
+mmmcccccccccccccccccccccccccccccccggggcccccm
+mcccccccccccccccccccccccccccccccccggggcccccm
+mcccccccccccccccccccccccccccccccccggggcccccm
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+[objetos]
+patrulla patrulla 38 19 0
+tr trampilla 13 11 0 enlace=pue
+pue puerta 31 13 0 largo=2 eje=0
+cin cinta 9 5 0 hasta_x=9 hasta_z=11
+pal palanca 36 2 0 enlace=cin
+gat gatera 9 9 0
+cama cama 17 11 0
+rel relojg 18 4 0
+v1 vigi 23 4 2048 texto=Vigi:_lleve_el_despertador_a_la_cinta_de_la_izquierda.
+k1 cajon 6 4 0
+cred credencial 1 5 0
+mu muneco 21 28 2048
+pi1 pilar 12 22 0
+pi2 pilar 30 22 0
+pi3 pilar 10 33 0
+pi4 pilar 32 33 0
+pi5 pilar 17 38 0
+pi6 pilar 26 38 0
+ta turbina 3 34 1024
+tb turbina 28 41 2048
+tc turbina 18 19 1024 remoto=1
+pa placa 7 27 0 enlace=ta
+pb placa 14 25 0 enlace=tb
+k2 cajon 18 25 0
+p1 punto 21 6 0
+d1 pila 27 7 0
+d2 tambor 29 7 0
+co1 cojines 24 7 0
+co3 cojines 3 22 0
+co4 cojines 40 31 0
+co5 cojines 8 41 0
+co6 cojines 34 16 0
+f4 farol 2 30 0
+f5 farol 41 27 0
+f6 farol 13 41 0
+f7 farol 33 41 0
+[tejon]
+puesto 17 11 3072 100 duerme
+[camaras]
+c1 23 15 36 3456 450 Ventilador 3
+c2 16 4 38 0 450 Dormitorio
+c3 21 17 42 0 450 Arena
+c4 38 13 38 0 450 Patrulla

@@ -1,0 +1,12 @@
+{{>cabecera}}
+<section class="titular escudo-grande">
+  <div class="ancho">
+    <p class="sobre">{{sobre}}</p>
+    <h1>Solicitud <em>recibida</em></h1>
+    {{#numero}}<p class="bajada">Número de solicitud: <strong>{{numero}}</strong></p>
+    <p>Conserve este número. Responderemos al correo que indicó.</p>{{/numero}}
+    {{^numero}}<p class="bajada">Si todavía no envió su solicitud, complete el <a href="{{volver}}#formulario">formulario</a>.</p>{{/numero}}
+    <p class="botones"><a class="boton linea" href="/">Volver al inicio</a></p>
+  </div>
+</section>
+{{>pie}}

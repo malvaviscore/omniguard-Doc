@@ -1,0 +1,30 @@
+(version 1)
+# Reglas personalizadas EPSILON 1 - placa principal (ver docs/EPSILON1-diseno.md sec.7)
+
+(rule "contactos_rele_2mm"
+  (constraint clearance (min 2mm))
+  (condition "A.NetClass == 'RELAY' && B.NetClass != 'RELAY'"))
+
+(rule "rele_ancho_1mm"
+  (constraint track_width (min 1mm))
+  (condition "A.NetClass == 'RELAY'"))
+
+(rule "potencia_ancho_0.5mm"
+  (constraint track_width (min 0.5mm))
+  (condition "A.NetClass == 'POWER'"))
+
+(rule "eth_par_diferencial"
+  (constraint diff_pair_gap (opt 0.2mm))
+  (constraint diff_pair_uncoupled (max 5mm))
+  (condition "A.NetClass == 'ETH_DIFF'"))
+
+(rule "eth_sin_vias"
+  (constraint disallow via)
+  (condition "A.NetClass == 'ETH_DIFF'"))
+
+(rule "keepout_antena_esp32"
+  (constraint disallow track via pad zone)
+  (condition "A.intersectsArea('KO_ANT_ESP32') && A.Type != 'Footprint' && A.Reference != 'U1'"))
+
+(rule "borde_cobre_0.3"
+  (constraint edge_clearance (min 0.3mm)))

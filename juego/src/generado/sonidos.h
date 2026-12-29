@@ -1,0 +1,18 @@
+// Generado por herramientas/. No editar a mano.
+#pragma once
+#include <stdint.h>
+enum {SFX_PASO,SFX_SELECCION,SFX_ACEPTAR,SFX_ERROR,SFX_ALERTA,SFX_PORTON,SFX_CERRADURA,SFX_ATRAPADO,SFX_OBJETO,SFX_SIRENA,SFX_PASO_PASTO,SFX_PASO_GRAVA,SFX_PASO_LAMINA,SFX_PASO_MADERA,SFX_PASO_GOMA,SFX_SALTO,SFX_ATERRIZA,SFX_TREPA,SFX_CAJON,SFX_GALLETA,SFX_MORDISCO,SFX_CHILLIDO,SFX_RISITA,SFX_RONQUIDO,SFX_GRUNIDO,SFX_SILBIDO_VUELO,SFX_GOLPE,SFX_RESORTE,SFX_PLACA,SFX_PUERTA,SFX_PALANCA,SFX_CREDENCIAL,SFX_PUNTO,SFX_DESPERTADOR,SFX_VAPOR,SFX_GLOBO,SFX_CHOQUE,SFX_GRUA,SFX_AGUA,SFX_CHAPA,SFX_RISA_BANDA,SFX_OLFATEO,SFX_APAGON,SFX_SILBATO,SFX_MOTOR,SFX_FUEGO,SFX_VENTILADOR,SFX_CINTA,SFX_IMAN,SFX_COHETE,INS_COLCHON,INS_BAJO,INS_PIZZ,INS_CLARINETE,INS_VIBRA,INS_PIANO,INS_TUBA,INS_BANJO,INS_SILBIDO,INS_YUNQUE,INS_TUBO,INS_TROMPETA,INS_CAMPANA,INS_BOMBO,INS_CAJA,INS_PLATO,INS_MADERA,INS_ESCOBILLA,MUESTRAS_TOTAL};
+#define INS_PRIMERO INS_COLCHON
+#define INSTRUMENTOS_TOTAL 18
+typedef struct { uint32_t desplazamiento; uint16_t paso_spu; } Muestra;
+typedef struct { uint16_t adsr1, adsr2; uint32_t paso_por_hz; uint8_t eco; } Instrumento;
+typedef struct { uint16_t paso; uint8_t timbre, nota, volumen, duracion; } Nota;   // timbre: instrumento | capa << 5
+typedef struct { const Nota *notas; uint16_t cantidad, pasos, cuadros_x256, acelera_x256; uint8_t bucle; } Tema;
+enum {TEMA_TITULO,TEMA_CONSOLA,TEMA_PATIO,TEMA_BODEGA,TEMA_OFICINAS,TEMA_PLANTA,TEMA_PERIMETRO,TEMA_FINAL,TEMA_VICTORIA,TEMA_ATRAPADO,TEMA_CREDITOS,TEMAS_TOTAL};
+#define SONIDO_BYTES 266112
+// Sin const: ya cargados en el SPU, su memoria pasa a ser el búfer de dibujo (video.c).
+extern uint32_t sonido_datos[];
+extern const Muestra muestras[MUESTRAS_TOTAL];
+extern const Instrumento instrumentos[INSTRUMENTOS_TOTAL];
+extern const Tema temas[TEMAS_TOTAL];
+extern const uint32_t paso_nota[128];

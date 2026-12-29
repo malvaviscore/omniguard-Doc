@@ -1,0 +1,57 @@
+# Configuración de ejemplo de MediaMTX para OmniGuard (probada con v1.22.1).
+# Solo se declaran las opciones que difieren de los valores por defecto.
+# Las paths de las cámaras (cam<id>) NO van aquí: OmniGuard las crea por la API de control.
+
+logLevel: info
+
+# --- Autenticación: delegada en OmniGuard (loopback) ---
+# Lectura (WebRTC/WHEP): requiere el ticket de /api/video/cameras/:id/live (Authorization: Bearer <ticket>).
+# Publicación: solo desde 127.0.0.1 y nunca en paths cam<id>. Todo lo demás se deniega.
+authMethod: http
+authHTTPAddress: http://127.0.0.1:3000/api/internal/mediamtx/auth
+# La API de control solo escucha en loopback, por eso se excluye de la autenticación
+# (OmniGuard la usa sin credenciales).
+authHTTPExclude:
+  - action: api
+  - action: metrics
+  - action: pprof
+
+# --- API de control (solo loopback) ---
+api: yes
+apiAddress: 127.0.0.1:9997
+metrics: no
+pprof: no
+playback: yes
+playbackAddress: 127.0.0.1:9996
+
+# --- RTSP: solo local (útil para pruebas con ffmpeg); las cámaras se leen como cliente ---
+rtsp: yes
+rtspAddress: 127.0.0.1:8554
+rtspTransports: [tcp]
+
+# --- Protocolos desactivados ---
+rtmp: no
+hls: no
+srt: no
+moq: no
+
+# --- WebRTC (WHEP) para la app de escritorio ---
+webrtc: yes
+webrtcAddress: :8889
+# Origen de la app de escritorio (debe coincidir con DESKTOP_ORIGINS del servidor).
+webrtcAllowOrigins: ["app://omnicontrol"]
+# Medios por UDP y TCP en el mismo puerto (abrir 8189/udp y 8189/tcp en el firewall del servidor).
+webrtcLocalUDPAddress: :8189
+webrtcLocalTCPAddress: :8189
+# IP(s) del servidor que se anuncian a los clientes (ajustar a la IP LAN del servidor).
+webrtcAdditionalHosts: ["192.168.1.11"]
+
+# --- Grabacion: cada camara activa la suya por la API (record + retencion). fMP4 en segmentos de 10 min. ---
+pathDefaults:
+  recordPath: /home/server/omnicontrol/server/data/recordings/%path/%Y-%m-%d_%H-%M-%S-%f
+  recordFormat: fmp4
+  recordPartDuration: 1s
+  recordSegmentDuration: 10m
+  # Retención por defecto 0 = no borrar (MediaMTX usaría 1d y eliminaría el historial de las paths sin grabación).
+  # Cada cámara recibe su retención por la API.
+  recordDeleteAfter: 0s

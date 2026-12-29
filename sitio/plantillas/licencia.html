@@ -1,0 +1,42 @@
+{{>cabecera}}
+<section class="titular escudo-grande">
+  <div class="ancho">
+    <p class="sobre">Licencia</p>
+    <h1>Adquiere una <em>licencia</em></h1>
+    <p class="bajada">Para usar OmniGuard se necesita una licencia. Se emite para su servidor y se cotiza según los módulos.</p>
+    <p class="botones"><a class="boton linea" href="#formulario">Ir al formulario</a></p>
+  </div>
+</section>
+
+<section class="perla">
+  <div class="ancho">
+    <h2>Cuatro <em>pasos</em></h2>
+    <ol class="pasos">
+      <li><h3>Instale</h3><p>Instale OmniGuard en el servidor que va a usar.</p></li>
+      <li><h3>Genere la solicitud</h3><p>Al ingresar por primera vez, OmniGuard le pide la licencia. Descargue ahí el archivo .req.</p></li>
+      <li><h3>Envíela</h3><p>Complete el formulario, elija los módulos y adjunte el archivo. Si aún no lo tiene, después se le pide por correo.</p></li>
+      <li><h3>Cargue la licencia</h3><p>Reciba por correo el archivo .lic y cárguelo en esa misma pantalla. OmniGuard se activa al momento.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="formulario">
+  <div class="ancho angosto">
+    <h2>Envíe su <em>solicitud</em></h2>
+    <p class="alerta" id="aviso" role="alert" tabindex="-1"{{^aviso}} hidden{{/aviso}}>{{aviso}}</p>
+    {{{formulario}}}
+  </div>
+</section>
+
+<section id="preguntas" class="borde">
+  <div class="ancho angosto">
+    <h2>Preguntas <em>frecuentes</em></h2>
+    <details><summary>¿Cuánto cuesta?</summary><p>Se cotiza según los módulos que elija.</p></details>
+    <details><summary>¿Puedo pedir cotización antes de instalar?</summary><p>Sí. Envíe el formulario sin el archivo .req. Para emitir la licencia, después se le pedirá por correo el archivo de su servidor.</p></details>
+    <details><summary>¿Qué contiene el archivo .req?</summary><p>Datos del servidor: nombre, fabricante, modelo, sistema, procesador, memoria e identificadores del equipo, incluidas las direcciones de red físicas. También la versión de OmniGuard, sus módulos y el nombre y la nota que usted haya escrito. No contiene contraseñas, videos ni registros.</p></details>
+    <details><summary>¿Puedo cambiar de servidor?</summary><p>La licencia corresponde a un equipo. Si cambia, genere una solicitud nueva en el servidor nuevo. OmniGuard da 15 días de gracia cuando detecta que el equipo no coincide.</p></details>
+    <details><summary>¿Puedo agregar módulos más adelante?</summary><p>Sí. Se emite una licencia nueva con los módulos que correspondan. Los datos de un módulo no incluido se conservan.</p></details>
+    <details><summary>¿Qué pasa si la licencia vence?</summary><p>OmniGuard queda en modo de solo lectura para la configuración. Puede seguir consultando, ver video en vivo y atender eventos.</p></details>
+  </div>
+</section>
+{{>pie}}

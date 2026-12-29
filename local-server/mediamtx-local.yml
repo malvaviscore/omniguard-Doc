@@ -1,0 +1,39 @@
+# Plantilla de MediaMTX para el servidor local de OmniGuard (v1.22.1).
+# Equivalente a deploy\mediamtx.yml. scripts\iniciar.ps1 reemplaza los marcadores __X__
+# y escribe el resultado en <DataDir>\mediamtx-local.generated.yml. No editar el generado.
+
+logLevel: info
+
+# --- Autenticacion: delegada en OmniGuard (loopback) ---
+authMethod: http
+authHTTPAddress: http://127.0.0.1:__HTTP_PORT__/api/internal/mediamtx/auth
+authHTTPExclude:
+  - action: api
+  - action: metrics
+  - action: pprof
+
+# --- API de control (solo loopback) ---
+api: yes
+apiAddress: 127.0.0.1:__API_PORT__
+metrics: no
+pprof: no
+playback: no
+
+# --- RTSP: solo local ---
+rtsp: yes
+rtspAddress: 127.0.0.1:__RTSP_PORT__
+rtspTransports: [tcp]
+
+# --- Protocolos desactivados ---
+rtmp: no
+hls: no
+srt: no
+moq: no
+
+# --- WebRTC (WHEP) ---
+webrtc: yes
+webrtcAddress: :__WEBRTC_PORT__
+webrtcAllowOrigins: ["app://omnicontrol"]
+webrtcLocalUDPAddress: :__ICE_PORT__
+webrtcLocalTCPAddress: :__ICE_PORT__
+webrtcAdditionalHosts: [__LAN_HOSTS__]

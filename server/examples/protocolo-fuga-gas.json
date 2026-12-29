@@ -1,0 +1,519 @@
+{
+  "name": "Fuga de gas – Evacuación",
+  "description": "Procedimiento ante sospecha o confirmación de fuga de gas. Ejemplo de las funciones nuevas: variables, comentario obligatorio, pasos omitibles, enlaces, tiempos mínimo y máximo, auto-respuesta, esperas por evento con tiempo agotado, unión «cualquiera» y cierre automático.",
+  "nodes": [
+    {
+      "key": "start",
+      "type": "start",
+      "text": "Inicio",
+      "required": false,
+      "priority": null,
+      "x": -115,
+      "y": 0,
+      "config": {}
+    },
+    {
+      "key": "auto_ack",
+      "type": "auto_action",
+      "text": "Reconocer la alarma",
+      "required": false,
+      "priority": null,
+      "x": -115,
+      "y": 230,
+      "config": {
+        "action": "ack_alarm"
+      }
+    },
+    {
+      "key": "q_gas",
+      "type": "question",
+      "text": "Alarma «{alarma}» ({prioridad}) en {dispositivo}. ¿Se confirma olor o lectura de gas en el área?",
+      "required": false,
+      "priority": null,
+      "x": -115,
+      "y": 460,
+      "config": {
+        "answers": [
+          {
+            "id": "si",
+            "label": "Sí",
+            "auto": {
+              "by": "priority",
+              "min": 5,
+              "max": 5
+            }
+          },
+          {
+            "id": "no",
+            "label": "No"
+          },
+          {
+            "id": "no_se",
+            "label": "No sé"
+          }
+        ],
+        "forceComment": true,
+        "skippable": true,
+        "skipAnswer": "no_se",
+        "links": [
+          {
+            "label": "Plan de emergencia",
+            "url": "https://intranet.example.com/plan-emergencia"
+          }
+        ],
+        "maxSeconds": 300,
+        "escalate": {
+          "minutes": 5,
+          "do": "notify"
+        }
+      }
+    },
+    {
+      "key": "a_verif",
+      "type": "action",
+      "text": "Enviar a un técnico a verificar el área con detector portátil ({fecha} {hora})",
+      "required": true,
+      "priority": null,
+      "x": -115,
+      "y": 690,
+      "config": {
+        "forceComment": true,
+        "minSeconds": 20,
+        "links": [
+          {
+            "label": "Guía del detector portátil",
+            "url": "https://intranet.example.com/detector-portatil"
+          }
+        ]
+      }
+    },
+    {
+      "key": "q_tec",
+      "type": "question",
+      "text": "¿El técnico confirmó la fuga?",
+      "required": false,
+      "priority": null,
+      "x": -115,
+      "y": 920,
+      "config": {
+        "answers": [
+          {
+            "id": "si",
+            "label": "Sí"
+          },
+          {
+            "id": "no",
+            "label": "No"
+          }
+        ]
+      }
+    },
+    {
+      "key": "prio",
+      "type": "priority",
+      "text": "Subir prioridad a crítica",
+      "required": false,
+      "priority": 5,
+      "x": -815,
+      "y": 1150,
+      "config": {}
+    },
+    {
+      "key": "a_evac",
+      "type": "action",
+      "text": "Ordenar la evacuación inmediata del área de {dispositivo}",
+      "required": true,
+      "priority": null,
+      "x": -535,
+      "y": 1150,
+      "config": {
+        "escalate": {
+          "minutes": 2,
+          "do": "priority",
+          "priority": 5
+        }
+      }
+    },
+    {
+      "key": "auto_door",
+      "type": "auto_action",
+      "text": "Liberar puertas de emergencia",
+      "required": false,
+      "priority": null,
+      "x": -255,
+      "y": 1150,
+      "config": {
+        "action": "door",
+        "deviceId": 1,
+        "doorAction": "release"
+      }
+    },
+    {
+      "key": "a_manual",
+      "type": "action",
+      "text": "Abrir las puertas de emergencia manualmente",
+      "required": false,
+      "priority": null,
+      "x": -115,
+      "y": 1380,
+      "config": {}
+    },
+    {
+      "key": "auto_desc",
+      "type": "auto_action",
+      "text": "Registrar la descripción de la incidencia",
+      "required": false,
+      "priority": null,
+      "x": 25,
+      "y": 1150,
+      "config": {
+        "action": "set_description",
+        "text": "Fuga de gas en {dispositivo} ({fecha} {hora}); atiende {operador}"
+      }
+    },
+    {
+      "key": "cam1",
+      "type": "show_camera",
+      "text": "Mostrar la cámara del patio (1 minuto antes)",
+      "required": false,
+      "priority": null,
+      "x": 305,
+      "y": 1150,
+      "config": {
+        "cameraId": 1,
+        "mode": "playback",
+        "offsetSeconds": -60
+      }
+    },
+    {
+      "key": "join1",
+      "type": "join",
+      "text": "Unión: evacuación en marcha",
+      "required": false,
+      "priority": null,
+      "x": -115,
+      "y": 1610,
+      "config": {}
+    },
+    {
+      "key": "w_door",
+      "type": "wait",
+      "text": "Esperar acceso concedido en la puerta de emergencia",
+      "required": false,
+      "priority": null,
+      "x": -255,
+      "y": 1840,
+      "config": {
+        "mode": "event",
+        "source": "access",
+        "deviceIds": [
+          1
+        ],
+        "eventTypes": [
+          "granted"
+        ],
+        "timeoutSeconds": 120,
+        "skippable": true
+      }
+    },
+    {
+      "key": "a_revisar",
+      "type": "action",
+      "text": "No se registró acceso a tiempo: revisar la puerta manualmente",
+      "required": false,
+      "priority": null,
+      "x": -115,
+      "y": 2070,
+      "config": {}
+    },
+    {
+      "key": "w_clear",
+      "type": "wait",
+      "text": "Esperar a que el área quede despejada",
+      "required": false,
+      "priority": null,
+      "x": 25,
+      "y": 1840,
+      "config": {
+        "seconds": 30,
+        "skippable": true
+      }
+    },
+    {
+      "key": "join_any",
+      "type": "join",
+      "text": "Continuar con la primera confirmación",
+      "required": false,
+      "priority": null,
+      "x": -115,
+      "y": 2300,
+      "config": {
+        "mode": "any"
+      }
+    },
+    {
+      "key": "in_count",
+      "type": "input",
+      "text": "Personas evacuadas (conteo en el punto de reunión)",
+      "required": false,
+      "priority": null,
+      "x": -115,
+      "y": 2530,
+      "config": {
+        "kind": "number",
+        "forceComment": true
+      }
+    },
+    {
+      "key": "c_count",
+      "type": "condition",
+      "text": "¿Hubo evacuados?",
+      "required": false,
+      "priority": null,
+      "x": -115,
+      "y": 2760,
+      "config": {
+        "by": "input",
+        "rules": [
+          {
+            "id": "ninguna",
+            "label": "Sin evacuados",
+            "key": "in_count",
+            "op": "eq",
+            "value": "0"
+          }
+        ]
+      }
+    },
+    {
+      "key": "a_buscar",
+      "type": "action",
+      "text": "Iniciar la búsqueda de personas en el área",
+      "required": false,
+      "priority": null,
+      "x": -115,
+      "y": 2990,
+      "config": {}
+    },
+    {
+      "key": "auto_close",
+      "type": "auto_action",
+      "text": "Cerrar la incidencia",
+      "required": false,
+      "priority": null,
+      "x": -115,
+      "y": 3220,
+      "config": {
+        "action": "close",
+        "delaySeconds": 0,
+        "outcome": "Evacuación completada: {input:in_count} personas"
+      }
+    },
+    {
+      "key": "end_false",
+      "type": "end",
+      "text": "Falsa alarma",
+      "required": false,
+      "priority": null,
+      "x": 585,
+      "y": 1150,
+      "config": {
+        "outcome": "Falsa alarma",
+        "closeAlarm": true
+      }
+    },
+    {
+      "key": "note1",
+      "type": "note",
+      "text": "Revisar los datos de contacto del plan de emergencia al menos una vez al año.",
+      "required": false,
+      "priority": null,
+      "x": -1100,
+      "y": 0,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "auto_ack",
+      "branch": null
+    },
+    {
+      "from": "auto_ack",
+      "to": "q_gas",
+      "branch": "ok"
+    },
+    {
+      "from": "auto_ack",
+      "to": "q_gas",
+      "branch": "error"
+    },
+    {
+      "from": "q_gas",
+      "to": "prio",
+      "branch": "si"
+    },
+    {
+      "from": "q_gas",
+      "to": "a_evac",
+      "branch": "si"
+    },
+    {
+      "from": "q_gas",
+      "to": "auto_door",
+      "branch": "si"
+    },
+    {
+      "from": "q_gas",
+      "to": "auto_desc",
+      "branch": "si"
+    },
+    {
+      "from": "q_gas",
+      "to": "cam1",
+      "branch": "si"
+    },
+    {
+      "from": "q_gas",
+      "to": "a_verif",
+      "branch": "no"
+    },
+    {
+      "from": "q_gas",
+      "to": "a_verif",
+      "branch": "no_se"
+    },
+    {
+      "from": "a_verif",
+      "to": "q_tec",
+      "branch": null
+    },
+    {
+      "from": "q_tec",
+      "to": "prio",
+      "branch": "si"
+    },
+    {
+      "from": "q_tec",
+      "to": "a_evac",
+      "branch": "si"
+    },
+    {
+      "from": "q_tec",
+      "to": "auto_door",
+      "branch": "si"
+    },
+    {
+      "from": "q_tec",
+      "to": "auto_desc",
+      "branch": "si"
+    },
+    {
+      "from": "q_tec",
+      "to": "cam1",
+      "branch": "si"
+    },
+    {
+      "from": "q_tec",
+      "to": "end_false",
+      "branch": "no"
+    },
+    {
+      "from": "auto_door",
+      "to": "join1",
+      "branch": "ok"
+    },
+    {
+      "from": "auto_door",
+      "to": "a_manual",
+      "branch": "error"
+    },
+    {
+      "from": "a_manual",
+      "to": "join1",
+      "branch": null
+    },
+    {
+      "from": "auto_desc",
+      "to": "join1",
+      "branch": "ok"
+    },
+    {
+      "from": "auto_desc",
+      "to": "join1",
+      "branch": "error"
+    },
+    {
+      "from": "prio",
+      "to": "join1",
+      "branch": null
+    },
+    {
+      "from": "a_evac",
+      "to": "join1",
+      "branch": null
+    },
+    {
+      "from": "cam1",
+      "to": "join1",
+      "branch": null
+    },
+    {
+      "from": "join1",
+      "to": "w_door",
+      "branch": null
+    },
+    {
+      "from": "join1",
+      "to": "w_clear",
+      "branch": null
+    },
+    {
+      "from": "w_door",
+      "to": "join_any",
+      "branch": null
+    },
+    {
+      "from": "w_door",
+      "to": "a_revisar",
+      "branch": "timeout"
+    },
+    {
+      "from": "a_revisar",
+      "to": "join_any",
+      "branch": null
+    },
+    {
+      "from": "w_clear",
+      "to": "join_any",
+      "branch": null
+    },
+    {
+      "from": "join_any",
+      "to": "in_count",
+      "branch": null
+    },
+    {
+      "from": "in_count",
+      "to": "c_count",
+      "branch": null
+    },
+    {
+      "from": "c_count",
+      "to": "a_buscar",
+      "branch": "ninguna"
+    },
+    {
+      "from": "c_count",
+      "to": "auto_close",
+      "branch": "else"
+    },
+    {
+      "from": "a_buscar",
+      "to": "auto_close",
+      "branch": null
+    }
+  ],
+  "version": 2
+}

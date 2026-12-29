@@ -1,0 +1,214 @@
+# Se fue la luz: tres circuitos, mapaches que van a la luz, linterna y cámaras con visión nocturna.
+[datos]
+nombre = Se fue la luz
+modulo = 3
+inicio = 4 4 0
+objetivo = Dos mapaches en lo oscuro. Van a la luz.
+pista1 = Vigi: un mapache camina solo hacia el farol encendido.
+pista2 = Vigi: el depósito se apaga desde la consola. A oscuras él solo ve con la linterna.
+pista3 = Vigi: para el segundo, apague su cuarto en las calderas y encienda un farol.
+paleta = apagon
+vista = 11
+[suelo]
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wtttftttttttwqqqqqqqqqqqqqqqqqqqqqqqqqqw
+wtttftttttttwqqqqqqqqqqqqqqqqqqqqqqqqqqw
+wtttftttttttwqqqqqqqqqqqqqqqqqqqqqqqqqqw
+wtttftttftttwqqqqqqqqqqqqqqqqqqqqqqqqqqw
+wtttftttftttwqqqqqqqqqqqqqqqqqqqqqqqqqqw
+wtttftttftttyqqqqqqqqqqqqqqqqqqqqqqqqqqw
+wtttftttftttwqqqqqqqqqqqqqqqqqqqqqqqqqqw
+wtttftttftttwqqqqqqqqqqqqqqqqqqqqqqqqqqw
+wtttttttftttwqqqqnnnnqqqqqqqqqqqqqqqqqqw
+wtttttttftttwqqqqnnnnqqqqqqqqqqqqqqqqqqw
+wtttttttftttwqqqqqqqqqqqqqqqqqqqqqqqqqqw
+wwwwwttwwwwwwwwwyywwwwwwwwwwwwyywwwwwwww
+wttttttttttttqqqqqqqwqqqqqqnnnnnnnnnnnnw
+wtnnnttttttttqqqqqqqwqqqqqqnnnnnnnnnnnnw
+wtnnnttttttttqqqqqqqwqqqqqqnnnnnnnnnnnnw
+wtnnnttttttttqqqqqqqwqqqqqqnnnnnnnnnnnnw
+wttttttttttttqqqqqqqwqqqqqqnnnnnnnnnnnnw
+wttttttttttttqqqqqqqwqqqqqqnnnnnnnnnnnnw
+wttttttttttttqqqqqqqyqqqqqqnnnnnnnnnnnnw
+wttttttttttttqqqqqqqyqqqqqqnnnnnnnnnnnnw
+wttttttttttttqqqqqqqyqqqqqqnnnnnnnnnnnnw
+wttttttttttttqqqqqqqwqqqqqqnnnnnnnnnnnnw
+wttttttttttttqqqqqqqwqqqqqqnnnnnnnnnnnnw
+wttttttttttttqqqqqqqwqqqqqqnnnnnnnnnnnnw
+wttttttttttttqqqqqqqwqqqqqqnnnnnnnnnnnnw
+wttttttttttttqqqqqqqwqqqqqqnnnnnnnnnnnnw
+wwwwwwwwyywwwwwwwwwwwwwwwwwwwwyywwwwwwww
+wnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnw
+wnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnw
+wnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnw
+wnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnw
+wnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnw
+wnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnw
+wnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnw
+wnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnw
+wnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnw
+wnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnw
+wnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnw
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+[altura]
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kccc4ccccccckcccccccccccccccccccccccccck
+kccc4ccccccckcccccccccccccccccccccccccck
+kccc4ccccccckcccccccccccccccccccccccccck
+kccc4ccc4ccckcccccccccccccccccccccccccck
+kccc4ccc4ccckcccccccccccccccccccccccccck
+kccc4ccc4cccccccccccccccccccccccccccccck
+kccc4ccc4ccckcccccccccccccccccccccccccck
+kccc4ccc4ccckcccccccccccccccccccccccccck
+kccccccc4ccckcccceeeecccccccccccccccccck
+kccccccc4ccckcccceeeecccccccccccccccccck
+kccccccc4ccckcccccccccccccccccccccccccck
+kkkkkcckkkkkkkkkcckkkkkkkkkkkkcckkkkkkkk
+kccccccccccccccccccckcccccccccccccccccck
+kceeeccccccccccccccckcccccccccccccccccck
+kceeeccccccccccccccckcccccccccccccccccck
+kceeeccccccccccccccckcccccccccccccccccck
+kccccccccccccccccccckcccccccccccccccccck
+kccccccccccccccccccckcccccccccccccccccck
+kccccccccccccccccccccccccccccccccccceeck
+kccccccccccccccccccccccccccccccccccceeck
+kccccccccccccccccccccccccccccccccccceeck
+kccccccccccccccccccckccccccccccccccceeck
+kccccccccccccccccccckccccccccccccccceeck
+kccccccccccccccccccckccccccccccccccceeck
+kccccccccccccccccccckccccccccccccccceeck
+kccccccccccccccccccckcccccccccccccccccck
+kkkkkkkkcckkkkkkkkkkkkkkkkkkkkcckkkkkkkk
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kccccccccccceeecccccccccccccccccccccccck
+kccccccccccceeecccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+[rampa]
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+[objetos]
+patrulla patrulla 35 4 0
+z0 luzona 1 13 0 circuito=0 largo=20 ancho=16
+z1 luzona 21 13 0 circuito=1 largo=20 ancho=16
+z2 luzona 13 29 0 circuito=2 largo=28 ancho=12
+z3 luzona 1 29 0 circuito=3 largo=12 ancho=12
+ta tablero 5 11.2 2048 circuito=0 apagado=1
+tb tablero 27 11.2 2048 circuito=1 apagado=1
+tc tablero 25 37.8 2048 circuito=2 remoto=1
+f0 foco 7 17 0 circuito=0
+f1 foco 33 21 0 circuito=1
+f2 foco 30 35 0 circuito=2
+v1 vigi 10 6 2048 texto=Vigi:_los_tableros_prenden_y_apagan._Él_va_a_la_luz.
+v2 vigi 24 9 2048 texto=Vigi:_el_depósito_se_apaga_desde_la_consola:_Triángulo.
+v3 vigi 15 31 3072 texto=Vigi:_ese_cuarto_no_tiene_luz._Mírelo_por_la_cámara.
+m1 mapache 30 33.4 2048
+cred credencial 2 35 0
+p1 punto 6 8 0
+p2 punto 8 14 0
+p3 punto 30 14 0
+p4 punto 15 33 0
+t1 tanque 4 22 0
+t2 tanque 16 17 0
+t3 tanque 24 23 0
+t4 tanque 36 16 0
+t5 tanque 22 33 0
+t6 tanque 35 30 0
+t7 tanque 18 5 0
+u1 tubos 2 25 1024
+u2 tubos 37 24 3072
+u3 tubos 36 37 2048
+u4 tubos 24 2 0
+e1 cajon 14 23 0
+e2 cajon 27 16 0
+g1 baliza_giro 2 2 0
+g2 baliza_giro 37 9 0
+mu0 maquina 5 20 0
+mu1 maquina 11 18 0
+mu2 banco 14 22 1024
+mu3 tuberia 11 24 0
+mu4 maquina 18 15 0
+mu5 maquina 25 19 0
+mu6 banco 28 23 0
+mu7 maquina 35 18 0
+mu9 maquina 24 23 0
+mu10 maquina 18 32 0
+mu11 tuberia 23 31 1024
+mu12 maquina 34 32 0
+mu13 banco 26 35 0
+mu14 maquina 20 36 0
+mu15 banco 13 6 0
+mu16 maquina 23 8 0
+atajo puerta 5 27 0 largo=2
+pal palanca 6 29 0 enlace=atajo
+td tablero 37 25.6 2048 circuito=3
+f3 foco 2 37 0 circuito=3
+m2 mapache 2 36 2048
+v4 vigi 35 25 2048 texto=Vigi:_falta_uno._Apague_su_cuarto_y_prenda_las_calderas.
+mv0 maquina 2 9 0
+mv1 banco 7 6 0
+mv2 tuberia 11 6 0
+mv3 maquina 17 10 0
+mv4 tuberia 22 3 0
+mv5 maquina 35 9 0
+mv6 banco 31 7 1024
+mz0 maquina 37 30 0
+mz1 banco 34 37 0
+mz2 tuberia 23 37 0
+[tejon]
+puesto 10 22 1024 90
+puesto 31 16 2048 100
+puesto 26 17 1024 80
+puesto 29 23 3072 90
+puesto 9 15 2048 100
+puesto 16 22 3072 60
+[camaras]
+c1 2 14 48 700 430 Oficina
+c2 37 14 48 3400 430 Calderas
+c3 30 29 52 3600 450 Depósito
+c4 2 29 56 300 560 Cuarto sin luz

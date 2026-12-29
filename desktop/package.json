@@ -1,0 +1,80 @@
+{
+  "name": "omnicontrol-desktop",
+  "productName": "OmniGuard",
+  "version": "1.26.5",
+  "description": "Cliente de escritorio de OmniGuard (operación y configuración: monitoreo, alarmas, incidencias, video, control de acceso, dispositivos, usuarios y más)",
+  "author": "OmniGuard",
+  "private": true,
+  "main": "main/main.cjs",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build",
+    "start": "electron .",
+    "prepare-server": "powershell -NoProfile -ExecutionPolicy Bypass -File ../packaging/preparar-servidor.ps1",
+    "dist": "vite build && electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "@fontsource/rajdhani": "^5.3.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@xyflow/react": "^13.1.0",
+    "electron": "45.8.2",
+    "electron-builder": "^26.18.0",
+    "jssip": "^3.15.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "socket.io-client": "^4.8.4",
+    "vite": "^8.4.1"
+  },
+  "overrides": {
+    "engine.io-client": {
+      "ws": "^8.23.1"
+    }
+  },
+  "build": {
+    "appId": "com.omnicontrol.desktop",
+    "productName": "OmniGuard",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main/**/*",
+      "dist-renderer/**/*",
+      "package.json"
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "asarUnpack": [
+      "main/nfc-helper.ps1"
+    ],
+    "extraResources": [
+      {
+        "from": "../packaging/staging/server",
+        "to": "server"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "include": "build/installer.nsh",
+      "artifactName": "OmniGuard-Setup-${version}-Rojo.${ext}"
+    }
+  }
+}

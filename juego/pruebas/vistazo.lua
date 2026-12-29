@@ -1,0 +1,13 @@
+-- Primera mirada a los niveles 0 y 1. ARG = número de nivel en la lista.
+correr_guion(function()
+  al_nivel(tonumber(ARG) or 0)
+  captura('inicio') medir('inicio')
+  esperar(150) captura('quieto') medir('quieto')
+  mirar(1024) captura('este')
+  mirar(2048) captura('sur')
+  mirar(0)
+  toque('TRIANGLE') esperar(20) captura('camara1') medir('camara1')
+  toque('RIGHT') esperar(20) captura('camara2') medir('camara2')
+  toque('CIRCLE') esperar(20)
+  toque('SELECT') esperar(20) captura('pista')
+end)

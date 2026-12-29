@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de control de acceso - OmniGuard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>OMNIGUARD <span>· Simulador de control de acceso</span></h1>
+  <div><span id="sse" class="estado s-desconectado">Sin conexión con el simulador</span> <button id="nuevo" class="primario">+ Nuevo dispositivo</button> <button id="reiniciar" title="Reinicia el simulador (vuelve a cargar el código y reconecta los dispositivos)">Reiniciar</button> <button id="detener" title="Detiene el simulador y desconecta los dispositivos">Detener</button></div>
+</header>
+<div class="aviso">Los dispositivos se conectan al broker MQTT de OmniGuard con las credenciales que da el sistema al crear el dispositivo. Las tarjetas DESFire virtuales (sección inferior) se colocan sobre el lector de un dispositivo para probar la grabación de acreditaciones desde OmniGuard.</div>
+<div id="toast" class="toast" hidden></div>
+<main id="lista"></main>
+<section id="tarjetas" class="tarjetas">
+  <div class="dev-top"><h3>Tarjetas virtuales (DESFire)</h3>
+    <div class="acciones"><input id="tj-nombre" placeholder="Nombre de la tarjeta" maxlength="60"><button id="tj-nueva" class="primario">+ Crear tarjeta en blanco</button></div></div>
+  <div class="sub">Cada tarjeta guarda su estado (aplicaciones, claves y archivos) en la carpeta de datos del simulador. Nunca se muestran las claves.</div>
+  <div id="tj-lista"></div>
+</section>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <h2 id="dlg-titulo">Dispositivo</h2>
+    <label>Nombre<input name="name" maxlength="60" required></label>
+    <fieldset><legend>Broker MQTT</legend>
+      <div class="fila">
+        <label>Host<input name="host" maxlength="255" required placeholder="localhost o 192.168.1.11"></label>
+        <label style="max-width:110px">Puerto<input name="port" type="number" min="1" max="65535" required></label>
+      </div>
+      <div class="fila">
+        <label>ID de dispositivo<input name="deviceId" maxlength="64" required></label>
+        <label>Usuario MQTT<input name="username" maxlength="128" autocomplete="off"></label>
+      </div>
+      <label>Contraseña MQTT <small id="pw-nota"></small><input name="password" type="password" autocomplete="new-password" maxlength="256"></label>
+    </fieldset>
+    <fieldset><legend>Dispositivo</legend>
+      <div class="fila">
+        <label>Tipo<select name="kind"><option value="reader">Lector</option><option value="controller">Controladora</option><option value="io">Entradas/Salidas</option></select></label>
+        <label>Entradas<input name="inputs" type="number" min="1" max="32" required></label>
+        <label>Salidas<input name="outputs" type="number" min="0" max="16" required></label>
+      </div>
+      <div class="fila">
+        <label>Intervalo de health (s)<input name="healthInterval" type="number" min="1" max="3600" required></label>
+      </div>      <label class="check"><input type="checkbox" name="autoConnect"> Conectar automáticamente al iniciar el simulador</label>
+      <label class="check"><input type="checkbox" name="physicalDoor"> Simular puerta física (al activarse una cerradura, sus sensores de puerta se activan 1 s después y se desactivan al volver a reposo)</label>
+    </fieldset>
+    <fieldset><legend>Entradas</legend>
+      <table class="io" id="tb-in"><thead><tr><th>#</th><th>Nombre</th><th>Tipo</th><th>Contacto</th><th>Salida asociada</th><th>Puerta abierta (s)</th></tr></thead><tbody></tbody></table>
+    </fieldset>
+    <fieldset><legend>Salidas</legend>
+      <table class="io" id="tb-out"><thead><tr><th>#</th><th>Nombre</th><th>Tipo</th><th>Pulso (s)</th><th>Reposo</th></tr></thead><tbody></tbody></table>
+    </fieldset>
+    <div class="sub" id="form-warn"></div>
+    <p class="error" id="form-error"></p>
+    <div class="botones"><button type="button" id="cancelar">Cancelar</button><button type="submit" class="primario">Guardar</button></div>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

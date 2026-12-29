@@ -1,0 +1,96 @@
+{{>cabecera}}
+<section class="titular">
+  <div class="ancho">
+    <p class="sobre">Productos</p>
+    <h1>Una plataforma, sus <em>módulos</em></h1>
+    <p class="bajada">La base viene completa. Los módulos se agregan según lo que su instalación necesita.</p>
+    <p class="botones"><a class="boton linea" href="#incluido">Siempre incluido</a> <a class="boton linea" href="#modulos">Módulos a elección</a> <a class="boton linea" href="#requisitos">Requisitos</a></p>
+  </div>
+</section>
+
+<section id="incluido" class="borde">
+  <div class="ancho">
+    <p class="sobre">En toda licencia</p>
+    <h2>Siempre <em>incluido</em></h2>
+    <article class="modulo mitades">
+      <div><h3>Video en vivo</h3><p>Sus cámaras en una grilla, desde el navegador o la aplicación de escritorio.</p>
+        <ul><li>Cámaras ONVIF o por RTSP directo.</li><li>Búsqueda de cámaras en la red local.</li><li>Calidad alta o reducida según el flujo que entregue la cámara.</li></ul></div>
+      {{captura:video|Grilla con cuatro cámaras en vivo}}
+    </article>
+    <article class="modulo mitades">
+      <div><h3>Grabación</h3><p>Grabe y revise lo ocurrido.</p>
+        <ul><li>Grabación continua en el servidor o en nodos de grabación.</li><li>Días de conservación calculados según el espacio, o fijados por cámara.</li><li>Reproducción desde la plataforma.</li></ul></div>
+      {{captura:grabacion|Reproducción de una grabación con su línea de tiempo}}
+    </article>
+    <article class="modulo mitades">
+      <div><h3>Mapas</h3><p>Sus planos, con los equipos en su lugar.</p>
+        <ul><li>Planos en PNG, JPG o WebP.</li><li>Estado de cada dispositivo sobre el plano.</li><li>Video de una cámara desde el mismo mapa.</li></ul></div>
+      {{captura:mapas|Plano con cámaras y puertas, junto a los accesos recientes y las alarmas activas}}
+    </article>
+    <dl class="resto">
+      <div><dt>Dispositivos</dt><dd>Alta y configuración de cámaras, grabadores y demás equipos.</dd></div>
+      <div><dt>Usuarios</dt><dd>Cuentas, roles y permisos por módulo.</dd></div>
+      <div><dt>Auditoría</dt><dd>Registro de eventos y cambios.</dd></div>
+      <div><dt>Respaldo</dt><dd>Copias cifradas, diarias o manuales.</dd></div>
+      <div><dt>Seguridad</dt><dd>HTTPS y segundo factor.</dd></div>
+      <div><dt>Monitoreo</dt><dd>Estado de los dispositivos.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="modulos" class="perla">
+  <div class="ancho">
+    <p class="sobre">Seis opciones</p>
+    <h2>Módulos a <em>elección</em></h2>
+    <article class="modulo mitades">
+      <div><h3>Alarmas y protocolos</h3><p>Detecte, atienda y deje constancia.</p>
+        <ul><li>Activación manual, por estado de un equipo o por una entrada.</li><li>Protocolos con pasos obligatorios y opcionales.</li><li>Incidencias con nota, responsable y hora de cada paso.</li></ul></div>
+      {{captura:alarmas|Editor del diagrama de un protocolo de respuesta}}
+    </article>
+    <article class="modulo mitades">
+      <div><h3>Automatizaciones</h3><p class="requiere">Requiere Alarmas y protocolos</p><p>Reglas que actúan solas.</p>
+        <ul><li>Se disparan por alarma, estado, entrada u horario.</li><li>Activan una alarma, operan una salida o abren una incidencia.</li><li>Cada ejecución queda en la auditoría.</li></ul></div>
+      {{captura:automatizaciones|Acciones de una regla de automatización}}
+    </article>
+    <article class="modulo mitades">
+      <div><h3>Control de acceso y lector de tarjetas</h3><p>Puertas, salidas y eventos en la misma plataforma.</p>
+        <ul><li>Estado de puertas y accionamiento de salidas.</li><li>Historial de eventos y de lecturas de tarjeta.</li><li>Lectura de una tarjeta para compararla con el registro.</li></ul></div>
+      {{captura:acceso|Accesos con tarjeta de una puerta y su resultado}}
+    </article>
+    <article class="modulo mitades">
+      <div><h3>Acreditaciones</h3><p class="requiere">Requiere Control de acceso</p><p>Personas, empresas y zonas, con su tarjeta.</p>
+        <ul><li>Registro de personas con empresa, vigencia y zonas.</li><li>Grabación de tarjetas MIFARE DESFire.</li><li>Revocación y regrabación cuando cambian los datos.</li></ul></div>
+      {{captura:credenciales|Lista de acreditaciones con vigencia y estado}}
+    </article>
+    <article class="modulo mitades">
+      <div><h3>Informes</h3><p>Los datos de la operación, ordenados.</p>
+        <ul><li>Consulta de reportes en pantalla.</li><li>Exportación a Excel.</li><li>Exportación a PDF.</li></ul></div>
+      {{captura:informes|Informe de accesos con botones para exportar a Excel y PDF}}
+    </article>
+    <article class="modulo mitades">
+      <div><h3>Telefonía e intercomunicadores</h3><p>Hable con quien está en la puerta. Usa un servidor Asterisk.</p>
+        <ul><li>Llamadas desde la plataforma.</li><li>Intercomunicadores.</li><li>Mensajes por megafonía.</li></ul></div>
+      {{captura:telefonia|Teclado de llamadas y directorio de intercomunicadores y operadores}}
+    </article>
+  </div>
+</section>
+
+<section id="requisitos">
+  <div class="ancho columnas">
+    <div>
+      <p class="sobre">Antes de instalar</p>
+      <h2>Requisitos y <em>compatibilidad</em></h2>
+      <p class="nota">La compatibilidad final depende de cada equipo y de su configuración.</p>
+    </div>
+    <dl class="ficha">
+      <div><dt>Cámaras</dt><dd>ONVIF o RTSP.</dd></div>
+      <div><dt>Video</dt><dd>H.264 y H.265. El servidor convierte el H.265 para los equipos que no lo admiten, según su capacidad.</dd></div>
+      <div><dt>Servidor</dt><dd>Windows o Linux.</dd></div>
+      <div><dt>Operación y configuración</dt><dd>Navegador web o aplicación de escritorio para Windows.</dd></div>
+      <div><dt>Accesos y sensores</dt><dd>Dispositivos que se comunican por MQTT en la red local.</dd></div>
+      <div><dt>Telefonía</dt><dd>Servidor Asterisk.</dd></div>
+    </dl>
+  </div>
+</section>
+{{>llamada}}
+{{>pie}}

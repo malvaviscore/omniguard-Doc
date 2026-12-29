@@ -1,0 +1,111 @@
+# Contrapesos: dos sogas, tres pisos de 4,25 m y una puerta por piso desde la consola.
+[datos]
+nombre = Ascensor sin servicio
+modulo = 2
+inicio = 4 2 0
+objetivo = Suba usando contrapesos y baje al mapache.
+pista1 = Vigi: súbase a la plataforma amarilla y suelte el freno. Baja la que más pesa.
+pista2 = Vigi: usted pesa 2 y la caja grande 3. Quite peso de su lado y suelte el freno desde la consola.
+pista3 = Vigi: usted y el mapache empatan. Empuje un cajón a la plataforma antes de subir.
+paleta = acceso
+vista = 11
+[suelo]
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+YDDDDDDDDDDDDYDDDDDDDDDDDDDDDDDY
+YDDDDDDDDDDDDYDDDDFFDDDDDDDDDDDY
+YDDDDDDDDDDDDYDDDDFFDDDDDDDDDDDY
+YDDDDDDFFDDDDDDDDDDDDDDDDDDDDDDY
+YDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDY
+YDDDDDDDDDDDDYDDDDDDDDDDDDDDDDDY
+YDDDDDDDDDDDDYDDDDDDDDDDDDDDDDDY
+YDDDDDFFDDDDDYDDDDDDDDDDDDDDDDDY
+YDDDDDDDDDDDDYDDDDDDDDDDDDDDDDDY
+YCCCCCCCCCCCCCCYCCCCCCCCCCCCCCCY
+YCCCCCCCCCCCCCCYCCCCCCCCCCCCCCCY
+YCCCCCCCCCCCCCCYCCCCCCCCCCCCCCCY
+YCCCCCCCCCCCCCCYCCCCCCCCCCCCCCCY
+YCCFFCCCCCCCCCCDCCCCCCCCCCCCCCCY
+YCCCCCCCCCCCCCCDCCCCCCCCCCCCCCCY
+YCCCCCCCCCCCCCCYCCCCCCCCCCCCCCCY
+YCCCCCCCCCCCCCCYCCCCCCCCCCCCCCCY
+YCCCCCCCCCCCCCCYCCCCCCCCCCCCCCCY
+YCCCCCCCCCCCCCCYCCCCCCCCCCCCCCCY
+YCCCCCCCCCCCCCCYCCCCCCCCCCCCCCCY
+YAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAY
+YFFAAAAAAAAAAAAAAAAAAAAYAAAAAAAY
+YAAAAAAAAFAAAAAAAAAAAAAYAAAAAAAY
+YAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAY
+YAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAY
+YAAAAAAAAAAAAAAAAAAAAAADAAAAAAAY
+YAAFFAAAAAAAAAAAAAAAAAADAAAAAAAY
+YAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAY
+YAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAY
+YAAAAAAAAAAAAFFAAAAAAAAYAAAAAAAY
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+[altura]
+UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+UKKKKKKKKKKKKUKKKKKKKKKKKKKKKKKU
+UKKKKKKKKKKKKUKKKKRRKKKKKKKKKKKU
+UKKKKKKKKKKKKUKKKKRRKKKKKKKKKKKU
+UKKKKKKRRKKKKKKKKKKKKKKKKKKKKKKU
+UKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKU
+UKKKKKKKKKKKKUKKKKKKKKKKKKKKKKKU
+UKKKKKKKKKKKKUKKKKKKKKKKKKKKKKKU
+UKKKKKRRKKKKKUKKKKKKKKKKKKKKKKKU
+UKKKKKKKKKKKKUKKKKKKKKKKKKKKKKKU
+DttttttttttttttDtttttttttttttttD
+DttttttttttttttDtttttttttttttttD
+DttttttttttttttDtttttttttttttttD
+DttttttttttttttDtttttttttttttttD
+DttAAttttttttttttttttttttttttttD
+DttttttttttttttttttttttttttttttD
+DttttttttttttttDtttttttttttttttD
+DttttttttttttttDtttttttttttttttD
+DttttttttttttttDtttttttttttttttD
+DttttttttttttttDtttttttttttttttD
+DttttttttttttttDtttttttttttttttD
+mccccccccccccccccccccccmcccccccm
+mjjccccccccccccccccccccmcccccccm
+mccccccccxcccccccccccccmcccccccm
+mccccccccccccccccccccccmcccccccm
+mccccccccccccccccccccccmcccccccm
+mccccccccccccccccccccccccccccccm
+mccjjccccccccccccccccccccccccccm
+mccccccccccccccccccccccmcccccccm
+mccccccccccccccccccccccmcccccccm
+mccccccccccccjjccccccccmcccccccm
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+[objetos]
+patrulla patrulla 27 5 3072
+pu1 puerta 15 16 0 largo=2 eje=1 remoto=1
+sog1 balanza 8.5 9.5 0 bx=12 bz=9 arriba=29 peso=3
+freno1 freno 7.2 8.6 1024 enlace=sog1
+man1 manivela 15 10 2048 enlace=sog1
+sog2 balanza 20.5 20.5 0 bx=16 bz=20 arriba=46 peso=3 remoto=1
+man2 manivela 23 21 2048 enlace=sog2
+pu0 puerta 23 4 0 largo=2 eje=1 remoto=1
+pu2 puerta 13 26 0 largo=2 eje=1 remoto=1
+c0 cajon 4 7 0
+c1 cajon 20 20 0
+c2 cajon 24 26 0
+m1 mapache 3 27 1024
+cred credencial 9 8 0
+v1 vigi 5 8 2048 texto=Vigi:_súbase_a_la_plataforma_y_recién_ahí_suelte_el_freno.
+v2 vigi 11 15 2048 texto=Vigi:_la_puerta_se_abre_desde_la_consola._Triángulo.
+v3 vigi 22 19 2048 texto=Vigi:_con_esa_caja_encima_usted_no_sube._Pesan_4.
+v4 vigi 18 28 2048 texto=Vigi:_para_bajar_con_él,_sume_un_cajón_a_su_lado.
+k1 punto 4 5 0
+k2 punto 8.5 15 0
+k3 punto 20 19 0
+k4 punto 20.5 26 0
+k5 punto 20 4 0
+d1 escritorio 3 20 0
+d4 escritorio 3 30.2188 0
+ex2 expendedora 1.38281 17 1024
+[tejon]
+puesto 29 19 3072 300 duerme
+[camaras]
+c1 16 2 52 842 560 Planta baja
+c2 11 19 68 1387 700 Primer piso
+c3 20.5 14 78 0 620 Segunda soga
+c4 18 24 88 3373 660 Segundo piso

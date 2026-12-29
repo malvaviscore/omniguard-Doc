@@ -1,0 +1,6 @@
+// Generado por herramientas/. No editar a mano.
+#pragma once
+#include <stdint.h>
+enum {TEX_CONCRETO,TEX_PISO_FRANJA,TEX_MURO,TEX_LADRILLO,TEX_METAL,TEX_ESTANTERIA,TEX_CARTON,TEX_PORTON,TEX_SALIDA,TEX_PANTALLAS,TEX_ASFALTO,TEX_PASTO,TEX_BALDOSA,TEX_REJA,TEX_MADERA,TEX_TABLERO,TEX_TECHO,TEX_TOTAL};
+extern const uint32_t tex_pix[TEX_TOTAL*512];
+extern const uint16_t tex_clut[TEX_TOTAL*16];

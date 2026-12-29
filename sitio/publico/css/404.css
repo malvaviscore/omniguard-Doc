@@ -1,0 +1,16 @@
+/* Página 404: Vigi es el cero y su mirada ilumina los números. */
+.perdida { padding-block: clamp(.5rem, 2vh, 2rem) clamp(3rem, 8vh, 5rem); }
+.cifra { font: 700 min(47vw, 41vh, 34rem)/.74 var(--titulos); display: flex; justify-content: center; align-items: center; margin-bottom: clamp(1rem, 3vh, 2rem); user-select: none; }
+.cuatro { --x: 100%; --y: 50%; padding-top: .06em; color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: radial-gradient(circle .85em at var(--x) var(--y), #dfe6ff 0, var(--azul) 26%, var(--azul3) 55%, #1a1c22 100%); }
+.cuatro:last-child { --x: 0%; }
+.vigi { position: relative; flex: none; width: 1.013em; aspect-ratio: 1; margin: -.066em -.226em; z-index: 1; cursor: pointer; }
+.vigi img, .vigi canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.perdida h1 { font-size: clamp(2.1rem, 1.4rem + 2.2vw, 2.9rem); }
+.rutas { list-style: none; margin: 0; padding: 0; }
+.rutas a { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1.5rem; padding: 1rem 0; border-top: 1px solid var(--reglaOscura); color: var(--claro); text-decoration: none; }
+.rutas li:last-child a { border-bottom: 1px solid var(--reglaOscura); }
+.rutas strong { font: 700 1.3rem/1.2 var(--titulos); text-transform: uppercase; letter-spacing: .04em; flex: 0 0 15rem; }
+.rutas span { color: var(--gris); }
+.rutas a:hover, .rutas a:focus-visible { border-top-color: var(--azul); }
+.rutas a:hover strong { color: var(--azul); }

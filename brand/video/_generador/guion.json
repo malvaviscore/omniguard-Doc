@@ -1,0 +1,12 @@
+[
+  {"id":"intro","texto":"¡Hola! Soy Vigi, el guardián de OmniGuard. En unos minutos te cuento qué es OmniGuard… y cómo funcionan sus módulos principales. ¡Vamos!"},
+  {"id":"que","texto":"OmniGuard es una plataforma de seguridad integral. Reúne en una sola consola el video, las alarmas, el control de acceso, los mapas y la telefonía. ¿Y lo mejor? La aplicación de escritorio y la web son idénticas… así que puedes operar desde cualquier equipo."},
+  {"id":"arq","texto":"Todo gira alrededor de un servidor central, que funciona en Windows o en Linux. El servidor guarda la configuración en su base de datos, habla con los dispositivos de campo por MQTT, distribuye el video en tiempo real… y conecta los intercomunicadores a través de Asterisk."},
+  {"id":"video","texto":"¡Empecemos por el video en vivo! Eliges un mosaico y arrastras las cámaras que quieres ver. Cada cámara muestra su tipo: bala, domo, PTZ o trescientos sesenta. Con doble clic la abres en grande… y si es PTZ, la mueves y haces zoom desde la misma pantalla."},
+  {"id":"alarmas","texto":"Cuando un sensor se activa, ¡OmniGuard genera una alarma con aviso sonoro! El operador la atiende, revisa la cámara asociada y registra el incidente con sus observaciones. Además, operadores, supervisores y administradores pueden disparar una alarma manualmente cuando lo necesiten."},
+  {"id":"acceso","texto":"El control de acceso administra lectores y puertas. Desde la consola puedes abrir, bloquear… o devolver una puerta a su estado normal. Las credenciales DESFire guardan la identidad, las zonas permitidas y la vigencia. ¡Y se imprimen directamente desde la aplicación!"},
+  {"id":"mapas","texto":"En Mapas cargas los planos de tus instalaciones y ubicas cámaras, puertas, sensores e intercomunicadores. Ves su estado en tiempo real… y con clic derecho sobre una cámara, ¡la previsualizas sin salir del mapa!"},
+  {"id":"telefonia","texto":"El módulo de telefonía integra intercomunicadores SIP. Cada operador tiene su propio anexo, recibe las llamadas en la consola… y puede llamar a cualquier intercomunicador con un solo clic."},
+  {"id":"operadores","texto":"Por último, en Operadores defines quién usa el sistema y qué puede hacer: administrador, supervisor u operador. Cada uno, con sus permisos."},
+  {"id":"cierre","texto":"¡Y viene mucho más! Grabación en servidores NVR y crecimiento hasta miles de cámaras. OmniGuard… ¡tu seguridad, todo bajo control!"}
+]

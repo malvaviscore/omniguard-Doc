@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>EPSILON 1 - Documento de diseño de hardware</title><style>
+@page { size: A4 portrait; margin: 14mm 12mm 16mm 12mm; }
+@page plano { size: A3 landscape; margin: 8mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Segoe UI", Arial, Helvetica, sans-serif; font-size: 9.6pt; line-height: 1.38; color: #111; margin: 0; }
+h1 { font-size: 19pt; margin: 0 0 6pt; border-bottom: 2.5pt solid #0b3d7a; padding-bottom: 4pt; color: #0b3d7a; }
+h2 { font-size: 13.5pt; margin: 16pt 0 5pt; color: #0b3d7a; border-bottom: .8pt solid #9ab; padding-bottom: 2pt; page-break-after: avoid; }
+h3 { font-size: 11pt; margin: 11pt 0 4pt; color: #222; page-break-after: avoid; }
+p { margin: 4pt 0; }
+hr { border: 0; border-top: .6pt solid #999; margin: 8pt 0; }
+ul, ol { margin: 4pt 0 4pt 16pt; padding: 0; }
+li { margin: 1.5pt 0; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; background: #f0f2f5; padding: 0 2pt; border-radius: 2pt; }
+a { color: #0b4aa0; text-decoration: none; word-break: break-all; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 8pt; font-size: 8.6pt; page-break-inside: auto; }
+th, td { border: .7pt solid #444; padding: 2.2pt 4pt; vertical-align: top; text-align: left; }
+th { background: #dfe7f1; font-weight: 600; }
+tr { page-break-inside: avoid; }
+tbody tr:nth-child(even) td { background: #f7f9fb; }
+pre { font-family: "Courier New", Courier, monospace; font-variant-ligatures: none; font-size: 6.6pt; line-height: 1.15; border: .7pt solid #444;
+      background: #fafafa; padding: 6pt 4pt; white-space: pre; overflow: hidden; page-break-inside: avoid; margin: 6pt 0; }
+pre i { display: inline-block; width: 0.6em; text-align: center; font-style: normal; overflow: visible; }
+section.plano { page: plano; page-break-before: always; page-break-after: always; }
+section.plano h2 { margin-top: 0; }
+.svgwrap svg { width: 360mm; height: auto; display: block; margin: 0 auto; border: .5pt solid #888; }
+</style></head><body>
+<h1>EPSILON 1 — Lector RFID/NFC + interfonía SIP para OmniControl</h1>
+<p><strong>Documento de diseño de hardware — Rev. A2 (2026-12-15; Rev. A 2026-12-08)</strong><br>Estado: diseño preliminar (no fabricado, no validado eléctricamente). Este documento es la <strong>fuente única de verdad</strong> de medidas, pines y componentes: el esquemático KiCad, la carcasa OpenSCAD, el plano SVG y el BOM se generan a partir de lo que dice acá.</p>
+<hr>
+<h2>1. Objetivo y restricciones</h2>
+<table><thead><tr><th>Ítem</th><th>Valor</th></tr></thead><tbody><tr><td>Función</td><td>Lector NFC 13,56 MHz (MIFARE/ISO14443A/B, FeliCa, NFC) + interfonía SIP full-duplex + 3 entradas + 1 relé</td></tr><tr><td>Integración</td><td>OmniControl vía Ethernet/MQTT (<code>omnicontrol/devices/{id}/info|events|commands</code>, categoría <em>lector</em>)</td></tr><tr><td>Límite mecánico</td><td>No superar Suprema BioEntry Plus: <strong>50 (ancho) × 160 (alto) × 37 (prof.) mm</strong> [S1][S2] (BioEntry R2 ≈ 50×164×38 mm)</td></tr><tr><td><strong>Logrado (carcasa completa, incluye placa de pared)</strong></td><td><strong>48 × 150 × 32 mm</strong> (−2 / −10 / −5 mm respecto del límite)</td></tr><tr><td>Alimentación</td><td>12 V DC (rango 9–15 V) por bornera; opción PoE 802.3af (módulo Silvertel Ag9905MT, 5 V)</td></tr></tbody></table>
+<h2>2. Diagrama de bloques</h2>
+<pre><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i>┌</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i> </i><i>P</i><i>L</i><i>A</i><i>C</i><i>A</i><i> </i><i>F</i><i>R</i><i>O</i><i>N</i><i>T</i><i>A</i><i>L</i><i> </i><i>(</i><i>4</i><i>3</i><i>×</i><i>1</i><i>0</i><i>8</i><i> </i><i>m</i><i>m</i><i>,</i><i> </i><i>2</i><i> </i><i>c</i><i>a</i><i>p</i><i>a</i><i>s</i><i>)</i><i> </i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>┐</i>
+<i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i>│</i><i> </i><i> </i><i>O</i><i>L</i><i>E</i><i>D</i><i> </i><i>0</i><i>,</i><i>9</i><i>6</i><i>"</i><i> </i><i>1</i><i>2</i><i>8</i><i>×</i><i>6</i><i>4</i><i> </i><i>(</i><i>S</i><i>S</i><i>D</i><i>1</i><i>3</i><i>0</i><i>6</i><i>,</i><i> </i><i>I</i><i>²</i><i>C</i><i>)</i><i> </i><i> </i><i> </i><i>L</i><i>E</i><i>D</i><i> </i><i>R</i><i>G</i><i>B</i><i> </i><i>W</i><i>S</i><i>2</i><i>8</i><i>1</i><i>2</i><i>B</i><i>-</i><i>2</i><i>0</i><i>2</i><i>0</i><i> </i><i> </i><i> </i><i>M</i><i>i</i><i>c</i><i> </i><i>I</i><i>²</i><i>S</i><i> </i><i>I</i><i>C</i><i>S</i><i>-</i><i>4</i><i>3</i><i>4</i><i>3</i><i>4</i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i>│</i>
+<i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i>│</i><i> </i><i> </i><i>A</i><i>n</i><i>t</i><i>e</i><i>n</i><i>a</i><i> </i><i>N</i><i>F</i><i>C</i><i> </i><i>i</i><i>m</i><i>p</i><i>r</i><i>e</i><i>s</i><i>a</i><i> </i><i>3</i><i>6</i><i>×</i><i>3</i><i>6</i><i> </i><i>m</i><i>m</i><i> </i><i>─</i><i>─</i><i> </i><i>r</i><i>e</i><i>d</i><i> </i><i>d</i><i>e</i><i> </i><i>a</i><i>d</i><i>a</i><i>p</i><i>t</i><i>a</i><i>c</i><i>i</i><i>ó</i><i>n</i><i> </i><i>─</i><i>─</i><i> </i><i>P</i><i>N</i><i>5</i><i>3</i><i>2</i><i> </i><i>(</i><i>S</i><i>P</i><i>I</i><i>)</i><i> </i><i>─</i><i>─</i><i> </i><i>X</i><i>T</i><i>A</i><i>L</i><i> </i><i>2</i><i>7</i><i>,</i><i>1</i><i>2</i><i> </i><i>M</i><i>H</i><i>z</i><i> </i><i> </i><i> </i><i>│</i>
+<i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i>│</i><i> </i><i> </i><i>S</i><i>W</i><i>1</i><i> </i><i>L</i><i>L</i><i>A</i><i>M</i><i>A</i><i>D</i><i>A</i><i> </i><i>S</i><i>I</i><i>P</i><i> </i><i> </i><i> </i><i> </i><i> </i><i>S</i><i>W</i><i>2</i><i> </i><i>F</i><i>U</i><i>N</i><i>C</i><i>I</i><i>Ó</i><i>N</i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i>│</i>
+<i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i>└</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>┬</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>┘</i>
+<i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i>│</i><i> </i><i>J</i><i>5</i><i>/</i><i>J</i><i>1</i><i>0</i><i> </i><i>p</i><i>l</i><i>a</i><i>c</i><i>a</i><i>-</i><i>a</i><i>-</i><i>p</i><i>l</i><i>a</i><i>c</i><i>a</i><i> </i><i>2</i><i>×</i><i>1</i><i>0</i><i>,</i><i> </i><i>p</i><i>a</i><i>s</i><i>o</i><i> </i><i>1</i><i>,</i><i>2</i><i>7</i><i> </i><i>m</i><i>m</i><i> </i><i>(</i><i>s</i><i>e</i><i>p</i><i>a</i><i>r</i><i>a</i><i>c</i><i>i</i><i>ó</i><i>n</i><i> </i><i>7</i><i>,</i><i>0</i><i> </i><i>m</i><i>m</i><i>)</i>
+<i>┌</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>┴</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i> </i><i>P</i><i>L</i><i>A</i><i>C</i><i>A</i><i> </i><i>P</i><i>R</i><i>I</i><i>N</i><i>C</i><i>I</i><i>P</i><i>A</i><i>L</i><i> </i><i>(</i><i>4</i><i>3</i><i>×</i><i>1</i><i>2</i><i>8</i><i> </i><i>m</i><i>m</i><i>,</i><i> </i><i>4</i><i> </i><i>c</i><i>a</i><i>p</i><i>a</i><i>s</i><i>)</i><i> </i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>┐</i>
+<i>│</i><i> </i><i> </i><i>E</i><i>S</i><i>P</i><i>3</i><i>2</i><i>-</i><i>W</i><i>R</i><i>O</i><i>V</i><i>E</i><i>R</i><i>-</i><i>E</i><i> </i><i>(</i><i>N</i><i>8</i><i>R</i><i>8</i><i>)</i><i> </i><i>─</i><i>─</i><i> </i><i>S</i><i>P</i><i>I</i><i> </i><i>─</i><i>─</i><i>┬</i><i>─</i><i>─</i><i> </i><i>W</i><i>5</i><i>5</i><i>0</i><i>0</i><i> </i><i>─</i><i>─</i><i> </i><i>R</i><i>J</i><i>4</i><i>5</i><i> </i><i>c</i><i>/</i><i>m</i><i>a</i><i>g</i><i>n</i><i>é</i><i>t</i><i>i</i><i>c</i><i>o</i><i>s</i><i> </i><i>(</i><i>H</i><i>R</i><i>9</i><i>1</i><i>1</i><i>1</i><i>0</i><i>5</i><i>A</i><i>)</i><i> </i><i>─</i><i>─</i><i> </i><i>L</i><i>A</i><i>N</i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i>│</i>
+<i>│</i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i>│</i><i> </i><i> </i><i>│</i><i> </i><i> </i><i>│</i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i>└</i><i>─</i><i>─</i><i> </i><i>(</i><i>P</i><i>N</i><i>5</i><i>3</i><i>2</i><i> </i><i>e</i><i>n</i><i> </i><i>p</i><i>l</i><i>a</i><i>c</i><i>a</i><i> </i><i>f</i><i>r</i><i>o</i><i>n</i><i>t</i><i>a</i><i>l</i><i>)</i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i>│</i>
+<i>│</i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i>│</i><i> </i><i> </i><i>│</i><i> </i><i> </i><i>└</i><i>─</i><i> </i><i>I</i><i>²</i><i>S</i><i> </i><i>─</i><i>─</i><i> </i><i>M</i><i>A</i><i>X</i><i>9</i><i>8</i><i>3</i><i>5</i><i>7</i><i>A</i><i> </i><i>─</i><i>─</i><i> </i><i>p</i><i>a</i><i>r</i><i>l</i><i>a</i><i>n</i><i>t</i><i>e</i><i> </i><i>2</i><i>0</i><i> </i><i>m</i><i>m</i><i> </i><i>8</i><i> </i><i>Ω</i><i> </i><i>(</i><i>e</i><i>n</i><i> </i><i>c</i><i>a</i><i>r</i><i>c</i><i>a</i><i>s</i><i>a</i><i>)</i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i>│</i>
+<i>│</i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i>│</i><i> </i><i> </i><i>└</i><i>─</i><i>─</i><i>─</i><i>─</i><i> </i><i>G</i><i>P</i><i>I</i><i>O</i><i> </i><i>─</i><i>─</i><i> </i><i>3</i><i>×</i><i> </i><i>o</i><i>p</i><i>t</i><i>o</i><i> </i><i>L</i><i>T</i><i>V</i><i>-</i><i>3</i><i>5</i><i>7</i><i>T</i><i> </i><i>─</i><i>─</i><i> </i><i>b</i><i>o</i><i>r</i><i>n</i><i>e</i><i>r</i><i>a</i><i> </i><i>I</i><i>N</i><i>1</i><i>.</i><i>.</i><i>I</i><i>N</i><i>3</i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i>│</i>
+<i>│</i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i>└</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i> </i><i>G</i><i>P</i><i>I</i><i>O</i><i> </i><i>─</i><i>─</i><i> </i><i>t</i><i>r</i><i>a</i><i>n</i><i>s</i><i>i</i><i>s</i><i>t</i><i>o</i><i>r</i><i> </i><i>─</i><i>─</i><i> </i><i>r</i><i>e</i><i>l</i><i>é</i><i> </i><i>G</i><i>6</i><i>K</i><i>-</i><i>2</i><i>F</i><i>-</i><i>Y</i><i> </i><i>5</i><i> </i><i>V</i><i> </i><i>─</i><i>─</i><i> </i><i>b</i><i>o</i><i>r</i><i>n</i><i>e</i><i>r</i><i>a</i><i> </i><i>N</i><i>O</i><i>/</i><i>C</i><i>O</i><i>M</i><i>/</i><i>N</i><i>C</i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i>│</i>
+<i>│</i><i> </i><i> </i><i>1</i><i>2</i><i> </i><i>V</i><i> </i><i>─</i><i> </i><i>P</i><i>T</i><i>C</i><i> </i><i>─</i><i> </i><i>S</i><i>c</i><i>h</i><i>o</i><i>t</i><i>t</i><i>k</i><i>y</i><i> </i><i>─</i><i> </i><i>T</i><i>V</i><i>S</i><i> </i><i>─</i><i> </i><i>b</i><i>u</i><i>c</i><i>k</i><i> </i><i>T</i><i>P</i><i>S</i><i>6</i><i>2</i><i>9</i><i>3</i><i>3</i><i> </i><i>→</i><i> </i><i>5</i><i> </i><i>V</i><i> </i><i>─</i><i>┬</i><i>─</i><i> </i><i>b</i><i>u</i><i>c</i><i>k</i><i> </i><i>T</i><i>L</i><i>V</i><i>6</i><i>2</i><i>5</i><i>6</i><i>9</i><i> </i><i>→</i><i> </i><i>3</i><i>,</i><i>3</i><i> </i><i>V</i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i>│</i>
+<i>│</i><i> </i><i> </i><i>(</i><i>o</i><i>p</i><i>c</i><i>i</i><i>o</i><i>n</i><i>a</i><i>l</i><i>)</i><i> </i><i>P</i><i>o</i><i>E</i><i> </i><i>R</i><i>J</i><i>4</i><i>5</i><i> </i><i>→</i><i> </i><i>A</i><i>g</i><i>9</i><i>9</i><i>0</i><i>5</i><i>M</i><i>T</i><i> </i><i>→</i><i> </i><i>5</i><i> </i><i>V</i><i> </i><i>─</i><i> </i><i>S</i><i>c</i><i>h</i><i>o</i><i>t</i><i>t</i><i>k</i><i>y</i><i> </i><i>─</i><i>─</i><i>─</i><i>┘</i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i>│</i>
+<i>│</i><i> </i><i> </i><i>T</i><i>a</i><i>m</i><i>p</i><i>e</i><i>r</i><i> </i><i>(</i><i>p</i><i>u</i><i>l</i><i>s</i><i>a</i><i>d</i><i>o</i><i>r</i><i> </i><i>a</i><i>l</i><i>t</i><i>o</i><i>,</i><i> </i><i>c</i><i>a</i><i>r</i><i>a</i><i> </i><i>t</i><i>r</i><i>a</i><i>s</i><i>e</i><i>r</i><i>a</i><i>)</i><i> </i><i>·</i><i> </i><i>p</i><i>a</i><i>d</i><i>s</i><i> </i><i>d</i><i>e</i><i> </i><i>p</i><i>r</i><i>o</i><i>g</i><i>r</i><i>a</i><i>m</i><i>a</i><i>c</i><i>i</i><i>ó</i><i>n</i><i> </i><i>U</i><i>A</i><i>R</i><i>T</i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i> </i><i>│</i>
+<i>└</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>┘</i></pre>
+<h2>3. Elección de componentes (y por qué)</h2>
+<h3>3.1 MCU: <strong>ESP32-WROVER-E-N8R8</strong> (final) / ESP32 DevKit WROOM-32 (prototipo)</h3>
+<ul><li>Misma familia (ESP32 clásico, Xtensa dual core) que el DevKit que ya tenés → mismo firmware, mismo mapa de pines.</li><li><strong>WROVER-E en vez de WROOM-32E</strong>: SIP con audio full-duplex necesita buffers de jitter, cancelación de eco (AEC), pila TCP/IP, TLS (MQTT seguro) y la UI al mismo tiempo. Los 520 KB de SRAM interna se quedan cortos; los 8 MB de PSRAM del WROVER-E resuelven eso (ESP-ADF/esp-rtc y los ejemplos VoIP de Espressif están pensados para placas con PSRAM).</li><li>Costo de la decisión: el WROVER-E usa <strong>GPIO16/17 para la PSRAM</strong> y es más largo (18,0 × 31,4 × 3,3 mm vs 18,0 × 25,5 × 3,1 mm del WROOM-32E) [S3][S4]. El mapa de pines de la §4 <strong>no usa GPIO16/17</strong> en ningún caso, así que es idéntico en prototipo (WROOM) y final (WROVER).</li><li>Wi-Fi no se usa (Ethernet cableado). La antena del módulo queda en el borde superior con zona libre de cobre; queda disponible como respaldo/comisionamiento.</li></ul>
+<h3>3.2 Ethernet: <strong>W5500</strong> por SPI</h3>
+<ul><li>No existe Ethernet por I²C (el diagrama original decía “módulo Ethernet I2C”): se reemplaza por <strong>W5500 (LQFP-48 7×7 mm)</strong> en SPI. Tiene pila TCP/IP por hardware (8 sockets), lo soporta ESP-IDF (<code>esp_eth</code> W5500) y Arduino.</li><li>Alternativa descartada: PHY RMII (LAN8720) — usa ~10 GPIO incluyendo GPIO0 (reloj) y GPIO16/17, que chocan con la PSRAM del WROVER y con los strapping.</li><li>Bus SPI compartido con el PN532 (CS separados, ambos dejan MISO en alta impedancia con CS alto). El PN532 usa LSB primero y el W5500 MSB primero; cada driver fija su configuración en su propia transacción SPI.</li><li>RJ45 con magnéticos y LEDs integrados <strong>HanRun HR911105A</strong> (LCSC C12074, ángulo recto, THT) [S5]. Montado en la <strong>cara trasera</strong> de la placa principal, boca hacia abajo, dentro de la cámara de cables (ver §6).</li><li>Variante PoE: requiere un magjack con tomas centrales del lado línea (familia “PoE” de HanRun/Würth/Bel, a seleccionar) — el HR911105A <strong>no</strong> las expone.</li></ul>
+<h3>3.3 NFC: <strong>NXP PN532</strong> (PN5321A3HN/C106, HVQFN-40, 6×6 mm) — Rev. A2</h3>
+<ul><li><strong>Cambio Rev. A2 (decisión del usuario, 2026-12-15):</strong> se reemplaza el PN512 por el <strong>PN532</strong>, el mismo chip del módulo del prototipo. Así <strong>el firmware del prototipo pasa sin cambios</strong> (librería <code>Adafruit_PN532</code>/<code>PN532</code> y comandos <code>InListPassiveTarget</code>/<code>InDataExchange</code>). Además, el PN532 trae resuelto ISO14443-4, que es lo que necesitan las tarjetas <strong>MIFARE DESFire</strong> del sistema de acreditaciones. Con el PN512, el firmware tendría que implementar esa pila (NXP NFC Reader Library).</li><li>Lector/escritor ISO14443A/B, MIFARE, FeliCa, NFCIP-1 con microcontrolador 80C51 interno [S6].</li><li><strong>Interfaz SPI modo 0, LSB primero, ≤ 5 MHz.</strong> El host se selecciona por hardware: <strong>I0 = GND, I1 = DVDD → SPI</strong> (pines 16 y 17, conexión directa, sin resistencias) [S6b].</li><li>Señales: NSS = SPI_CS_NFC (GPIO15), IRQ (P70_IRQ) = NFC_IRQ (GPIO13), RSTPD_N = RESET (EN). H_REQ no se usa: va a GND según la hoja de datos.</li><li>Alimentación: VBAT y PVDD a 3,3 V. El LDO interno genera DVDD, AVDD y TVDD, que llevan desacople externo según la nota de aplicación PN532C106. Cristal de 27,12 MHz.</li><li>Antena impresa rectangular <strong>36 × 36 mm, 3 vueltas, pista 0,5 mm / separación 0,5 mm</strong>, en la cara frontal de la placa frontal, sin plano de masa adentro ni a &lt; 2 mm. Red de antena:</li><li>filtro EMC (L0 = 560 nH, C0);</li><li>adaptación serie/paralelo (C1, C2);</li><li>R de amortiguamiento (Q ≈ 20–35);</li><li>RX con R/C hacia VMID, según la nota de aplicación PN532C106 (AN10609).</li><li>Los valores del esquemático son de partida; <strong>se sintonizan con VNA</strong> (ver §9).</li><li>Como la placa principal queda 7 mm detrás de la antena, se agrega una <strong>lámina de ferrita de 40×40×0,2 mm</strong> pegada detrás de la antena (cara trasera de la placa frontal).</li><li><strong>Riesgo:</strong> algunos distribuidores listan el PN5321A3HN/C106 como <strong>NRND</strong> (no recomendado para diseños nuevos). Hay stock amplio y es muy usado, pero conviene comprar el lote de producción con tiempo. La alternativa de largo plazo es el PN5180 o el PN7160, que obligan a cambiar el driver.</li></ul>
+<h3>3.4 Audio SIP (faltaba en el diagrama)</h3>
+<ul><li><strong>Micrófono I²S TDK ICS-43434</strong> (3,50 × 2,65 × 0,98 mm, puerto inferior) [S7]. Va en la cara trasera de la placa frontal con agujero de Ø0,8 mm en la PCB y Ø1,0 mm en el frente. <strong>Atención:</strong> el ICS-43434 solo trabaja con fs entre ~23 y 51,6 kHz → se captura a <strong>32 kHz</strong> (o 48 kHz) y se re-muestrea a 8 kHz (G.711) o 16 kHz (G.722) en firmware.</li><li><strong>Amplificador I²S clase D MAX98357A</strong> (TQFN-16 3×3 mm), alimentado a 5 V. Comparte BCLK/LRCLK con el micrófono (I2S0 full-duplex del ESP32: TX y RX con el mismo reloj). Pin SD_MODE manejado por GPIO2 (apagado al arrancar = sin “pop”).</li><li><strong>Parlante 20 mm, 8 Ω, 1 W, 5 mm de alto</strong> (PUI Audio AS02008MR-2-LWC30 o equivalente) [S8], alojado en el frente de la carcasa, debajo de la placa frontal. Micrófono arriba y parlante abajo: máxima distancia (~125 mm) para ayudar al AEC.</li></ul>
+<h3>3.5 Pantalla: <strong>OLED 0,96" 128×64 SSD1306, I²C</strong></h3>
+<ul><li>Panel sin placa (COG + FPC 30 pines): 26,70 × 19,26 × 1,45 mm, área activa 21,74 × 10,86 mm [S9]. El módulo de 0,91" (128×32, 30,0 × 11,5 mm) es más ancho y muestra la mitad de líneas; como el ancho es la cota crítica (43 mm de PCB) y la altura sobra, <strong>conviene el de 0,96"</strong>: 4–8 líneas de texto (hora, estado de puerta, nombre del usuario, “llamando…”).</li><li>La FPC pasa por una ranura de 17 × 1,2 mm de la placa frontal y entra en un conector ZIF en la cara trasera.</li></ul>
+<h3>3.6 E/S</h3>
+<ul><li><strong>3 entradas optoacopladas</strong> LTV-357T (SOP-4). Contacto seco a GND de bornera; el LED del opto se alimenta de VIN por 2,2 kΩ (≈5 mA). Protegen la lógica de transitorios del cableado, pero <strong>no hay aislamiento galvánico real</strong> (el GND es común con la alimentación). Si se necesita aislamiento real: DC/DC aislado B0505S (no entra cómodo; pendiente).</li><li><strong>1 relé de señal Omron G6K-2F-Y DC5</strong> (10 × 6,5 × 5,2 mm, 1 A, SMD) [S10], contacto seco NO/COM/NC (un polo del DPDT; el otro en paralelo para repartir corriente — opcional). Driver NPN MMBT3904 + diodo 1N4148W. Para cerraduras de 12 V/&gt;1 A usar relé externo.</li><li><strong>Borneras enchufables 3,5 mm, entrada vertical</strong> (Degson/Kefa 15EDGVC-3.5 + ficha 15EDGK-3.5): J2 6 polos (+12V, GND, IN1, IN2, IN3, GND) y J3 3 polos (NO, COM, NC). 2,54 mm no se recomienda para cables de instalación (0,5–1,0 mm²).</li><li><strong>2 pulsadores</strong> SMD de bajo perfil 5,1×5,1×1,5 mm con tecla plástica: LLAMADA (Ø14 mm) y FUNCIÓN (Ø8 mm).</li><li><strong>LED de estado RGB</strong> WS2812B-2020 (1 solo GPIO) con buffer 74AHCT1G125 a 5 V y guía de luz.</li><li><strong>Tamper</strong>: pulsador THT 6×6 mm de 13 mm de alto en la cara trasera de la placa principal (llega a Z = 4,5). La placa de pared tiene una <strong>pestaña plegada 3,5 mm hacia adentro</strong> en esa posición que pasa por un agujero Ø8 de la tapa trasera y aprieta el pulsador (carrera 0,5 mm). Al despegar el equipo de la pared se abre.</li></ul>
+<h3>3.7 Alimentación</h3>
+<ul><li>Entrada 12 V (9–15 V): <strong>PTC 1812 0,5 A</strong> → <strong>Schottky SS34</strong> (polaridad) → <strong>TVS SMBJ15A</strong> → buck <strong>TI TPS62933</strong> (3,8–30 V, 3 A, SOT-583) a <strong>5 V</strong> → buck <strong>TI TLV62569</strong> (2,5–5,5 V, 2 A, SOT-23-5) a <strong>3,3 V</strong>.</li><li>PoE opcional (DNP): <strong>Silvertel Ag9905MT</strong> (802.3af, salida 5 V/9 W, ~21 × 14 × 13 mm) [S11], cara trasera de la principal, entra en el riel de 5 V por Schottky SS34. Con PoE solo, el riel queda en ≈4,6 V (suficiente para relé, amplificador y TLV62569).</li><li>Se eligió doble buck (y no LDO 5→3,3 V) porque a 400 mA un LDO disiparía ~0,7 W dentro de una caja cerrada de 25 cm³.</li></ul>
+<h2>4. Asignación de pines del ESP32 (idéntica en prototipo y final)</h2>
+<table><thead><tr><th>GPIO</th><th>Señal</th><th>Dir.</th><th>Notas / strapping</th></tr></thead><tbody><tr><td>0</td><td>BTN_FUNC</td><td>In</td><td>Strap BOOT. Pull-up 10 k. Mantener apretado al encender = modo descarga (útil para servicio). En DevKit es el botón BOOT.</td></tr><tr><td>1</td><td>U0TXD</td><td>Out</td><td>Programación/log (pads J7)</td></tr><tr><td>2</td><td>AMP_SD (MAX98357A SD_MODE)</td><td>Out</td><td>Strap: debe estar bajo/flotante para descargar → pull-down 100 k (amplificador apagado al arrancar).</td></tr><tr><td>3</td><td>U0RXD</td><td>In</td><td>Programación (pads J7)</td></tr><tr><td>4</td><td>W5500_INT</td><td>In</td><td>Pull-up 10 k</td></tr><tr><td>5</td><td>SPI_CS_W5500</td><td>Out</td><td>Strap (alto en boot) → pull-up 10 k, compatible con CS inactivo alto</td></tr><tr><td>6–11</td><td>Flash SPI</td><td>—</td><td><strong>No usar</strong></td></tr><tr><td>12</td><td>RELAY</td><td>Out</td><td>Strap MTDI (debe estar BAJO en boot) → pull-down 10 k (relé apagado al arrancar). Recomendado además: <code>espefuse.py set_flash_voltage 3.3V</code> para anular el strap.</td></tr><tr><td>13</td><td>NFC_IRQ (PN532 P70_IRQ)</td><td>In</td><td>Pull-up 10 k. Activo bajo</td></tr><tr><td>14</td><td>LED_DATA (WS2812)</td><td>Out</td><td>Emite PWM breve en boot: irrelevante para el LED</td></tr><tr><td>15</td><td>SPI_CS_NFC (PN532 NSS)</td><td>Out</td><td>Strap MTDO (alto = log de boot) → pull-up 10 k</td></tr><tr><td>16, 17</td><td>—</td><td>—</td><td><strong>Reservados PSRAM (WROVER-E)</strong>. No usar tampoco en el prototipo.</td></tr><tr><td>18</td><td>SPI_SCK</td><td>Out</td><td>VSPI</td></tr><tr><td>19</td><td>SPI_MISO</td><td>In</td><td>VSPI</td></tr><tr><td>21</td><td>I2C_SDA (OLED)</td><td>I/O</td><td>Pull-up 4,7 k</td></tr><tr><td>22</td><td>I2C_SCL (OLED)</td><td>Out</td><td>Pull-up 4,7 k</td></tr><tr><td>23</td><td>SPI_MOSI</td><td>Out</td><td>VSPI</td></tr><tr><td>25</td><td>I2S_WS (LRCLK)</td><td>Out</td><td>Compartido mic + amp</td></tr><tr><td>26</td><td>I2S_BCLK</td><td>Out</td><td>Compartido mic + amp</td></tr><tr><td>27</td><td>I2S_DOUT → MAX98357A DIN</td><td>Out</td><td></td></tr><tr><td>32</td><td>I2S_DIN ← ICS-43434 SD</td><td>In</td><td>Pull-down 100 k (recomendación TDK)</td></tr><tr><td>33</td><td>BTN_CALL</td><td>In</td><td>Pull-up 10 k + 100 nF</td></tr><tr><td>34</td><td>IN1 (opto)</td><td>In</td><td>Solo entrada, sin pull interno → pull-up 10 k externo</td></tr><tr><td>35</td><td>IN2 (opto)</td><td>In</td><td>idem</td></tr><tr><td>36 (VP)</td><td>IN3 (opto)</td><td>In</td><td>idem</td></tr><tr><td>39 (VN)</td><td>TAMPER</td><td>In</td><td>idem. Errata ESP32 3.11: posible pulso espurio si se usa ADC/Wi-Fi sleep → debounce por software</td></tr><tr><td>EN</td><td>RESET</td><td>—</td><td>RC 10 k / 1 µF. <strong>W5500 RSTn y PN532 RSTPD_N van conectados a EN</strong> (se resetean con el ESP32; reset por software vía SPI). Ahorra 2 GPIO.</td></tr></tbody></table>
+<p>Pines libres: ninguno (solo 16/17 reservados). Si en el futuro hace falta un GPIO, el primer candidato es polling del W5500 (ESP-IDF ≥ 5.1 soporta <code>int_gpio_num = -1</code>) para liberar GPIO4.</p>
+<h3>4.1 Conector placa-a-placa J5 (principal, hembra SMD 2×10 1,27 mm) ↔ J10 (frontal, macho SMD 2×10 1,27 mm)</h3>
+<table><thead><tr><th>Pin</th><th>Señal</th><th>Pin</th><th>Señal</th></tr></thead><tbody><tr><td>1</td><td>+3V3</td><td>2</td><td>+5V</td></tr><tr><td>3</td><td>GND</td><td>4</td><td>GND</td></tr><tr><td>5</td><td>SPI_SCK</td><td>6</td><td>SPI_MOSI</td></tr><tr><td>7</td><td>SPI_MISO</td><td>8</td><td>SPI_CS_NFC</td></tr><tr><td>9</td><td>NFC_IRQ</td><td>10</td><td>RESET (EN)</td></tr><tr><td>11</td><td>I2C_SDA</td><td>12</td><td>I2C_SCL</td></tr><tr><td>13</td><td>I2S_BCLK</td><td>14</td><td>I2S_WS</td></tr><tr><td>15</td><td>I2S_DIN (mic)</td><td>16</td><td>LED_DATA (5 V, ya bufferizado)</td></tr><tr><td>17</td><td>BTN_CALL</td><td>18</td><td>BTN_FUNC</td></tr><tr><td>19</td><td>GND</td><td>20</td><td>GND</td></tr></tbody></table>
+<h3>4.2 Prototipo (DevKit con pines soldados + módulos)</h3>
+<p>Hardware del prototipo: <strong>ESP32 DevKit V1 de 30 pines</strong> (ESP-WROOM-32), <strong>módulo NFC PN532 V3</strong> en SPI (DIP: 1=OFF, 2=ON; CS en GPIO15, IRQ en GPIO13), <strong>OLED 0,96" I²C de 4 pines</strong> (SDA D21, SCL D22) y un <strong>parlante chico de 8 Ω</strong> en el MAX98357A. El mapa de pines es el mismo. GPIO0 no sale al header del DevKit V1, así que FUNCIÓN es el botón BOOT de la placa. Desde la Rev. A2 la placa final también usa PN532, así que el driver NFC es el mismo. Se arma <strong>solo con módulos y componentes THT en dos tiras de placa perforada de 43 mm de ancho</strong> (principal 17×59 y frontal 17×46 agujeros, cortadas de una de 9×15 cm y unidas por cable plano 2×10, igual que el B2B) (reguladores Recom R-78E5.0/R-78E3.3, PC817 DIP-4, módulo de relé, LED WS2812D-F5 de 5 mm). Plano, cableado, orden de armado y sketch de prueba: <strong>[EPSILON1-prototipo.md](EPSILON1-prototipo.md)</strong>.</p>
+<h2>5. Presupuesto de consumo</h2>
+<table><thead><tr><th>Bloque</th><th>Riel</th><th>Típico (mA)</th><th>Pico (mA)</th></tr></thead><tbody><tr><td>ESP32-WROVER-E (CPU 240 MHz, sin Wi-Fi)</td><td>3,3 V</td><td>60</td><td>120 (Wi-Fi TX: 380)</td></tr><tr><td>PSRAM</td><td>3,3 V</td><td>5</td><td>25</td></tr><tr><td>W5500 (100BASE-TX)</td><td>3,3 V</td><td>132</td><td>140</td></tr><tr><td>PN532 (campo RF encendido, polling)</td><td>3,3 V</td><td>40</td><td>150</td></tr><tr><td>OLED 0,96" (50 % píxeles)</td><td>3,3 V</td><td>12</td><td>25</td></tr><tr><td>ICS-43434</td><td>3,3 V</td><td>0,5</td><td>0,5</td></tr><tr><td>Optos + pull-ups (lado lógico)</td><td>3,3 V</td><td>1</td><td>3</td></tr><tr><td><strong>Subtotal 3,3 V</strong></td><td></td><td><strong>≈250</strong></td><td><strong>≈465</strong> (≈840 con Wi-Fi)</td></tr><tr><td>→ reflejado en 5 V (η ≈ 90 %)</td><td>5 V</td><td>183</td><td>341</td></tr><tr><td>MAX98357A + parlante 8 Ω (0,5 W voz)</td><td>5 V</td><td>20 (mudo)</td><td>150</td></tr><tr><td>Relé G6K 5 V (bobina 237 Ω)</td><td>5 V</td><td>0</td><td>21</td></tr><tr><td>LED WS2812B-2020 (blanco pleno)</td><td>5 V</td><td>5</td><td>36</td></tr><tr><td><strong>Total 5 V</strong></td><td></td><td><strong>≈208</strong></td><td><strong>≈548</strong></td></tr><tr><td>→ entrada 12 V (η ≈ 88 %)</td><td>12 V</td><td><strong>≈100 mA (1,2 W)</strong></td><td><strong>≈260 mA (3,1 W)</strong></td></tr><tr><td>Entradas optoacopladas (lado campo, 3 cerradas)</td><td>12 V</td><td>0</td><td>15</td></tr></tbody></table>
+<p>Fuente recomendada: 12 V / 0,5 A mínimo por lector. PoE 802.3af clase 0 (12,95 W en el PD): sobra margen.</p>
+<h2>6. Mecánica</h2>
+<h3>6.1 Sistema de coordenadas</h3>
+<p>X = ancho (0 a 48, desde la izquierda mirando el frente), Y = alto (0 arriba a 150 abajo), Z = profundidad (0 = pared, 32 = cara frontal).</p>
+<h3>6.2 Apilado en profundidad (Z)</h3>
+<table><thead><tr><th>Z (mm)</th><th>Capa</th></tr></thead><tbody><tr><td>0,0 – 1,5</td><td>Placa de pared, acero inox 1,5 mm (queda dentro de un faldón del cuerpo que baja hasta Z = 0; la tapa trasera va por delante)</td></tr><tr><td>1,5 – 3,5</td><td>Tapa trasera (2,0 mm) con ventana de cables 38 × 44 mm (X 5–43, Y 98–142), alineada con la ventana de la placa de pared</td></tr><tr><td>3,5 – 17,5</td><td>Zona trasera de componentes (14,0 mm): RJ45 (≈13,5), PoE Ag9905MT (≈13), borneras verticales, tamper</td></tr><tr><td>17,5 – 19,1</td><td><strong>Placa principal</strong> 1,6 mm (4 capas)</td></tr><tr><td>19,1 – 26,1</td><td>Zona entre placas 7,0 mm (componentes ≤ 6,0 mm; ≤ 5,0 mm bajo el parlante) + conector 2×10 1,27 mm</td></tr><tr><td>26,1 – 27,7</td><td><strong>Placa frontal</strong> 1,6 mm (2 capas)</td></tr><tr><td>27,7 – 30,0</td><td>Zona frontal 2,3 mm: OLED 1,45 + espuma 0,5; pulsadores 1,5 mm</td></tr><tr><td>30,0 – 32,0</td><td>Frente de la carcasa 2,0 mm</td></tr><tr><td><strong>32,0</strong></td><td><strong>Profundidad total</strong> (límite 37)</td></tr></tbody></table>
+<h3>6.3 Carcasa (planta)</h3>
+<ul><li>Exterior <strong>48,0 × 150,0 mm</strong>, radio de esquinas verticales 4 mm, chaflán frontal 1 mm. Pared lateral 2,0 mm → interior 44,0 × 146,0 mm.</li><li>Dos piezas plásticas (PC/ABS V-0, UV) + placa de pared metálica: <strong>cuerpo</strong> (frente + laterales) y <strong>tapa trasera</strong> atornillada al cuerpo con 2 tornillos M2,5 ocultos.</li><li>Montaje: la placa de pared se atornilla a la pared/caja de embutir (2 × Ø4,2 mm en X = 24, Y = 30 y Y = 90: 60 mm entre centros, compatibles con caja de embutir de 60 mm; ventana de cables 38 × 44 mm en X 5–43, Y 98–142) y tiene 2 ganchos arriba. El equipo se cuelga de los ganchos y se fija con <strong>1 tornillo anti-vandálico M3 Torx con pin</strong> desde la cara inferior (X = 24, Z = 9), que rosca en una pestaña doblada de la placa de pared.</li></ul>
+<h3>6.4 Placas (coordenadas de placa: origen en la esquina superior izquierda de cada placa)</h3>
+<p>Ambas placas miden 43,0 mm de ancho y están ubicadas en X = 2,5 – 45,5 y con su borde superior en Y = 6,0 de la carcasa.</p>
+<p><strong>Placa principal 43,0 × 128,0 mm</strong> (Y carcasa 6 – 134). Agujeros de montaje Ø2,7 (M2,5) en <strong>A (39,5; 3,5), B (3,5; 85,0), C (40,0; 100,0), D (14,5; 124,5)</strong> — ubicados donde no hay componentes en ninguna cara (Rev. A1: los de las esquinas caían sobre el ESP32, J3 y el RJ45). A–D llevan separador M2,5×14 a la tapa trasera; A, B y C además llevan separador M2,5×7 hacia la frontal (se usan separadores macho-hembra que atraviesan la principal).</p>
+<table><thead><tr><th>Ref</th><th>Componente</th><th>Cara</th><th>Centro (x; y)</th><th>Tamaño / rotación</th></tr></thead><tbody><tr><td>U1</td><td>ESP32-WROVER-E</td><td>Frontal (top)</td><td>(11,0; 16,6)</td><td>18,0 × 31,4, antena hacia arriba (y=0,9). Keep-out de cobre y ≤ 7 en ambas caras bajo la antena</td></tr><tr><td>U2</td><td>W5500</td><td>Top</td><td>(31,0; 20,0)</td><td>LQFP-48 7×7</td></tr><tr><td>Y1</td><td>25 MHz</td><td>Top</td><td>(38,5; 12,0)</td><td>3,2 × 2,5</td></tr><tr><td>U3 / L1</td><td>TPS62933 / 4,7 µH 4×4</td><td>Top</td><td>(28,0; 42,0) / (36,0; 42,0)</td><td></td></tr><tr><td>U4 / L2</td><td>TLV62569 / 2,2 µH 2520</td><td>Top</td><td>(28,0; 52,0) / (34,0; 52,0)</td><td></td></tr><tr><td>F1, D1, D2</td><td>PTC 1812, SMBJ15A, SS34</td><td>Top</td><td>(8; 42), (8; 50), (16; 50)</td><td></td></tr><tr><td>D3</td><td>SS34 (OR PoE)</td><td>Top</td><td>(16; 58)</td><td></td></tr><tr><td>U6–U8</td><td>LTV-357T ×3</td><td>Top</td><td>(6; 78), (13; 78), (20; 78)</td><td>SOP-4 rot. 90°</td></tr><tr><td>K1</td><td>G6K-2F-Y DC5</td><td>Top</td><td>(33,0; 82,0)</td><td>10 × 6,5 × 5,2</td></tr><tr><td>Q1, D4</td><td>MMBT3904, 1N4148W</td><td>Top</td><td>(33; 72), (38; 72)</td><td></td></tr><tr><td>J5</td><td>Conector 2×10 1,27 mm hembra SMD</td><td>Top</td><td>(21,5; 101,0)</td><td>eje largo en X</td></tr><tr><td>U5</td><td>MAX98357A</td><td>Top</td><td>(33,0; 116,0)</td><td>TQFN-16 3×3</td></tr><tr><td>J6</td><td>JST SH 2 p (parlante)</td><td>Top</td><td>(39,0; 122,0)</td><td></td></tr><tr><td>U9</td><td>74AHCT1G125</td><td>Top</td><td>(12,0; 112,0)</td><td>SOT-23-5</td></tr><tr><td>J1</td><td>RJ45 HR911105A</td><td><strong>Trasera (bottom)</strong></td><td>(34,5; 118,4)</td><td>≈15,9 × 21,3 × 13,5, boca hacia abajo (+y), 1 mm sobresaliente del borde</td></tr><tr><td>PS1</td><td>Ag9905MT (DNP)</td><td>Bottom</td><td>(17,5; 98,5)</td><td>≈14 (X) × 21 (Y) × 13: lado largo vertical, ocupa x 10,5–24,5, y 88–109</td></tr><tr><td>J2</td><td>Bornera 6 p 3,5 mm vertical</td><td>Bottom</td><td>(5,5; 101,0)</td><td>eje largo en Y</td></tr><tr><td>J3</td><td>Bornera 3 p 3,5 mm vertical</td><td>Bottom</td><td>(5,5; 119,0)</td><td>eje largo en Y</td></tr><tr><td>SW3</td><td>Tamper 6×6 h=13</td><td>Bottom</td><td>(34,0; 60,0)</td><td></td></tr><tr><td>J7</td><td>Pads UART 1×6 1,27 mm</td><td>Bottom</td><td>(30,0; 40,0)</td><td>EN, IO0, TX, RX, 3V3, GND</td></tr></tbody></table>
+<p><strong>Placa frontal 43,0 × 108,0 mm</strong> (Y carcasa 6 – 114). Agujeros Ø2,7 en <strong>A (39,5; 3,5), B (3,5; 85,0), C (40,0; 100,0)</strong> (mismas posiciones que en la principal; apoyo en 3 puntos + conector J10). Separadores hexagonales M2,5 × 7 mm a la principal.</p>
+<table><thead><tr><th>Ref</th><th>Componente</th><th>Cara</th><th>Centro (x; y)</th><th>Tamaño</th></tr></thead><tbody><tr><td>DS1</td><td>OLED 0,96" panel</td><td>Frontal</td><td>(21,5; 12,6)</td><td>26,70 × 19,26 × 1,45</td></tr><tr><td>—</td><td>Ranura FPC</td><td>—</td><td>(21,5; 23,8)</td><td>17,0 × 1,2</td></tr><tr><td>J11</td><td>ZIF FPC 30 p 0,5 mm</td><td>Trasera</td><td>(21,5; 27,5)</td><td>≈18 × 4</td></tr><tr><td>MK1</td><td>ICS-43434</td><td>Trasera</td><td>(4,0; 12,0)</td><td>agujero de sonido Ø0,8 pasante</td></tr><tr><td>D10</td><td>WS2812B-2020</td><td>Frontal</td><td>(21,5; 27,5)</td><td>2,0 × 2,0</td></tr><tr><td>ANT</td><td>Antena NFC impresa</td><td>Frontal</td><td>(21,5; 50,0)</td><td>36 × 36 (x 3,5–39,5; y 32–68)</td></tr><tr><td>—</td><td>Ferrita 40×40×0,2</td><td>Trasera</td><td>(21,5; 50,0)</td><td>sin componentes detrás de la antena</td></tr><tr><td>U10</td><td>PN532 (PN5321A3HN/C106)</td><td>Trasera</td><td>(14,0; 76,0)</td><td>HVQFN-40 6×6</td></tr><tr><td>Y10</td><td>27,12 MHz</td><td>Trasera</td><td>(6,0; 76,0)</td><td>3,2 × 2,5</td></tr><tr><td>L10, L11, C10–C17, R10–R11</td><td>Filtro EMC + adaptación</td><td>Trasera</td><td>zona x 20–40, y 70–74</td><td>0402/0603</td></tr><tr><td>SW1</td><td>Pulsador LLAMADA</td><td>Frontal</td><td>(21,5; 82,0)</td><td>5,1 × 5,1 × 1,5, tecla Ø14</td></tr><tr><td>SW2</td><td>Pulsador FUNCIÓN</td><td>Frontal</td><td>(21,5; 96,0)</td><td>5,1 × 5,1 × 1,5, tecla Ø8</td></tr><tr><td>J10</td><td>Conector 2×10 1,27 mm macho SMD</td><td>Trasera</td><td>(21,5; 101,0)</td><td></td></tr></tbody></table>
+<h3>6.5 Aberturas del frente (coordenadas de carcasa)</h3>
+<ul><li>Ventana OLED (área activa + 1 mm): 23,7 × 12,9 mm centrada en (24,0; 18,6), con rebaje interior para un vidrio/acrílico de 0,8 mm.</li><li>Guía de luz LED Ø3 en (24,0; 33,5).</li><li>Zona de lectura NFC: marca en bajorrelieve 0,3 mm, cuadrado redondeado 34 × 34 mm centrado en (24,0; 56,0) con ícono de “ondas”.</li><li>Tecla LLAMADA Ø14 en (24,0; 88,0); tecla FUNCIÓN Ø8 en (24,0; 102,0).</li><li>Micrófono Ø1,0 en (6,5; 18,0) (a la izquierda del OLED).</li><li>Rejilla de parlante: 7 ranuras 1,2 × 14 mm en un círculo de Ø18 centrado en (24,0; 129,0). Parlante Ø20 × 5 alojado en un anillo de Ø20,4 del frente (Z 25 – 30).</li><li>Cara inferior: agujero del tornillo anti-vandálico Ø3,4 en X = 24, Z = 9.</li></ul>
+<section class="plano"><h2>Plano técnico (A3 horizontal, escala 1:1)</h2><div class="svgwrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297"  font-family="Arial, Helvetica, sans-serif">
+<title>EPSILON 1 - Plano de carcasa y placas - Rev. A1</title>
+<defs>
+<style>
+ .o{fill:none;stroke:#000;stroke-width:.35}
+ .of{fill:#fff;stroke:#000;stroke-width:.35}
+ .m{fill:none;stroke:#000;stroke-width:.2}
+ .d{stroke:#000;stroke-width:.15;fill:none}
+ .e{stroke:#000;stroke-width:.1;fill:none}
+ .l{stroke:#000;stroke-width:.12;fill:none}
+ .c{stroke:#555;stroke-width:.12;stroke-dasharray:3 .8 .6 .8;fill:none}
+ .hid{fill:none;stroke:#000;stroke-width:.2;stroke-dasharray:1.2 .8}
+ .lim{fill:none;stroke:#000;stroke-width:.4;stroke-dasharray:1.4 1.2}
+ .top{fill:#dbe8ff;stroke:#0044aa;stroke-width:.2}
+ .bot{fill:#ffe0e0;stroke:#cc0000;stroke-width:.2;stroke-dasharray:.9 .5}
+ .ant{fill:none;stroke:#e08000;stroke-width:.3}
+ .pcb{fill:#f4fff4;stroke:#000;stroke-width:.35}
+ .hole{fill:#fff;stroke:#000;stroke-width:.25}
+ .warn{fill:none;stroke:#e00000;stroke-width:.3}
+ .t{font-size:2.8px;fill:#000}
+ .t2{font-size:2.4px;fill:#000}
+ .ts{font-size:1.8px;fill:#000}
+ .tb{font-size:3.4px;font-weight:bold;fill:#000}
+ .th{font-size:3.6px;font-weight:bold;fill:#000}
+ .tr{font-size:1.8px;fill:#0044aa}
+ .tw{font-size:2.2px;fill:#d00000}
+</style>
+<marker id="ae" markerUnits="userSpaceOnUse" markerWidth="1.6" markerHeight=".8" refX="1.6" refY=".4" orient="auto"><path d="M0,0 L1.6,.4 L0,.8 z" fill="#000"/></marker>
+<marker id="as" markerUnits="userSpaceOnUse" markerWidth="1.6" markerHeight=".8" refX="0" refY=".4" orient="auto"><path d="M1.6,0 L0,.4 L1.6,.8 z" fill="#000"/></marker>
+<marker id="dot" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" refX=".5" refY=".5"><circle cx=".5" cy=".5" r=".35" fill="#000"/></marker>
+<pattern id="hk" width="1.2" height="1.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.2" stroke="#000" stroke-width=".13"/></pattern>
+<pattern id="hb" width="1.2" height="1.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.2" stroke="#0050b0" stroke-width=".13"/></pattern>
+<pattern id="hr" width="1.2" height="1.2" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2="1.2" stroke="#b00000" stroke-width=".13"/></pattern>
+</defs>
+<rect x="0" y="0" width="420" height="297" fill="#fff"/>
+<rect x="5" y="5" width="410" height="287" class="o" />
+<text x="12" y="15" class="th" text-anchor="start" >1. VISTA FRONTAL</text>
+<text x="12" y="20" class="t2" text-anchor="start" >Carcasa 48 × 150 × 32 mm — coordenadas X desde la izquierda, Y desde ARRIBA</text>
+<rect x="42" y="58" width="48" height="150" rx="4" class="o" />
+<rect x="43" y="59" width="46" height="148" rx="3" class="hid" />
+<line x1="66" y1="54" x2="66" y2="212" class="c" />
+<text x="67" y="53.2" class="ts" text-anchor="start" >eje X=24</text>
+<rect x="54.15" y="70.15" width="23.7" height="12.9" class="o" />
+<rect x="53.15" y="69.15" width="25.7" height="14.9" class="hid" />
+<circle cx="66" cy="91.5" r="1.5" class="o" />
+<rect x="49" y="97" width="34" height="34" rx="3" class="m" />
+<rect x="49.8" y="97.8" width="32.4" height="32.4" rx="2.2" class="m" />
+<circle cx="59.5" cy="114" r="1.4" class="o" style="fill:#000"/>
+<path d="M62.564,111.429 A4,4 0 0 1 62.564,116.571" class="o" style="stroke-width:.7"/>
+<path d="M65.628,108.858 A8,8 0 0 1 65.628,119.142" class="o" style="stroke-width:.7"/>
+<path d="M68.693,106.287 A12,12 0 0 1 68.693,121.713" class="o" style="stroke-width:.7"/>
+<circle cx="66" cy="146" r="7" class="o" />
+<circle cx="66" cy="146" r="8.5" class="hid" />
+<line x1="56" y1="146" x2="76" y2="146" class="c" />
+<circle cx="66" cy="160" r="4" class="o" />
+<circle cx="66" cy="160" r="5.5" class="hid" />
+<line x1="59" y1="160" x2="73" y2="160" class="c" />
+<circle cx="48.5" cy="76" r="0.5" class="o" />
+<circle cx="48.5" cy="76" r="3.2" class="hid" />
+<clipPath id="clipspk"><circle cx="66" cy="187" r="9"/></clipPath>
+<g clip-path="url(#clipspk)">
+<rect x="58.2" y="180" width="1.2" height="14" class="o" />
+<rect x="60.6" y="180" width="1.2" height="14" class="o" />
+<rect x="63" y="180" width="1.2" height="14" class="o" />
+<rect x="65.4" y="180" width="1.2" height="14" class="o" />
+<rect x="67.8" y="180" width="1.2" height="14" class="o" />
+<rect x="70.2" y="180" width="1.2" height="14" class="o" />
+<rect x="72.6" y="180" width="1.2" height="14" class="o" />
+</g>
+<circle cx="66" cy="187" r="9" class="hid" />
+<circle cx="66" cy="187" r="10.2" class="m" />
+<line x1="53" y1="187" x2="79" y2="187" class="c" />
+<line x1="33" y1="58" x2="33" y2="208" class="d" />
+<line x1="31.8" y1="58" x2="34.2" y2="58" class="d" />
+<text x="31" y="58.9" class="t2" text-anchor="end" >0</text>
+<line x1="34.2" y1="58" x2="41.5" y2="58" class="e" />
+<line x1="31.8" y1="76.6" x2="34.2" y2="76.6" class="d" />
+<text x="31" y="77.5" class="t2" text-anchor="end" >18/18,6</text>
+<line x1="34.2" y1="76.6" x2="41.5" y2="76.6" class="e" />
+<line x1="31.8" y1="91.5" x2="34.2" y2="91.5" class="d" />
+<text x="31" y="92.4" class="t2" text-anchor="end" >33,5</text>
+<line x1="34.2" y1="91.5" x2="41.5" y2="91.5" class="e" />
+<line x1="31.8" y1="114" x2="34.2" y2="114" class="d" />
+<text x="31" y="114.9" class="t2" text-anchor="end" >56</text>
+<line x1="34.2" y1="114" x2="41.5" y2="114" class="e" />
+<line x1="31.8" y1="146" x2="34.2" y2="146" class="d" />
+<text x="31" y="146.9" class="t2" text-anchor="end" >88</text>
+<line x1="34.2" y1="146" x2="41.5" y2="146" class="e" />
+<line x1="31.8" y1="160" x2="34.2" y2="160" class="d" />
+<text x="31" y="160.9" class="t2" text-anchor="end" >102</text>
+<line x1="34.2" y1="160" x2="41.5" y2="160" class="e" />
+<line x1="31.8" y1="187" x2="34.2" y2="187" class="d" />
+<text x="31" y="187.9" class="t2" text-anchor="end" >129</text>
+<line x1="34.2" y1="187" x2="41.5" y2="187" class="e" />
+<line x1="31.8" y1="208" x2="34.2" y2="208" class="d" />
+<text x="31" y="208.9" class="t2" text-anchor="end" >150</text>
+<line x1="34.2" y1="208" x2="41.5" y2="208" class="e" />
+<line x1="42" y1="76" x2="48.5" y2="76" class="e" stroke-dasharray=".8 .8"/>
+<line x1="42" y1="76.6" x2="54.15" y2="76.6" class="e" stroke-dasharray=".8 .8"/>
+<line x1="42" y1="91.5" x2="64.5" y2="91.5" class="e" stroke-dasharray=".8 .8"/>
+<line x1="42" y1="114" x2="49" y2="114" class="e" stroke-dasharray=".8 .8"/>
+<line x1="42" y1="146" x2="59" y2="146" class="e" stroke-dasharray=".8 .8"/>
+<line x1="42" y1="160" x2="62" y2="160" class="e" stroke-dasharray=".8 .8"/>
+<line x1="42" y1="187" x2="56.8" y2="187" class="e" stroke-dasharray=".8 .8"/>
+<line x1="16" y1="58" x2="16" y2="208" class="d" marker-start="url(#as)" marker-end="url(#ae)"/>
+<text x="15.2" y="133" class="t2" text-anchor="middle" transform="rotate(-90 15.2 133)" >150</text>
+<line x1="15" y1="58" x2="41.5" y2="58" class="e" />
+<line x1="15" y1="208" x2="41.5" y2="208" class="e" />
+<text x="32" y="54.5" class="ts" text-anchor="end" >Y (mm)</text>
+<line x1="42" y1="46" x2="90" y2="46" class="d" />
+<line x1="42" y1="44.8" x2="42" y2="47.2" class="d" />
+<text x="42" y="44" class="t2" text-anchor="middle" >0</text>
+<line x1="48.5" y1="44.8" x2="48.5" y2="47.2" class="d" />
+<text x="48.5" y="44" class="t2" text-anchor="middle" >6,5</text>
+<line x1="66" y1="44.8" x2="66" y2="47.2" class="d" />
+<text x="66" y="44" class="t2" text-anchor="middle" >24</text>
+<line x1="90" y1="44.8" x2="90" y2="47.2" class="d" />
+<text x="90" y="44" class="t2" text-anchor="middle" >48</text>
+<line x1="42" y1="47.2" x2="42" y2="57.5" class="e" />
+<line x1="90" y1="47.2" x2="90" y2="57.5" class="e" />
+<line x1="66" y1="47.2" x2="66" y2="53" class="e" />
+<line x1="48.5" y1="47.2" x2="48.5" y2="74.2" class="e" />
+<text x="32" y="46.9" class="ts" text-anchor="end" >X (mm)</text>
+<line x1="42" y1="216" x2="90" y2="216" class="d" marker-start="url(#as)" marker-end="url(#ae)"/>
+<text x="66" y="218.6" class="t2" text-anchor="middle" >48</text>
+<line x1="42" y1="208.5" x2="42" y2="217" class="e" />
+<line x1="90" y1="208.5" x2="90" y2="217" class="e" />
+<line x1="54.15" y1="67.1" x2="77.85" y2="67.1" class="d" marker-start="url(#as)" marker-end="url(#ae)"/>
+<text x="66" y="66.3" class="t2" text-anchor="middle" >23,7</text>
+<line x1="54.15" y1="70.15" x2="54.15" y2="66.6" class="e" />
+<line x1="77.85" y1="70.15" x2="77.85" y2="66.6" class="e" />
+<line x1="49" y1="133.5" x2="83" y2="133.5" class="d" marker-start="url(#as)" marker-end="url(#ae)"/>
+<text x="66" y="136.1" class="t2" text-anchor="middle" >34</text>
+<line x1="49" y1="131" x2="49" y2="134.5" class="e" />
+<line x1="83" y1="131" x2="83" y2="134.5" class="e" />
+<line x1="78" y1="76.6" x2="98" y2="74.2" class="l" marker-start="url(#dot)"/>
+<text x="99" y="75" class="t2" text-anchor="start" >Ventana OLED 23,7 × 12,9 en (24; 18,6)</text>
+<text x="99" y="78.1" class="t2" text-anchor="start" >rebaje acrílico 0,8: 25,7 × 14,9</text>
+<line x1="67.5" y1="91.5" x2="98" y2="88.2" class="l" marker-start="url(#dot)"/>
+<text x="99" y="89" class="t2" text-anchor="start" >Guía de luz LED Ø3 en (24; 33,5)</text>
+<line x1="83" y1="114" x2="98" y2="109.2" class="l" marker-start="url(#dot)"/>
+<text x="99" y="110" class="t2" text-anchor="start" >Zona NFC 34 × 34 R3, bajorrelieve 0,3</text>
+<text x="99" y="113.1" class="t2" text-anchor="start" >centro (24; 56) + ícono de ondas</text>
+<line x1="73" y1="146" x2="98" y2="141.2" class="l" marker-start="url(#dot)"/>
+<text x="99" y="142" class="t2" text-anchor="start" >Tecla LLAMADA Ø14 en (24; 88)</text>
+<text x="99" y="145.1" class="t2" text-anchor="start" >(manguito guía interior)</text>
+<line x1="70" y1="160" x2="98" y2="156.2" class="l" marker-start="url(#dot)"/>
+<text x="99" y="157" class="t2" text-anchor="start" >Tecla FUNCIÓN Ø8 en (24; 102)</text>
+<line x1="75" y1="187" x2="98" y2="181.2" class="l" marker-start="url(#dot)"/>
+<text x="99" y="182" class="t2" text-anchor="start" >Parlante: 7 ranuras 1,2 × 14 en Ø18</text>
+<text x="99" y="185.1" class="t2" text-anchor="start" >centro (24; 129), anillo Ø20,4 (Z 25-30)</text>
+<line x1="48.5" y1="72.8" x2="48.5" y2="50" class="l" />
+<line x1="48.5" y1="50" x2="98" y2="50" class="l" marker-start="url(#dot)"/>
+<text x="99" y="49" class="t2" text-anchor="start" >Micrófono Ø1,0 en (6,5; 18,0)</text>
+<text x="99" y="52" class="t2" text-anchor="start" >izq. del OLED · anillo junta Ø6,4 / Ø3,2</text>
+<text x="99" y="201.5" class="t2" text-anchor="start" >Cara inferior: agujero Ø3,4 (tornillo anti-vandálico)</text>
+<text x="99" y="204.7" class="t2" text-anchor="start" >en X=24, Z=9 — ver corte A-A</text>
+<text x="99" y="196.5" class="t2" text-anchor="start" >R esquinas 4 · chaflán frontal 1 · pared 2</text>
+<text x="164" y="15" class="th" text-anchor="start" >2. CORTE A-A (X=24)</text>
+<text x="164" y="20" class="t2" text-anchor="start" >Apilado en Z. Z=0 pared (izq.), Z=32 frente (der.)</text>
+<polygon points="168,72 199,72 200,73 200,221 199,222 168,222 168,220 198,220 198,74 168,74" fill="url(#hk)" stroke="#000" stroke-width=".35"/>
+<rect x="197.9" y="84.15" width="2.2" height="12.9" fill="#fff"/>
+<line x1="198" y1="84.15" x2="200" y2="84.15" class="o" />
+<line x1="198" y1="97.05" x2="200" y2="97.05" class="o" />
+<rect x="197.9" y="104" width="2.2" height="3" fill="#fff"/>
+<line x1="198" y1="104" x2="200" y2="104" class="o" />
+<line x1="198" y1="107" x2="200" y2="107" class="o" />
+<rect x="197.9" y="153" width="2.2" height="14" fill="#fff"/>
+<line x1="198" y1="153" x2="200" y2="153" class="o" />
+<line x1="198" y1="167" x2="200" y2="167" class="o" />
+<rect x="197.9" y="170" width="2.2" height="8" fill="#fff"/>
+<line x1="198" y1="170" x2="200" y2="170" class="o" />
+<line x1="198" y1="178" x2="200" y2="178" class="o" />
+<rect x="197.9" y="194" width="2.2" height="14" fill="#fff"/>
+<line x1="198" y1="194" x2="200" y2="194" class="o" />
+<line x1="198" y1="208" x2="200" y2="208" class="o" />
+<rect x="197.9" y="83.15" width="1" height="14.9" fill="#fff"/>
+<line x1="198" y1="83.15" x2="198.9" y2="83.15" class="o" />
+<line x1="198" y1="98.05" x2="198.9" y2="98.05" class="o" />
+<line x1="198.9" y1="83.15" x2="198.9" y2="84.15" class="o" />
+<line x1="198.9" y1="98.05" x2="198.9" y2="97.05" class="o" />
+<rect x="199.7" y="111" width="0.35" height="34" fill="#fff"/>
+<line x1="199.7" y1="111" x2="199.7" y2="145" class="o" />
+<rect x="175.3" y="219.9" width="3.4" height="2.2" fill="#fff"/>
+<line x1="175.3" y1="220" x2="175.3" y2="222" class="o" />
+<line x1="178.7" y1="220" x2="178.7" y2="222" class="o" />
+<rect x="173" y="218.5" width="2.3" height="1.5" fill="url(#hk)" stroke="#000" stroke-width=".2"/>
+<rect x="178.7" y="218.5" width="2.3" height="1.5" fill="url(#hk)" stroke="#000" stroke-width=".2"/>
+<rect x="196" y="151.5" width="2" height="1.5" fill="url(#hk)" stroke="#000" stroke-width=".2"/>
+<rect x="196" y="167" width="2" height="1.5" fill="url(#hk)" stroke="#000" stroke-width=".2"/>
+<rect x="196" y="168.5" width="2" height="1.5" fill="url(#hk)" stroke="#000" stroke-width=".2"/>
+<rect x="196" y="178" width="2" height="1.5" fill="url(#hk)" stroke="#000" stroke-width=".2"/>
+<rect x="196.2" y="102.8" width="1.8" height="1.2" fill="url(#hk)" stroke="#000" stroke-width=".2"/>
+<rect x="196.2" y="107" width="1.8" height="1.2" fill="url(#hk)" stroke="#000" stroke-width=".2"/>
+<rect x="193" y="188.8" width="5" height="2.2" fill="url(#hk)" stroke="#000" stroke-width=".2"/>
+<rect x="193" y="211" width="5" height="2.2" fill="url(#hk)" stroke="#000" stroke-width=".2"/>
+<rect x="196.6" y="147.4" width="1.4" height="1.2" fill="url(#hk)" stroke="#000" stroke-width=".2"/>
+<rect x="196.6" y="183.4" width="1.4" height="1.2" fill="url(#hk)" stroke="#000" stroke-width=".2"/>
+<rect x="169.5" y="74.2" width="2" height="22.8" fill="url(#hb)" stroke="#0050b0" stroke-width=".2"/>
+<rect x="169.5" y="107" width="2" height="50" fill="url(#hb)" stroke="#0050b0" stroke-width=".2"/>
+<rect x="169.5" y="167" width="2" height="3" fill="url(#hb)" stroke="#0050b0" stroke-width=".2"/>
+<rect x="169.5" y="214" width="2" height="2.3" fill="url(#hb)" stroke="#0050b0" stroke-width=".2"/>
+<rect x="168" y="78.5" width="1.5" height="21.4" fill="url(#hr)" stroke="#b00000" stroke-width=".2"/>
+<rect x="168" y="104.1" width="1.5" height="55.8" fill="url(#hr)" stroke="#b00000" stroke-width=".2"/>
+<rect x="168" y="164.1" width="1.5" height="5.9" fill="url(#hr)" stroke="#b00000" stroke-width=".2"/>
+<rect x="168" y="214" width="1.5" height="3" fill="url(#hr)" stroke="#b00000" stroke-width=".2"/>
+<rect x="168" y="217" width="13" height="1.5" fill="url(#hr)" stroke="#b00000" stroke-width=".2"/>
+<rect x="175.4" y="217" width="3.2" height="1.5" fill="#fff"/>
+<line x1="175.4" y1="217" x2="175.4" y2="218.5" class="o" />
+<line x1="178.6" y1="217" x2="178.6" y2="218.5" class="o" />
+<rect x="185.5" y="78" width="1.6" height="128" fill="#8fd18f" stroke="#000" stroke-width=".2"/>
+<rect x="194.1" y="78" width="1.6" height="108" fill="#8fd18f" stroke="#000" stroke-width=".2"/>
+<rect x="172.5" y="166" width="13" height="21" class="top" />
+<text x="179" y="177.2" class="ts" text-anchor="middle" >PS1</text>
+<rect x="187.1" y="176.9" width="7" height="4.2" class="top" />
+<rect x="195.7" y="80.97" width="1.45" height="19.26" class="top" />
+<rect x="197.15" y="80.97" width="0.5" height="19.26" class="bot" />
+<rect x="195.7" y="157.45" width="1.5" height="5.1" class="top" />
+<rect x="195.7" y="171.45" width="1.5" height="5.1" class="top" />
+<rect x="193" y="191" width="5" height="20" class="top" />
+<rect x="172" y="185.75" width="13.5" height="21.3" class="hid" />
+<text x="178.75" y="197.1" class="ts" text-anchor="middle" >J1</text>
+<rect x="173" y="167.5" width="12.5" height="23" class="hid" />
+<text x="179.25" y="179.7" class="ts" text-anchor="middle" >J2</text>
+<rect x="173" y="190.75" width="12.5" height="12.5" class="hid" />
+<text x="179.25" y="197.7" class="ts" text-anchor="middle" >J3</text>
+<rect x="172.5" y="135" width="13" height="6" class="hid" />
+<text x="179" y="138.7" class="ts" text-anchor="middle" >SW3</text>
+<rect x="187.1" y="78.9" width="3.3" height="31.4" class="hid" />
+<text x="188.75" y="95.3" class="ts" text-anchor="middle" >U1</text>
+<rect x="187.1" y="157.25" width="5.2" height="6.5" class="hid" />
+<text x="189.7" y="161.2" class="ts" text-anchor="middle" >K1</text>
+<rect x="168" y="137" width="5" height="1.5" class="hid" />
+<text x="173.6" y="138.7" class="ts" text-anchor="start" >tamper</text>
+<rect x="174.75" y="207.05" width="8" height="5.95" class="hid" />
+<text x="178.75" y="210.725" class="ts" text-anchor="middle" >ficha</text>
+<rect x="168" y="208" width="6.75" height="5" class="hid" />
+<line x1="159" y1="72" x2="159" y2="222" class="d" marker-start="url(#as)" marker-end="url(#ae)"/>
+<text x="158.2" y="147" class="t2" text-anchor="middle" transform="rotate(-90 158.2 147)" >150</text>
+<line x1="158" y1="72" x2="167.5" y2="72" class="e" />
+<line x1="158" y1="222" x2="167.5" y2="222" class="e" />
+<line x1="165" y1="170" x2="165" y2="214" class="d" marker-start="url(#as)" marker-end="url(#ae)"/>
+<text x="164.2" y="192" class="ts" text-anchor="middle" transform="rotate(-90 164.2 192)" >44</text>
+<line x1="164" y1="170" x2="168" y2="170" class="e" />
+<line x1="164" y1="214" x2="168" y2="214" class="e" />
+<line x1="168" y1="230" x2="200" y2="230" class="d" marker-start="url(#as)" marker-end="url(#ae)"/>
+<text x="184" y="232.6" class="t2" text-anchor="middle" >32</text>
+<line x1="168" y1="222.5" x2="168" y2="231" class="e" />
+<line x1="200" y1="222.5" x2="200" y2="231" class="e" />
+<text x="184" y="237" class="t2" text-anchor="middle" >Profundidad total 32 (límite BioEntry 37)</text>
+<line x1="177" y1="222" x2="186" y2="226.5" class="l" marker-start="url(#dot)"/>
+<text x="186.5" y="227.3" class="ts" text-anchor="start" >Ø3,4 · Z=9 (tornillo M3</text>
+<text x="186.5" y="229.5" class="ts" text-anchor="start" >anti-vandálico, pestaña M3)</text>
+<line x1="168.75" y1="72" x2="168.75" y2="36.2" class="l" marker-start="url(#dot)"/>
+<text x="169.55" y="35.7" class="t2" text-anchor="start" >Z 0–1,5   Placa de pared inox 1,5 (encastrada en el cuerpo)</text>
+<line x1="170.5" y1="72" x2="170.5" y2="40.6" class="l" marker-start="url(#dot)"/>
+<text x="171.3" y="40.1" class="t2" text-anchor="start" >Z 1,5–3,5   Tapa trasera 2,0 (ventana de cables 38×44)</text>
+<line x1="178.5" y1="72" x2="178.5" y2="45" class="l" marker-start="url(#dot)"/>
+<text x="179.3" y="44.5" class="t2" text-anchor="start" >Z 3,5–17,5   Zona trasera 14,0 (RJ45, PoE, borneras, tamper)</text>
+<line x1="186.3" y1="72" x2="186.3" y2="49.4" class="l" marker-start="url(#dot)"/>
+<text x="187.1" y="48.9" class="t2" text-anchor="start" >Z 17,5–19,1   PLACA PRINCIPAL 1,6 (4 capas)</text>
+<line x1="190.6" y1="72" x2="190.6" y2="53.8" class="l" marker-start="url(#dot)"/>
+<text x="191.4" y="53.3" class="t2" text-anchor="start" >Z 19,1–26,1   Entre placas 7,0 (comp. ≤6) + J5/J10</text>
+<line x1="194.9" y1="72" x2="194.9" y2="58.2" class="l" marker-start="url(#dot)"/>
+<text x="195.7" y="57.7" class="t2" text-anchor="start" >Z 26,1–27,7   PLACA FRONTAL 1,6 (2 capas)</text>
+<line x1="196.85" y1="72" x2="196.85" y2="62.6" class="l" marker-start="url(#dot)"/>
+<text x="197.65" y="62.1" class="t2" text-anchor="start" >Z 27,7–30,0   Zona frontal 2,3 (OLED, teclas)</text>
+<line x1="199" y1="72" x2="199" y2="67" class="l" marker-start="url(#dot)"/>
+<text x="199.8" y="66.5" class="t2" text-anchor="start" >Z 30–32   Frente 2,0</text>
+<text x="246" y="15" class="th" text-anchor="start" >3. PLACA PRINCIPAL</text>
+<text x="246" y="20" class="t2" text-anchor="start" >43 × 128 × 1,6 (4 capas)</text>
+<text x="246" y="24" class="t2" text-anchor="start" >Azul: cara superior · Rojo: cara inferior</text>
+<text x="246" y="28" class="t2" text-anchor="start" >Origen: esq. sup.-izq. = X 2,5 · Y 6 carcasa</text>
+<rect x="250" y="62" width="43" height="128" class="pcb" />
+<rect x="276.55" y="169.75" width="15.9" height="21.3" class="bot" />
+<text x="284.5" y="181.1" class="ts" text-anchor="middle" >J1</text>
+<rect x="260.5" y="150" width="14" height="21" class="bot" />
+<text x="267.5" y="161.2" class="ts" text-anchor="middle" >PS1</text>
+<rect x="251.7" y="151.5" width="7.6" height="23" class="bot" />
+<text x="255.5" y="163.7" class="ts" text-anchor="middle" >J2</text>
+<rect x="251.7" y="174.75" width="7.6" height="12.5" class="bot" />
+<text x="255.5" y="181.7" class="ts" text-anchor="middle" >J3</text>
+<rect x="281" y="119" width="6" height="6" class="bot" />
+<text x="284" y="122.7" class="ts" text-anchor="middle" >SW3</text>
+<rect x="279" y="98" width="2" height="8" class="bot" />
+<text x="280" y="102" class="ts" text-anchor="middle" >J7</text>
+<rect x="252" y="62.9" width="18" height="31.4" class="top" />
+<text x="261" y="79.3" class="ts" text-anchor="middle" >U1</text>
+<rect x="277.5" y="78.5" width="7" height="7" class="top" />
+<text x="281" y="82.7" class="ts" text-anchor="middle" >U2</text>
+<rect x="286.9" y="72.75" width="3.2" height="2.5" class="top" />
+<text x="288.5" y="71.8" class="ts" text-anchor="middle" >Y1</text>
+<rect x="276.95" y="103.2" width="2.1" height="1.6" class="top" />
+<text x="278" y="101.8" class="ts" text-anchor="middle" >U3</text>
+<rect x="284" y="102" width="4" height="4" class="top" />
+<text x="286" y="104.7" class="ts" text-anchor="middle" >L1</text>
+<rect x="276.55" y="113.2" width="2.9" height="1.6" class="top" />
+<text x="278" y="111.8" class="ts" text-anchor="middle" >U4</text>
+<rect x="282.75" y="113" width="2.5" height="2" class="top" />
+<text x="284" y="111.8" class="ts" text-anchor="middle" >L2</text>
+<rect x="255.75" y="102.4" width="4.5" height="3.2" class="top" />
+<text x="258" y="104.7" class="ts" text-anchor="middle" >F1</text>
+<rect x="255.7" y="110.2" width="4.6" height="3.6" class="top" />
+<text x="258" y="112.7" class="ts" text-anchor="middle" >D1</text>
+<rect x="263.85" y="110.7" width="4.3" height="2.6" class="top" />
+<text x="266" y="112.7" class="ts" text-anchor="middle" >D2</text>
+<rect x="263.85" y="118.7" width="4.3" height="2.6" class="top" />
+<text x="266" y="120.7" class="ts" text-anchor="middle" >D3</text>
+<rect x="253.8" y="140.2" width="4.4" height="3.6" class="top" />
+<text x="256" y="142.7" class="ts" text-anchor="middle" >U6</text>
+<rect x="260.8" y="140.2" width="4.4" height="3.6" class="top" />
+<text x="263" y="142.7" class="ts" text-anchor="middle" >U7</text>
+<rect x="267.8" y="140.2" width="4.4" height="3.6" class="top" />
+<text x="270" y="142.7" class="ts" text-anchor="middle" >U8</text>
+<rect x="278" y="140.75" width="10" height="6.5" class="top" />
+<text x="283" y="144.7" class="ts" text-anchor="middle" >K1</text>
+<rect x="281.55" y="133.35" width="2.9" height="1.3" class="top" />
+<text x="283" y="132" class="ts" text-anchor="middle" >Q1</text>
+<rect x="286.65" y="133.2" width="2.7" height="1.6" class="top" />
+<text x="288" y="132" class="ts" text-anchor="middle" >D4</text>
+<rect x="264.25" y="160.9" width="14.5" height="4.2" class="top" />
+<text x="271.5" y="163.7" class="ts" text-anchor="middle" >J5</text>
+<rect x="281.5" y="176.5" width="3" height="3" class="top" />
+<text x="283" y="175.6" class="ts" text-anchor="middle" >U5</text>
+<rect x="286.5" y="182.25" width="5" height="3.5" class="top" />
+<text x="289" y="184.7" class="ts" text-anchor="middle" >J6</text>
+<rect x="260.55" y="173.2" width="2.9" height="1.6" class="top" />
+<text x="262" y="171.8" class="ts" text-anchor="middle" >U9</text>
+<circle cx="289.5" cy="65.5" r="1.35" class="hole" />
+<text x="287.3" y="66.2" class="tb" text-anchor="end" >A</text>
+<circle cx="253.5" cy="147" r="1.35" class="hole" />
+<text x="255.7" y="147.7" class="tb" text-anchor="start" >B</text>
+<circle cx="290" cy="162" r="1.35" class="hole" />
+<text x="287.8" y="162.7" class="tb" text-anchor="end" >C</text>
+<circle cx="264.5" cy="186.5" r="1.35" class="hole" />
+<text x="266.7" y="187.2" class="tb" text-anchor="start" >D</text>
+<rect x="278.65" y="191.05" width="11.7" height="6" class="hid" />
+<circle cx="284.5" cy="194.05" r="2.5" class="hid" />
+<text x="284.5" y="196.4" class="ts" text-anchor="middle" >ficha 90°</text>
+<rect x="281.5" y="121" width="5" height="1.5" class="o" />
+<line x1="250" y1="198" x2="293" y2="198" class="d" marker-start="url(#as)" marker-end="url(#ae)"/>
+<text x="271.5" y="200.6" class="t2" text-anchor="middle" >43</text>
+<line x1="250" y1="190.5" x2="250" y2="199" class="e" />
+<line x1="293" y1="190.5" x2="293" y2="199" class="e" />
+<line x1="243" y1="62" x2="243" y2="190" class="d" marker-start="url(#as)" marker-end="url(#ae)"/>
+<text x="242.2" y="126" class="t2" text-anchor="middle" transform="rotate(-90 242.2 126)" >128</text>
+<line x1="242" y1="62" x2="249.5" y2="62" class="e" />
+<line x1="242" y1="190" x2="249.5" y2="190" class="e" />
+<text x="271.5" y="205" class="t2" text-anchor="middle" >4 agujeros Ø2,7 (M2,5): A (39,5; 3,5) B (3,5; 85)</text>
+<text x="271.5" y="208.5" class="t2" text-anchor="middle" >C (40; 100) D (14,5; 124,5) · sep. M2,5×14 (A-D)</text>
+<text x="271.5" y="212" class="t2" text-anchor="middle" >Carcasa = placa + (2,5; 6) · Tamper (34; 60)</text>
+<text x="302" y="15" class="th" text-anchor="start" >4. PLACA FRONTAL</text>
+<text x="302" y="20" class="t2" text-anchor="start" >43 × 108 × 1,6 (2 capas)</text>
+<text x="302" y="24" class="t2" text-anchor="start" >Azul: cara frontal · Rojo: cara trasera</text>
+<text x="302" y="28" class="t2" text-anchor="start" >Naranja: antena NFC impresa</text>
+<rect x="306" y="62" width="43" height="108" class="pcb" />
+<rect x="307.5" y="92" width="40" height="40" class="hid" />
+<rect x="309.5" y="94" width="36" height="36" class="ant" />
+<rect x="311" y="95.5" width="33" height="33" class="ant" />
+<rect x="312.5" y="97" width="30" height="30" class="ant" />
+<text x="327.5" y="113" class="ts" text-anchor="middle" >ANT 36×36</text>
+<text x="327.5" y="116" class="ts" text-anchor="middle" >(ferrita 40×40 detrás)</text>
+<rect x="318.5" y="87.5" width="18" height="4" class="bot" />
+<text x="327.5" y="90.2" class="ts" text-anchor="middle" >J11</text>
+<rect x="317.5" y="135.5" width="5" height="5" class="bot" />
+<text x="320" y="138.7" class="ts" text-anchor="middle" >U10</text>
+<rect x="310.4" y="136.75" width="3.2" height="2.5" class="bot" />
+<text x="312" y="135.8" class="ts" text-anchor="middle" >Y10</text>
+<rect x="308.25" y="72.675" width="3.5" height="2.65" class="bot" />
+<text x="310" y="77.6" class="ts" text-anchor="middle" >MK1</text>
+<rect x="320.25" y="160.9" width="14.5" height="4.2" class="bot" />
+<text x="327.5" y="163.7" class="ts" text-anchor="middle" >J10</text>
+<rect x="326" y="132" width="20" height="4" class="bot" />
+<text x="336" y="134.7" class="ts" text-anchor="middle" >L10-L11 C10-C17</text>
+<rect x="314.15" y="64.97" width="26.7" height="19.26" class="top" />
+<text x="327.5" y="75.3" class="ts" text-anchor="middle" >DS1</text>
+<rect x="326.5" y="88.5" width="2" height="2" class="top" />
+<text x="327.5" y="92.7" class="ts" text-anchor="middle" >D10</text>
+<rect x="324.95" y="141.45" width="5.1" height="5.1" class="top" />
+<text x="327.5" y="144.7" class="ts" text-anchor="middle" >SW1</text>
+<rect x="324.95" y="155.45" width="5.1" height="5.1" class="top" />
+<text x="327.5" y="158.7" class="ts" text-anchor="middle" >SW2</text>
+<rect x="319" y="85.2" width="17" height="1.2" class="o" />
+<text x="337" y="86.4" class="ts" text-anchor="start" >ranura FPC 17×1,2</text>
+<circle cx="310" cy="74" r="0.4" class="hole" />
+<circle cx="327.5" cy="144" r="7" class="hid" />
+<circle cx="327.5" cy="158" r="4" class="hid" />
+<text x="335.1" y="144.7" class="ts" text-anchor="start" >tecla Ø14</text>
+<text x="332.1" y="158.7" class="ts" text-anchor="start" >tecla Ø8</text>
+<circle cx="345.5" cy="65.5" r="1.35" class="hole" />
+<text x="343.3" y="66.2" class="tb" text-anchor="end" >A</text>
+<circle cx="309.5" cy="147" r="1.35" class="hole" />
+<text x="311.7" y="147.7" class="tb" text-anchor="start" >B</text>
+<circle cx="346" cy="162" r="1.35" class="hole" />
+<text x="343.8" y="162.7" class="tb" text-anchor="end" >C</text>
+<line x1="306" y1="178" x2="349" y2="178" class="d" marker-start="url(#as)" marker-end="url(#ae)"/>
+<text x="327.5" y="180.6" class="t2" text-anchor="middle" >43</text>
+<line x1="306" y1="170.5" x2="306" y2="179" class="e" />
+<line x1="349" y1="170.5" x2="349" y2="179" class="e" />
+<line x1="299" y1="62" x2="299" y2="170" class="d" marker-start="url(#as)" marker-end="url(#ae)"/>
+<text x="298.2" y="116" class="t2" text-anchor="middle" transform="rotate(-90 298.2 116)" >108</text>
+<line x1="298" y1="62" x2="305.5" y2="62" class="e" />
+<line x1="298" y1="170" x2="305.5" y2="170" class="e" />
+<text x="327.5" y="185" class="t2" text-anchor="middle" >3 agujeros Ø2,7: A (39,5; 3,5) B (3,5; 85)</text>
+<text x="327.5" y="188.5" class="t2" text-anchor="middle" >C (40; 100) — mismos puntos que la principal</text>
+<text x="327.5" y="192" class="t2" text-anchor="middle" >Separadores M2,5×7 (A, B, C) a la principal</text>
+<text x="355" y="15" class="th" text-anchor="start" >5. LÍMITE BioEntry</text>
+<text x="355" y="20" class="t2" text-anchor="start" >Punteado 50×160×37</text>
+<text x="355" y="24" class="t2" text-anchor="start" >Trazo 48×150×32</text>
+<rect x="363" y="58" width="50" height="160" class="lim" />
+<rect x="364" y="63" width="48" height="150" rx="4" class="o" />
+<text x="388" y="138" class="tb" text-anchor="middle" >EPSILON 1</text>
+<text x="388" y="143" class="t" text-anchor="middle" >48 × 150 × 32</text>
+<text x="388" y="70" class="t2" text-anchor="middle" >BioEntry Plus</text>
+<text x="388" y="73.5" class="t2" text-anchor="middle" >50 × 160 × 37</text>
+<line x1="363" y1="224" x2="413" y2="224" class="d" marker-start="url(#as)" marker-end="url(#ae)"/>
+<text x="388" y="226.6" class="t2" text-anchor="middle" >50</text>
+<line x1="364" y1="230" x2="412" y2="230" class="d" marker-start="url(#as)" marker-end="url(#ae)"/>
+<text x="388" y="232.6" class="t2" text-anchor="middle" >48</text>
+<line x1="363" y1="218.5" x2="363" y2="225" class="e" />
+<line x1="413" y1="218.5" x2="413" y2="225" class="e" />
+<line x1="364" y1="213.5" x2="364" y2="231" class="e" />
+<line x1="412" y1="213.5" x2="412" y2="231" class="e" />
+<line x1="358" y1="58" x2="358" y2="218" class="d" marker-start="url(#as)" marker-end="url(#ae)"/>
+<text x="357.2" y="138" class="t2" text-anchor="middle" transform="rotate(-90 357.2 138)" >160</text>
+<line x1="353" y1="63" x2="353" y2="213" class="d" marker-start="url(#as)" marker-end="url(#ae)"/>
+<text x="352.2" y="138" class="t2" text-anchor="middle" transform="rotate(-90 352.2 138)" >150</text>
+<line x1="352" y1="58" x2="362.5" y2="58" class="e" />
+<line x1="352" y1="63" x2="363.5" y2="63" class="e" />
+<line x1="352" y1="213" x2="363.5" y2="213" class="e" />
+<line x1="352" y1="218" x2="362.5" y2="218" class="e" />
+<text x="363" y="238.5" class="t2" text-anchor="start" >Profundidad:</text>
+<rect x="363" y="240" width="37" height="4" class="lim" />
+<rect x="363" y="246" width="32" height="4" class="o" />
+<text x="401.5" y="243" class="t2" text-anchor="start" >37</text>
+<text x="396.5" y="249" class="t2" text-anchor="start" >32</text>
+<text x="363" y="255" class="t2" text-anchor="start" >Margen: −2 / −10 / −5 mm (ancho/alto/prof.)</text>
+<text x="12" y="224" class="tb" text-anchor="start" >NOTAS</text>
+<text x="12" y="228" class="t2" text-anchor="start" >1. Medidas en mm. Escala 1:1 (hoja A3 420 × 297). Fuente de verdad: EPSILON1-diseno.md §6.</text>
+<text x="12" y="232" class="t2" text-anchor="start" >2. Coordenadas: X ancho (izq.→der. mirando el frente), Y alto desde ARRIBA, Z profundidad (0 = pared, 32 = frente).</text>
+<text x="12" y="236" class="t2" text-anchor="start" >3. Apilado Z: 1,5 + 2,0 + 14,0 + 1,6 + 7,0 + 1,6 + 2,3 + 2,0 = 32,0 mm.</text>
+<text x="12" y="240" class="t2" text-anchor="start" >4. Cuerpo y tapa: PC/ABS V-0 UV. Placa de pared: acero inox 1,5 mm con 2 ganchos y pestaña M3 en X=24, Z=9.</text>
+<text x="12" y="244" class="t2" text-anchor="start" >5. Ventana de cables 38 × 44 (X 5–43, Y 98–142) en tapa y placa de pared. Agujeros de pared Ø4,2 en X=24, Y=30 y 90.</text>
+<text x="12" y="248" class="t2" text-anchor="start" >6. Componentes de las PCB: huellas estimadas del CSV (EPSILON1-partes.csv); verificar contra planos del fabricante.</text>
+<text x="12" y="252" class="t2" text-anchor="start" >7. Líneas de trazos en el corte = componentes fuera del plano X=24 (proyectados): J1 RJ45, J2/J3 borneras, SW3 tamper, U1, K1.</text>
+<text x="12" y="256" class="t2" text-anchor="start" >8. Rev. A1: agujeros A-D sin componentes; tamper = pestaña plegada 3,5 de la placa de pared por el agujero Ø8 de la tapa; RJ45 con ficha acodada 90°.</text>
+<text x="215" y="224" class="tb" text-anchor="start" >LEYENDA</text>
+<rect x="215" y="226" width="6" height="3" class="top" />
+<text x="223" y="228.4" class="t2" text-anchor="start" >componente cara superior / frente</text>
+<rect x="215" y="231" width="6" height="3" class="bot" />
+<text x="223" y="233.4" class="t2" text-anchor="start" >componente cara inferior / trasera</text>
+<rect x="215" y="236" width="6" height="3" class="hid" />
+<text x="223" y="238.4" class="t2" text-anchor="start" >oculto / tecla / proyectado</text>
+<rect x="215" y="241" width="6" height="3" class="ant" />
+<text x="223" y="243.4" class="t2" text-anchor="start" >antena NFC impresa</text>
+<rect x="215" y="246" width="6" height="3" fill="url(#hk)" stroke="#000" stroke-width=".2"/>
+<text x="223" y="248.4" class="t2" text-anchor="start" >cuerpo (corte)</text>
+<rect x="255" y="246" width="6" height="3" fill="url(#hb)" stroke="#0050b0" stroke-width=".2"/>
+<text x="263" y="248.4" class="t2" text-anchor="start" >tapa</text>
+<rect x="281" y="246" width="6" height="3" fill="url(#hr)" stroke="#b00000" stroke-width=".2"/>
+<text x="289" y="248.4" class="t2" text-anchor="start" >placa de pared</text>
+<rect x="10" y="262" width="400" height="25" class="o" />
+<line x1="10" y1="274.5" x2="410" y2="274.5" class="m" />
+<line x1="230" y1="262" x2="230" y2="287" class="m" />
+<line x1="300" y1="262" x2="300" y2="287" class="m" />
+<line x1="345" y1="262" x2="345" y2="287" class="m" />
+<text x="14" y="270.5" class="th" text-anchor="start" >EPSILON 1 — Lector NFC/RFID + interfonía SIP para OmniControl</text>
+<text x="14" y="282" class="t" text-anchor="start" >PLANO DE CARCASA Y PLACAS (vista frontal · corte A-A · PCB principal y frontal · límite BioEntry)</text>
+<text x="234" y="267" class="ts" text-anchor="start" >REVISIÓN</text>
+<text x="234" y="272.5" class="tb" text-anchor="start" >Rev. A1</text>
+<text x="234" y="279" class="ts" text-anchor="start" >FECHA</text>
+<text x="234" y="284.5" class="tb" text-anchor="start" >2026-12-08</text>
+<text x="304" y="267" class="ts" text-anchor="start" >ESCALA</text>
+<text x="304" y="272.5" class="tb" text-anchor="start" >1:1 (A3)</text>
+<text x="304" y="279" class="ts" text-anchor="start" >UNIDADES</text>
+<text x="304" y="284.5" class="tb" text-anchor="start" >MEDIDAS EN MM</text>
+<text x="349" y="267" class="ts" text-anchor="start" >ESTADO</text>
+<text x="349" y="272.5" class="tb" text-anchor="start" >Preliminar</text>
+<text x="349" y="279" class="ts" text-anchor="start" >ARCHIVO</text>
+<text x="349" y="284.5" class="t2" text-anchor="start" >EPSILON1-plano.svg</text>
+</svg></div></section>
+<h2>7. Reglas de diseño PCB (JLCPCB/PCBWay estándar)</h2>
+<ul><li>Principal: 4 capas (Señal / GND / PWR / Señal), 1,6 mm, cobre 1 oz. Frontal: 2 capas, 1,6 mm (antena en capa F.Cu, sin plano debajo).</li><li>Pista/espacio mínimos 0,15/0,15 mm; vía 0,3/0,6 mm; anillo ≥ 0,15 mm; borde a cobre ≥ 0,3 mm.</li><li>Pistas de 12 V / 5 V ≥ 0,5 mm; relé y bornera ≥ 1,0 mm; separación contacto relé–lógica ≥ 2,0 mm.</li><li>Pares Ethernet TX±/RX± diferenciales 100 Ω, cortos, sin vías, y sin plano bajo el lado línea del magjack.</li><li>Antena NFC: cobre exclusivo; keep-out de pour 2 mm.</li></ul>
+<h2>8. Fuentes</h2>
+<ul><li>[S1] SecurityInformed — Suprema BioEntry Plus, ficha técnica: <a href="https://www.securityinformed.com/suprema-bioentry-plus-technical-details.html">https://www.securityinformed.com/suprema-bioentry-plus-technical-details.html</a></li><li>[S2] Suprema — BioEntry R2 product specifications: <a href="https://docs.supremainc.com/en/device/bioentry_r2/product-specifications">https://docs.supremainc.com/en/device/bioentry_r2/product-specifications</a></li><li>[S3] Espressif — ESP32-WROOM-32E datasheet: <a href="https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf">https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf</a></li><li>[S4] Espressif — ESP32-WROVER-E datasheet: <a href="https://www.espressif.com/sites/default/files/documentation/esp32-wrover-e_esp32-wrover-ie_datasheet_en.pdf">https://www.espressif.com/sites/default/files/documentation/esp32-wrover-e_esp32-wrover-ie_datasheet_en.pdf</a></li><li>[S5] LCSC — HanRun HR911105A (C12074): <a href="https://lcsc.com/product-detail/Ethernet-Connectors-Modular-Connectors-RJ45-RJ11_HANRUN-Zhongshan-HanRun-Elec-HR911105A_C12074.html">https://lcsc.com/product-detail/Ethernet-Connectors-Modular-Connectors-RJ45-RJ11_HANRUN-Zhongshan-HanRun-Elec-HR911105A_C12074.html</a></li><li>[S6] NXP — PN532/C1 datasheet: <a href="https://nxp.com/docs/en/nxp/data-sheets/PN532_C1.pdf">https://nxp.com/docs/en/nxp/data-sheets/PN532_C1.pdf</a> ; producto PN5321A3HN: <a href="https://nxp.com/part/PN5321A3HN">https://nxp.com/part/PN5321A3HN</a></li><li>[S6b] NXP — PN532C106 Application Note (selección de interfaz I0/I1, SPI modo 0): <a href="https://community.nxp.com:443/pwmxy87654/attachments/pwmxy87654/nfc/4394/1/PN532C106_Application+Note_v1.2.pdf">https://community.nxp.com:443/pwmxy87654/attachments/pwmxy87654/nfc/4394/1/PN532C106_Application+Note_v1.2.pdf</a></li><li>[S7] TDK InvenSense — ICS-43434 datasheet DS-000069 v1.2: <a href="https://cdn.sparkfun.com/assets/a/9/c/9/1/DS-000069-ICS-43434-v1.2.pdf">https://cdn.sparkfun.com/assets/a/9/c/9/1/DS-000069-ICS-43434-v1.2.pdf</a> ; LCSC C5656610: <a href="https://www.lcsc.com/product-detail/C5656610.html">https://www.lcsc.com/product-detail/C5656610.html</a></li><li>[S8] RS — PUI Audio 1 W 20 mm × 5 mm: <a href="https://uk.rs-online.com/web/p/miniature-speakers/0807259">https://uk.rs-online.com/web/p/miniature-speakers/0807259</a></li><li>[S9] BuyDisplay — OLED 0,96" 128×64 SSD1306 FPC: <a href="https://www.buydisplay.com/128x64-oled-i2c-0-96-display-white-color-connector-fpc-ssd1306">https://www.buydisplay.com/128x64-oled-i2c-0-96-display-white-color-connector-fpc-ssd1306</a> ; Focus LCDs O12864A-GLB-YW3: <a href="https://focuslcds.com/wp-content/uploads/Specs/O12864A-GLB-YW3_Spec.pdf">https://focuslcds.com/wp-content/uploads/Specs/O12864A-GLB-YW3_Spec.pdf</a></li><li>[S10] Omron — G6K: <a href="https://components.omron.com/eu-en/products/relays/G6K">https://components.omron.com/eu-en/products/relays/G6K</a></li><li>[S11] Silvertel Ag9900 datasheet (familia, 14×21×13 mm): <a href="https://cdn.sparkfun.com/assets/6/9/b/9/7/Ag9900M-datasheet-ultra-miniature-isolated-Power-over-Ethernet-POE-module.pdf">https://cdn.sparkfun.com/assets/6/9/b/9/7/Ag9900M-datasheet-ultra-miniature-isolated-Power-over-Ethernet-POE-module.pdf</a> ; Symmetry AG9905-MT: <a href="https://symmetryelectronics.com/products/silvertel/ag9905-mt">https://symmetryelectronics.com/products/silvertel/ag9905-mt</a></li></ul>
+<p>Tornillería: ~18 tornillos M2,5 (separadores + unión tapa-cuerpo; los de la tapa avellanados, cabeza ≤1,2 mm).</p>
+<p>Medidas <strong>no verificadas numéricamente</strong> (el texto de los datasheets no estaba disponible; tomar del plano del fabricante antes de cerrar el ruteo): alto exacto del HR911105A (~13,5 mm), alto del Ag9905MT (13–14,3 mm según fuente), pinout HVQFN-40 del PN532, paso de la FPC del OLED (0,5 vs 0,7 mm según proveedor).</p>
+<h2>9. Pendientes y riesgos</h2>
+<ol><li><strong>Sintonía de antena NFC</strong>: los valores de C1/C2/C0 son de partida; hay que medir con VNA (objetivo 13,56 MHz, Q 20–35) con la carcasa y la placa principal montadas, y probar con/sin ferrita. Riesgo de alcance &lt; 3 cm por la masa de la principal a 7 mm.</li><li><strong>Alturas críticas de la cara trasera</strong> (RJ45 y PoE vs zona de 14 mm) — verificar en planos de fabricante.</li><li><strong>Cable Ethernet en la cámara inferior</strong>: la ficha RJ45 entra de abajo hacia arriba con la boca del jack en Y≈134 de la carcasa; entre la boca (Y≈135) y la pared interior (Y=148) quedan solo ~13 mm: <strong>un patch cord recto no entra</strong>. Usar patch cord con ficha acodada a 90° (hacia atrás) que sale directo por la ventana trasera, o en Rev. B reemplazar J1 por un magjack vertical (entrada desde la pared) en la cara trasera. Verificar con una impresión de prueba.</li><li><strong>Strapping GPIO12</strong> — quemar eFuse de tensión de flash en producción.</li><li><strong>Aislamiento real de entradas</strong>: no lo hay (GND común).</li><li><strong>Térmico</strong>: ~1,1 W típico en caja cerrada, sin ventilación → ΔT estimado 10–15 °C; medir.</li><li><strong>Eco acústico</strong> en SIP: AEC por software (ESP-ADF/esp-sr); sellar el micrófono con junta para que no capte el parlante por dentro de la caja.</li><li><strong>Certificaciones</strong>: CE/FCC (radiado 13,56 MHz y Wi-Fi; el módulo ESP32 tiene precertificación pero el producto final no), IP (si es exterior: IP65 requiere juntas y membrana acústica), IK (vandalismo), seguridad eléctrica PoE (aislamiento 1500 V).</li><li><strong>PoE</strong>: necesita otro magjack con tomas centrales; el módulo es opcional y caro (~USD 12).</li></ol>
+</body></html>

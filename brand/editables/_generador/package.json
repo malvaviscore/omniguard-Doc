@@ -1,0 +1,19 @@
+{
+  "name": "_generador",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/rajdhani": "^5.3.1",
+    "@napi-rs/canvas": "^1.2.1",
+    "ag-psd": "^34.2.5",
+    "opentype.js": "^2.0.2"
+  }
+}

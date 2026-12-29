@@ -1,0 +1,40 @@
+[Unit]
+Description=Sitio web de OmniGuard
+After=network.target
+
+[Service]
+User=omniguard-sitio
+Group=omniguard-sitio
+WorkingDirectory=/opt/omniguard-sitio
+Environment=SITIO_DATOS=/var/lib/omniguard-sitio
+Environment=SITIO_PORT=3842
+Environment=BANDEJA_PORT=8081
+ExecStart=/usr/bin/node servidor/index.js
+Restart=on-failure
+RestartSec=5
+
+# Sin privilegios: solo escribe en su carpeta de datos.
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/omniguard-sitio
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictNamespaces=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+UMask=0077
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

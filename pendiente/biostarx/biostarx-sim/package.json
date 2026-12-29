@@ -1,0 +1,13 @@
+{
+  "name": "omnicontrol-biostarx-sim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulador de la API de BioStar X (Suprema) para probar el modulo Conectores de OmniGuard",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

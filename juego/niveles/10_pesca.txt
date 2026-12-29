@@ -1,0 +1,225 @@
+# Imán, balsa y grúa sobre el río.
+[datos]
+nombre = Pesca mayor
+modulo = 4
+inicio = 8 2 0
+paleta = perimetro_rio
+vista = 11
+objetivo = Un mapache pesca en el islote.
+pista1 = Vigi: con el imán, traiga los cajones de metal al canal y salte.
+pista2 = Vigi: suba a la balsa y mire un poste: el imán la arrastra.
+pista3 = Vigi: galleta en la jaula; luego Triángulo y Equis mueve la grúa.
+[suelo]
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+RjjjjjjjjjjjjjjjjjjjjjjjjjjjjjpppppppppppppppppR
+RjjjjjjjjjjjjjjjjjjjjjjjjjjjjjpppppppppppppppppR
+RjpppppppppppjjjjjjjjjjjjjjjjjpppppppppppppppppR
+RjpppppppppppjjjjjjjjjjjjjjjjjpppppppppppppppppR
+RjpppppppppppjjjjjjjjjjjjjjjjjpppppppppppppppppR
+RjpppppppppppjjjjjjjjjjjjjjjjjpppppppppppppppppR
+RjpppppppppppjjjjjjjjjjjjjjjjjpppppppppppppppppR
+RjpppppppppppjjjjjjjjjjjjjjjjjjjjjjjttjjjjjjjjjR
+RjpppppppppppjjjjjjjjjjjjjjjjjjjjjjjttjjjjjjjjjR
+RjpppppppppppjjjttttttttttttttttttttttjjjjjjjjjR
+RjpppppppppppjjjttttttttttttttttttttttjjjjjjjjjR
+RjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjttjjjjjjjjjR
+RzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzmmzzzzzzzzzR
+RzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzmmzzzzzzzzzR
+RzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzmmzzzzzzzzzR
+RzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzmmzzzzzzzzzR
+RzzzzzzzzzzzzzzzppppppzzzzzzzzzzzzzzmmzzzzzzzzzR
+RzzzzzzzzzzzzzzzppppppzzzzzzzzzzzzzzmmzzzzzzzzzR
+RzzzzzzzzzzzzzzzppppppzzzzzzzzzzzzzzmmzzzzzzzzzR
+RzzzzzzzzzzzzzzzppppppzzzzzzzzzzzzzzmmzzzzzzzzzR
+RzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzmmzzzzzzzzzR
+RzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzmmzzzzzzzzzR
+RzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzmmzzzzzzzzzR
+RzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzmmzzzzzzzzzR
+RjjjjmmmmjjjjjjjtttjjjjjjjjjjjjjjjjjttjjjjjjjjjR
+RjjjjmmmmjttttttttttttttttttttttttjjttjjjjjjjjjR
+RjjjjjjjjjttttttttttttttttttttttttjjttjjjjjjjjjR
+RjjjjjjjjjjjjjjjtttjjjjjjjjjjjjjjjjjttjjjjjjjjjR
+RzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzR
+RzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzR
+RzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzR
+RzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzR
+RjjjjjjtttjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RpppppptttppppjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RpppppptttppppjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RpppppptttppppjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RpppppptttppppjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RpppppptttppppjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjR
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+[altura]
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kcccccccccccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccccccccccck
+k88888888888888888888888888888888888cc888888888k
+k88888888888888888888888888888888888cc888888888k
+k88888888888888888888888888888888888cc888888888k
+k88888888888888888888888888888888888cc888888888k
+k888888888888888cccccc88888888888888cc888888888k
+k888888888888888cccccc88888888888888cc888888888k
+k888888888888888cccccc88888888888888cc888888888k
+k888888888888888cccccc88888888888888cc888888888k
+k88888888888888888888888888888888888cc888888888k
+k88888888888888888888888888888888888cc888888888k
+k88888888888888888888888888888888888cc888888888k
+k88888888888888888888888888888888888cc888888888k
+kcccccccccccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccccccccccck
+k8888888888888888888888888888888888888888888888k
+k8888888888888888888888888888888888888888888888k
+k8888888888888888888888888888888888888888888888k
+k8888888888888888888888888888888888888888888888k
+kcccccccccccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccccccccccck
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+[rampa]
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+................................................
+[objetos]
+patrulla patrulla 7 12 1024
+cas casillero 4 3 1024 aparato=iman
+v1 vigi 10 3 2048 texto=Vigi:_el_imán_está_en_el_casillero._Úselo_con_cariño.
+v2 vigi 15 5 2048 texto=Vigi:_mire_al_cajón_de_metal_y_deje_Círculo_apretado.
+c1 cajonmetal 17 11 0
+c2 cajonmetal 17 12 0
+v3 vigi 20 13 2048 texto=Vigi:_la_balsa_obedece_al_imán._Y_los_postes_tiran_de_usted.
+balsa balsa 6.5 15.5 0
+mA mojon 12 16 0
+mB mojon 11 21 0
+mC mojon 16 20 0
+mD mojon 9 20 0
+mE mojon 10 14 0
+mF mojon 4 16 0
+mH mojon 6 21 0
+muelle puente 1 18 0 largo=8 ancho=3 arriba=20 grosor=1 material=m
+v4 vigi 31 28 2048 texto=Vigi:_las_galletas_en_la_jaula._La_grúa,_desde_la_consola.
+gal casillero 40 33 2048 aparato=galletas
+m1 mapache 20 20 3072
+jaula jaula 18 21 0
+grua grua 18 21 0 bx=23 bz=31 cx=27 cz=12 remoto=1
+torre torre 21 19 0
+cred credencial 6.5 19.5 0
+p1 punto 17 13 0
+p2 punto 33 28 0
+p3 punto 16 22 0
+p4 punto 8 13 0
+j0 borde 2 14 0
+j1 borde 14 14 600
+j2 borde 25 15 1200
+j3 borde 44 14 1800
+j4 borde 2 27 2400
+j5 borde 14 27 3000
+j6 borde 28 27 3600
+j7 borde 42 27 4200
+j8 borde 22 19 4800
+j9 borde 44 10 5400
+j10 borde 3 10 6000
+ro0 roca 24 4 0
+ro1 roca 33 3 700
+ro2 roca 43 13 1400
+ro3 roca 14 32 2100
+ro4 roca 45 28 2800
+ro5 roca 26 36 3500
+cs1 caseta 20 34 2048
+cs2 caseta 34 4 0
+mol molino 44 36 2048
+a0 arbusto 27 11 0
+a1 arbusto 32 14 0
+a2 arbusto 12 30 0
+a3 arbusto 28 31 0
+a4 arbusto 38 5 0
+a5 arbusto 30 13 0
+k1 cajon 42 12 0
+arb0 arbol -2 5 0 arriba=20
+arb1 arbol -2 30 0 arriba=20
+arb2 arbol 50 8 0 arriba=20
+arb3 arbol 50 34 0 arriba=20
+arb4 arbol 10 42 0 arriba=20
+arb5 arbol 36 42 0 arriba=20
+cv0 contenedor 12 3 1024
+cv1 pila 22 4 0
+cv2 arbusto 20 2 0
+cv3 arbusto 28 5 0
+cv4 pila 30 2 0
+cv5 contenedor 44 3 0
+cv6 arbusto 14 5 0
+cv7 contenedor 12 31 0
+cv8 pila 18 33 0
+cv9 arbusto 22 31 0
+cv10 arbusto 31 35 0
+cv11 contenedor 44 29 1024
+cv12 pila 33 37 0
+cv13 arbusto 8 35 0
+cv14 roca 3 31 900
+cv15 tambor 38 36 0
+cv16 pila 26 11 0
+cv17 contenedor 41 13 0
+cv18 arbusto 20 13 0
+cv19 arbusto 34 11 0
+[tejon]
+puesto 36 13 2048 90
+puesto 36 29 3072 45
+puesto 25 29 3072 390
+puesto 36 29 2048 45
+puesto 33 13 3072 90
+[camaras]
+c1 26 11 44 3660 450 La grúa
+c2 10 2 40 300 450 Canal
+c3 30 39 40 2048 440 Orilla norte

@@ -1,0 +1,152 @@
+# La fiesta de la banda: disfraz, llave, despensa y galletas de 8 segundos.
+[datos]
+nombre = Uno más de la banda
+modulo = 2
+inicio = 18 4 3072
+objetivo = Saque al mapache de la despensa.
+pista1 = Vigi: hay un disfraz en el vestuario. Con él, camine despacio.
+pista2 = Vigi: la llave cuelga detrás de Don Tejón. Salte cuando mire al frente.
+pista3 = Vigi: la galleta dura 8 segundos. Suéltelo, deje otra y vuelva a cargarlo.
+paleta = acceso
+vista = 11
+[suelo]
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+YDDDDDDYQQQQQQQQQQQQQQQQQQQQQQQQQQYYYYYY
+YDDDDDDYQQQFQQQQQQQQQQQQQQQQQAAAAAYYYYYY
+YDDDDDDYQQQFQQQQQQQQQQQQQQQQQAAAAAYYYYYY
+YDDDDDDDQQQQQQQQQQQQQQQQQQQQQAAAAAYYYYYY
+YDDDDDDDQQQQQQQQQQQQQQQQQQQQQAAAAAYYYYYY
+YDDDDDDYQQQQQQQQQQQQQQQQQQQQQAAAAAYYYYYY
+YDDDDDDYQQQQQQJJJJCCCCJJJJCCQAAAAAYYYYYY
+YDDDDDDYQQQQQQJJJJCCCCJJJJCCQAAAAAYYYYYY
+YDDDDDDYQQQQQQJJJJCCCCJJJJCCQAAAAAYYYYYY
+YYYYYYYYQQQQQQJJJJCCCCJJJJCCQAAAAAYYYYYY
+YYYYYYYYQQQQQQCCCCJJJJCCCCJJQAAAAAYYYYYY
+YYYYYYYYQQQQQQCCCCJJJJCCCCJJQQQQQQYYYYYY
+YYYYYYYYQQQQQQCCCCJJJJCCCCJJQQQQQQYYYYYY
+YYYYYYYYQQQFFQCCCCJJJJCCCCJJQQQQQQYYYYYY
+YYYYYYYYQQQQQQJJJJCCCCJJJJCCQQQQQQYYYYYY
+YYYYYYYYQQQQQQJJJJCCCCJJJJCCQQQQQQYYYYYY
+YYYYYYYYQQQQQQJJJJCCCCJJJJCCQQQQQQYYYYYY
+YYYYYYYYQQQQQQJJJJCCCCJJJJCCQQQQQQYYYYYY
+YYYYYYYYQQQQQQQQQQQQQQQQQQQQQFFFQQYYYYYY
+YYYYYYYYQQQQQQQQQQQQQQQQQQQQQQQQQQYYYYYY
+YYYYYYYYQQQQQQQQQQQQQQQQQQQQQQQQQQYYYYYY
+YYYYYYYYYYYYYYYYYDDDDYYYYYYYYDDDYYYYYYYY
+YCCCCCCCCCCCCCYYYDDDDYYYDDDDDDDDDDDDDDDY
+YCCCCCCCCCCCCCYYYDDDDYYYDDDDDDDFFDDDDDDY
+YCCCCCCCCCCCCCDDDDDDDDDDDDDDDDDDDDDDFFDY
+YCCCCCCCCCCCCCDDDDDDDDDDDDDDDDDDDDDDDDDY
+YCCCCCCCCCCCCCDDDDDDDDDDDDDDDDDDDDDDDDDY
+YCCCCCCCCCCCCCDDDDDDDDDDDDDDDDDDDDDDDDDY
+YCCFFCCCFFCCCCDDDDDDDDDDDDFFDDDDDDDDDDDY
+YCCCCCCFFCCCCCDDDDDDDDDDDDFFDDDDDDDDDDDY
+YCCCCCCFFCCCCCYYYYYYYYYYDDDDDDDDDDDDDDDY
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+[altura]
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+mccccccmccccccccccccccccccccccccccmmmmmm
+mccccccmcccjccccccccccccccccciiiiimmmmmm
+mccccccmcccjccccccccccccccccciiiiimmmmmm
+mcccccccccccccccccccccccccccciiiiimmmmmm
+mcccccccccccccccccccccccccccciiiiimmmmmm
+mccccccmccccccccccccccccccccciiiiimmmmmm
+mccccccmccccccccccccccccccccciiiiimmmmmm
+mccccccmccccccccccccccccccccciiiiimmmmmm
+mccccccmccccccccccccccccccccciiiiimmmmmm
+mmmmmmmmccccccccccccccccccccciiiiimmmmmm
+mmmmmmmmccccccccccccccccccccciiiiimmmmmm
+mmmmmmmmccccccccccccccccccccccccccmmmmmm
+mmmmmmmmccccccccccccccccccccccccccmmmmmm
+mmmmmmmmcccjjcccccccccccccccccccccmmmmmm
+mmmmmmmmccccccccccccccccccccccccccmmmmmm
+mmmmmmmmccccccccccccccccccccccccccmmmmmm
+mmmmmmmmccccccccccccccccccccccccccmmmmmm
+mmmmmmmmccccccccccccccccccccccccccmmmmmm
+mmmmmmmmcccccccccccccccccccccjjjccmmmmmm
+mmmmmmmmccccccccccccccccccccccccccmmmmmm
+mmmmmmmmccccccccccccccccccccccccccmmmmmm
+mmmmmmmmmmmmmmmmmccccmmmmmmmmcccmmmmmmmm
+mcccccccccccccmmmccccmmmcccccccccccccccm
+mcccccccccccccmmmccccmmmcccccccjjccccccm
+mcccccccccccccccccccccccccccccccccccjjcm
+mccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccm
+mccccccccccccccccccccccccccccccccccccccm
+mccjjcccjjccccccccccccccccjjcccccccccccm
+mccccccjjcccccccccccccccccjjcccccccccccm
+mccccccjjcccccmmmmmmmmmmcccccccccccccccm
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+[objetos]
+patrulla patrulla 35 4 2048
+dis casillero 2 5 1024 aparato=disfraz
+gal casillero 2 7 1024 aparato=galletas
+gal2 casillero 2 24 1024 aparato=galletas
+v1 vigi 8 7 2048 texto=Vigi:_disfraz_en_el_casillero._Círculo_para_ponérselo.
+v2 vigi 19 11 2048 texto=Vigi:_espere_el_compás_y_no_les_pise_la_cola.
+v3 vigi 9 25 2048 texto=Vigi:_la_despensa_está_con_llave.
+despensa puerta 7 27 0 largo=2 eje=1
+cerr cerradura 8 29 3072 enlace=despensa
+m1 mapache 3 29 1024
+silla silla 20 29 2048
+mesa mesa_fiesta 20 27.5 0
+torta torta 20 27.5 0
+llave llave 20 31 2048
+cred credencial 32 28 0
+b0 bailarin 14 15 0 hasta_x=19 hasta_z=15 fase=0
+b1 bailarin 22 15 0 hasta_x=27 hasta_z=15 fase=0
+b2 bailarin 19 19 0 hasta_x=14 hasta_z=19 fase=1
+b3 bailarin 27 19 0 hasta_x=22 hasta_z=19 fase=1
+b4 bailarin 14 23 0 hasta_x=19 hasta_z=23 fase=2
+b5 bailarin 22 23 0 hasta_x=27 hasta_z=23 fase=2
+pa1 parlante 33.2812 30 3072
+pa2 parlante 33.2812 21 3072
+pa3 parlante 9 31.2812 2048
+k1 punto 6 5 0
+k2 punto 18.5 12 0
+k3 punto 10 26 0
+k4 punto 15 29 0
+k5 punto 30 7 0
+me0 mesa_fiesta 9.5 13 0
+me2 mesa_fiesta 31 17 1024
+me3 mesa_fiesta 25 30 0
+ma0 maceta 1.32812 1.32812 0
+ma1 maceta 13.2812 9.28125 0
+ma2 maceta 24.3281 1.32812 0
+ma5 maceta 33.2812 11.3281 0
+ma8 maceta 24 31.2812 0
+ma9 maceta 1.32812 31.2812 0
+so1 sofa 6 1.4375 0
+so2 sofa 28 1.4375 0
+ex1 expendedora 38.2266 5 3072
+ex2 expendedora 1.38281 29 1024
+es1 escritorio 26 8 0
+es2 escritorio 5 23.3906 0
+cu1 cuadro 5 9 0
+cu2 cuadro 26 9 0
+cu3 cuadro 13 31 0
+cu5 cuadro 4 31 0
+[tejon]
+puesto 20 29 2048 210
+puesto 20 29 1500 75
+puesto 20 29 2600 75
+puesto 20 29 2048 150
+[camaras]
+c1 9 12 48 650 500 Fiesta
+c2 31 12 48 3500 480 Escenario
+c3 12 30 40 2900 450 Despensa
+c4 38 2 36 3400 420 Recepción

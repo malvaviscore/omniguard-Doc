@@ -1,0 +1,50 @@
+[
+  {
+    "id": "omniguardSolicit1",
+    "name": "OmniGuard: aviso de solicitudes",
+    "active": false,
+    "settings": { "executionOrder": "v1", "timezone": "America/Santiago", "saveDataSuccessExecution": "none", "saveDataErrorExecution": "all", "saveManualExecutions": false, "saveExecutionProgress": false, "executionTimeout": 50 },
+    "nodes": [
+      {
+        "id": "1f0b1a52-0001-4c10-9a10-000000000001",
+        "name": "Llega una solicitud",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2,
+        "position": [0, 0],
+        "webhookId": "omniguard-solicitud",
+        "parameters": { "httpMethod": "POST", "path": "omniguard-solicitud", "authentication": "headerAuth", "responseMode": "responseNode", "options": {} },
+        "credentials": { "httpHeaderAuth": { "id": "omniguardClave01", "name": "Clave del sitio OmniGuard" } }
+      },
+      {
+        "id": "1f0b1a52-0002-4c10-9a10-000000000002",
+        "name": "Enviar correo",
+        "type": "n8n-nodes-base.emailSend",
+        "typeVersion": 2.1,
+        "position": [240, 0],
+        "parameters": {
+          "resource": "email",
+          "operation": "send",
+          "fromEmail": "OmniGuard <avisos@omniguard.invalid>",
+          "toEmail": "__DESTINO__",
+          "subject": "={{ ($json.body.evento === 'req-recibido' ? 'El cliente adjuntó el .req' : $json.body.tipo === 'demo' ? 'Demo' : 'Licencia') + ' · ' + String($json.body.empresa).replace(/\\s+/g, ' ').slice(0, 80) + ' · ' + $json.body.numero }}",
+          "emailFormat": "text",
+          "text": "={{ [\n  $json.body.evento === 'req-recibido' ? 'El cliente adjuntó el archivo .req a su solicitud de licencia.' : 'Nueva solicitud de ' + ($json.body.tipo === 'demo' ? 'demo' : 'licencia') + ' desde la página web de OmniGuard.',\n  '',\n  'Número: ' + $json.body.numero,\n  'Fecha: ' + DateTime.fromISO($json.body.fecha).setZone('America/Santiago').toFormat('dd-MM-yyyy HH:mm'),\n  'Nombre: ' + String($json.body.nombre).replace(/\\s+/g, ' '),\n  'Empresa: ' + String($json.body.empresa).replace(/\\s+/g, ' '),\n  'Correo: ' + $json.body.correo,\n  $json.body.telefono ? 'Teléfono: ' + String($json.body.telefono).replace(/\\s+/g, ' ') : null,\n  ($json.body.modulos || []).length ? 'Módulos: ' + $json.body.modulos.join(', ') : null,\n  $json.body.preferencia ? 'Días y horarios: ' + String($json.body.preferencia).replace(/\\s+/g, ' ') : null,\n  $json.body.tipo === 'demo' ? null : 'Archivo .req: ' + ($json.body.tieneReq ? 'adjunto, descárguelo desde el buzón' : 'no adjuntó'),\n  $json.body.comentario ? '\\nComentario:\\n' + $json.body.comentario : null,\n  $json.body.enlace ? '\\nVer en el buzón (en casa o fuera, con Tailscale activo): ' + $json.body.enlace : null,\n  '',\n  'Al responder este correo le escribe directamente al cliente.'\n].filter(l => l !== null).join('\\n') }}",
+          "options": { "appendAttribution": false, "replyTo": "={{ $json.body.correo }}" }
+        },
+        "credentials": { "smtp": { "id": "omniguardCorreo1", "name": "Gmail para avisos" } }
+      },
+      {
+        "id": "1f0b1a52-0003-4c10-9a10-000000000003",
+        "name": "Confirmar al sitio",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [480, 0],
+        "parameters": { "respondWith": "json", "responseBody": "={{ JSON.stringify({ ok: true, numero: $('Llega una solicitud').item.json.body.numero }) }}", "options": {} }
+      }
+    ],
+    "connections": {
+      "Llega una solicitud": { "main": [[{ "node": "Enviar correo", "type": "main", "index": 0 }]] },
+      "Enviar correo": { "main": [[{ "node": "Confirmar al sitio", "type": "main", "index": 0 }]] }
+    }
+  }
+]

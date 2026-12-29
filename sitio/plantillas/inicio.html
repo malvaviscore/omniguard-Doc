@@ -1,0 +1,102 @@
+{{>cabecera}}
+<section class="portada">
+  <div class="ancho mitades">
+    <div>
+      <p class="sobre">Plataforma de seguridad electrónica</p>
+      <h1>Todo bajo <em>control.</em></h1>
+      <p class="bajada">Video, control de acceso, alarmas y automatizaciones en una sola plataforma. Vea, decida y actúe desde un mismo lugar.</p>
+      <p class="botones"><a class="boton brillo" href="/licencia">Adquiere una licencia</a> <a class="boton linea" href="/productos">Ver productos</a></p>
+    </div>
+    {{#captura_consola}}{{captura:consola|Video en vivo de OmniGuard con cuatro cámaras simuladas|portada}}{{/captura_consola}}
+    {{^captura_consola}}{{>esquema}}{{/captura_consola}}
+  </div>
+</section>
+
+<section class="perla">
+  <div class="ancho columnas">
+    <div>
+      <p class="sobre">Qué reúne</p>
+      <h2>Una sola <em>plataforma</em></h2>
+      <p>Menos herramientas dispersas. Más control y una respuesta más rápida ante cada evento.</p>
+    </div>
+    <ol class="filas">
+      <li><h3>Video</h3><p>Cámaras en vivo, grabación y reproducción. Planos con la ubicación de cada equipo.</p></li>
+      <li><h3>Control de acceso</h3><p>Puertas, salidas, eventos y tarjetas. El servidor decide quién entra.</p></li>
+      <li><h3>Alarmas</h3><p>Alarmas por prioridad, incidencias y protocolos con pasos que se deben cumplir.</p></li>
+      <li><h3>Automatización</h3><p>Reglas que actúan ante una alarma, un estado, una entrada o un horario.</p></li>
+    </ol>
+  </div>
+  {{#captura_consola}}<div class="ancho angosto">{{>esquema}}</div>{{/captura_consola}}
+</section>
+
+<section>
+  <div class="ancho">
+    <p class="sobre">Tres situaciones de uso</p>
+    <h2>Ver, controlar, <em>responder</em></h2>
+    <div class="pestanas">
+      <article id="ver">
+        <h3>Ver</h3>
+        <p>Revise lo que ocurre en un recinto sin cambiar de programa.</p>
+        <ul><li>Cámaras en vivo en una grilla.</li><li>Planos con cámaras y dispositivos, y su estado en el momento.</li><li>Reproducción de lo grabado.</li></ul>
+      </article>
+      <article id="controlar">
+        <h3>Controlar</h3>
+        <p>Defina quién entra, por dónde y hasta cuándo.</p>
+        <ul><li>Estado de puertas y accionamiento de salidas.</li><li>Tarjetas con zonas y vigencia.</li><li>Registro de cada lectura y de cada decisión de acceso.</li></ul>
+        <p class="nota">Requiere el módulo Control de acceso. Las tarjetas se emiten con el módulo Acreditaciones.</p>
+      </article>
+      <article id="responder">
+        <h3>Responder</h3>
+        <p>Atienda cada alarma con un procedimiento definido.</p>
+        <ul><li>Prioridad de 1 a 5 para cada alarma.</li><li>Protocolo con pasos obligatorios. La incidencia no se cierra con pasos pendientes.</li><li>Acciones automáticas ante el evento.</li></ul>
+        <p class="nota">Requiere el módulo Alarmas y protocolos. Las acciones automáticas usan el módulo Automatizaciones.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="perla">
+  <div class="ancho columnas">
+    <div>
+      <p class="sobre">Demo</p>
+      <h2>Solicita una <em>demo</em></h2>
+      <p>Conozca OmniGuard en una demostración guiada antes de decidir.</p>
+      <p class="botones"><a class="boton" href="/demo">Solicita una demo</a></p>
+    </div>
+    <ol class="filas">
+      <li><h3>Cuéntenos qué necesita</h3><p>Elija los temas que le interesan e indique qué días y horarios prefiere.</p></li>
+      <li><h3>Coordinamos</h3><p>Le escribimos al correo que indique para acordar la fecha.</p></li>
+      <li><h3>Vea la plataforma</h3><p>Le mostramos cómo funciona y respondemos sus preguntas.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="ancho">
+    <p class="sobre">Cómo se instala</p>
+    <h2>En sus propios <em>equipos</em></h2>
+    <dl class="trio">
+      <div><dt>Windows</dt><dd>Servidor instalado como servicio y aplicación de escritorio para la operación en vivo.</dd></div>
+      <div><dt>Linux</dt><dd>Servidor instalado como servicio del sistema. Se usa desde el navegador o desde la aplicación de escritorio.</dd></div>
+      <div><dt>Varios servidores de grabación</dt><dd>Sume nodos de grabación para repartir las cámaras entre más de un equipo.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="perla">
+  <div class="ancho columnas">
+    <div>
+      <p class="sobre">Privacidad en lenguaje claro</p>
+      <h2>Sus datos, en sus <em>servidores</em></h2>
+    </div>
+    <ul class="hechos">
+      <li><strong>Datos propios.</strong> La información queda en el servidor que usted instala.</li>
+      <li><strong>HTTPS.</strong> Conexión segura con certificados propios para su red.</li>
+      <li><strong>Segundo factor.</strong> Se puede exigir un código adicional al ingresar, según el rol.</li>
+      <li><strong>Auditoría.</strong> Queda registro de los eventos y de los cambios.</li>
+      <li><strong>Respaldo cifrado.</strong> Copias diarias protegidas con la contraseña que usted define.</li>
+    </ul>
+  </div>
+</section>
+{{>llamada}}
+{{>pie}}

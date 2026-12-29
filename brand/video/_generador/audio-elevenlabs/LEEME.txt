@@ -1,0 +1,14 @@
+Narración del video OmniGuard (versión 2026-12-20)
+
+Voz: ElevenLabs "Montero - Conversational" (voice id rXI8ZNc3ZIKyGcQPbQMl), modelo eleven_v4.
+Un MP3 por escena (mismos ids que guion.json).
+
+- El texto enviado a ElevenLabs lleva etiquetas de tono ([excited], [enthusiastic], [warmly],
+  [confident], [urgent], [proudly], [cheerfully]) y "…" para las pausas.
+- "OmniGuard" se escribe "Omni-guárd" en el texto de la voz para que pronuncie la U.
+  Los subtítulos (guion.json) siguen diciendo "OmniGuard".
+- Para usar estos audios: convertir cada MP3 a WAV mono 16 bit en ../audio/<id>.wav
+  (ffmpeg -i x.mp3 -ac 1 -ar 44100 -c:a pcm_s16le audio/x.wav), luego build.mjs,
+  audio.ps1 y render-todo.ps1.
+- Licencia: generado con cuenta gratuita de ElevenLabs (uso no comercial, requiere
+  atribución). Para uso comercial hace falta un plan de pago.

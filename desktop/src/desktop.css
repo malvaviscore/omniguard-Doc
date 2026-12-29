@@ -1,0 +1,9 @@
+/* Estilos propios del escritorio (el resto, compartido con la web, vive en shared/ops.css y shared/styles.css) */
+
+html, body, #root { height: 100%; }
+body { margin: 0; user-select: none; }
+input, textarea, code, .grid td { user-select: text; }
+
+.server-card { width: 440px; }
+.server-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.server-line span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

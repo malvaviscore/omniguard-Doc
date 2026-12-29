@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador ONVIF - OmniGuard</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>OmniGuard <span>Simulador ONVIF</span></h1>
+  <button id="btnNueva" class="primario">+ Nueva cámara</button>
+</header>
+<div id="avisos"></div>
+<main id="lista"></main>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <h2 id="dlgTitulo">Nueva cámara</h2>
+    <label>Nombre <input name="name" maxlength="64"></label>
+    <div class="fila">
+      <label>Fabricante <input name="manufacturer" placeholder="OmniGuard Sim" maxlength="64"></label>
+      <label>Modelo <input name="model" placeholder="VirtualCam-1" maxlength="64"></label>
+    </div>
+    <div class="fila">
+      <label>Usuario <input name="username" placeholder="admin" maxlength="32"></label>
+      <label>Contraseña <input name="password" placeholder="(aleatoria si se deja vacía)" maxlength="64"></label>
+    </div>
+    <label>Puerto ONVIF <input name="onvifPort" type="number" min="1024" max="65535" placeholder="vacío = automático (desde 8201)"></label>
+    <fieldset>
+      <legend>Video (H.264 recomendado)</legend>
+      <label>Video ya subido
+        <select name="videoSel"><option value="">(ninguno)</option></select>
+      </label>
+      <label>Subir un archivo (mp4, mkv, avi, mov)
+        <input type="file" name="archivo" accept=".mp4,.mkv,.avi,.mov">
+      </label>
+      <label>o ruta absoluta de un archivo de esta PC
+        <input name="videoRuta" placeholder="C:\Videos\ejemplo.mp4">
+      </label>
+      <progress id="prog" max="100" value="0" hidden></progress>
+    </fieldset>
+    <label class="check"><input type="checkbox" name="forceTranscode"> Forzar recodificación</label>
+    <label class="check" title="Anuncia el servicio PTZ ONVIF y dibuja la posición sobre el video (recodifica)"><input type="checkbox" name="ptz" checked> PTZ simulado</label>
+    <p id="err" class="error"></p>
+    <div class="botones">
+      <button type="button" id="btnCancelar">Cancelar</button>
+      <button type="submit" class="primario" id="btnGuardar">Guardar</button>
+    </div>
+  </form>
+</dialog>
+<script src="/app.js"></script>
+</body>
+</html>

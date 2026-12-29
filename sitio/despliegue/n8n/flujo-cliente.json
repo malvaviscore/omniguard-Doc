@@ -1,0 +1,230 @@
+[
+  {
+    "id": "omniguardCliente1",
+    "name": "OmniGuard: correo al cliente",
+    "active": false,
+    "settings": {
+      "executionOrder": "v1",
+      "timezone": "America/Santiago",
+      "saveDataSuccessExecution": "none",
+      "saveDataErrorExecution": "all",
+      "saveManualExecutions": false,
+      "saveExecutionProgress": false,
+      "executionTimeout": 50
+    },
+    "nodes": [
+      {
+        "id": "1f0b1a52-0001-4c10-9a10-000000000011",
+        "name": "Llega un correo",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2,
+        "position": [
+          0,
+          0
+        ],
+        "webhookId": "omniguard-cliente",
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "omniguardClave01",
+            "name": "Clave del sitio OmniGuard"
+          }
+        },
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "omniguard-cliente",
+          "authentication": "headerAuth",
+          "responseMode": "responseNode",
+          "options": {}
+        }
+      },
+      {
+        "id": "1f0b1a52-0002-4c10-9a10-000000000012",
+        "name": "Tiene adjunto",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2,
+        "position": [
+          240,
+          0
+        ],
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict"
+            },
+            "conditions": [
+              {
+                "id": "1f0b1a52-0009-4c10-9a10-000000000019",
+                "leftValue": "={{ !!$json.body.adjunto }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        }
+      },
+      {
+        "id": "1f0b1a52-0003-4c10-9a10-000000000013",
+        "name": "Armar adjunto",
+        "type": "n8n-nodes-base.convertToFile",
+        "typeVersion": 1.1,
+        "position": [
+          480,
+          -100
+        ],
+        "parameters": {
+          "operation": "toBinary",
+          "sourceProperty": "body.adjunto.contenido",
+          "binaryPropertyName": "data",
+          "options": {
+            "fileName": "={{ $json.body.adjunto.nombre }}",
+            "mimeType": "application/octet-stream"
+          }
+        }
+      },
+      {
+        "id": "1f0b1a52-0004-4c10-9a10-000000000014",
+        "name": "Enviar con adjunto",
+        "type": "n8n-nodes-base.emailSend",
+        "typeVersion": 2.1,
+        "position": [
+          720,
+          -100
+        ],
+        "credentials": {
+          "smtp": {
+            "id": "omniguardCorreo1",
+            "name": "Gmail para avisos"
+          }
+        },
+        "parameters": {
+          "resource": "email",
+          "operation": "send",
+          "fromEmail": "OmniGuard <__REMITENTE__>",
+          "toEmail": "={{ $('Llega un correo').item.json.body.para }}",
+          "subject": "={{ String($('Llega un correo').item.json.body.asunto).replace(/\\s+/g, ' ') }}",
+          "emailFormat": "text",
+          "text": "={{ $('Llega un correo').item.json.body.texto }}",
+          "options": {
+            "appendAttribution": false,
+            "attachments": "data"
+          }
+        }
+      },
+      {
+        "id": "1f0b1a52-0005-4c10-9a10-000000000015",
+        "name": "Enviar sin adjunto",
+        "type": "n8n-nodes-base.emailSend",
+        "typeVersion": 2.1,
+        "position": [
+          720,
+          100
+        ],
+        "credentials": {
+          "smtp": {
+            "id": "omniguardCorreo1",
+            "name": "Gmail para avisos"
+          }
+        },
+        "parameters": {
+          "resource": "email",
+          "operation": "send",
+          "fromEmail": "OmniGuard <__REMITENTE__>",
+          "toEmail": "={{ $('Llega un correo').item.json.body.para }}",
+          "subject": "={{ String($('Llega un correo').item.json.body.asunto).replace(/\\s+/g, ' ') }}",
+          "emailFormat": "text",
+          "text": "={{ $('Llega un correo').item.json.body.texto }}",
+          "options": {
+            "appendAttribution": false
+          }
+        }
+      },
+      {
+        "id": "1f0b1a52-0006-4c10-9a10-000000000016",
+        "name": "Confirmar al sitio",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          960,
+          0
+        ],
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ JSON.stringify({ ok: true, numero: $('Llega un correo').item.json.body.numero }) }}",
+          "options": {}
+        }
+      }
+    ],
+    "connections": {
+      "Llega un correo": {
+        "main": [
+          [
+            {
+              "node": "Tiene adjunto",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Tiene adjunto": {
+        "main": [
+          [
+            {
+              "node": "Armar adjunto",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Enviar sin adjunto",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Armar adjunto": {
+        "main": [
+          [
+            {
+              "node": "Enviar con adjunto",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Enviar con adjunto": {
+        "main": [
+          [
+            {
+              "node": "Confirmar al sitio",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Enviar sin adjunto": {
+        "main": [
+          [
+            {
+              "node": "Confirmar al sitio",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  }
+]

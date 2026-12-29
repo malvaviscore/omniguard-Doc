@@ -1,0 +1,190 @@
+# Ni un ruido: Don Tejón con antifaz solo oye. Despertadores, alfombras, cinta y la caldera que silba.
+[datos]
+nombre = Ni un ruido
+modulo = 3
+inicio = 3 4 0
+objetivo = Don Tejón no ve, pero oye todo.
+pista1 = Vigi: la chapa suena. La goma oscura, no. Los anillos le dicen hasta dónde se oye.
+pista2 = Vigi: un despertador en la cinta suena lejos. Él irá a apagarlo.
+pista3 = Vigi: galleta antes de cargarlo, despertador en la cinta, y vuelva despacio con L1.
+paleta = alarmas
+vista = 11
+[suelo]
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wqqqqqqqqqqqqqqqqqqqqqqqqqqqwqqqqoooooqw
+wqqooooqqqqqqqqqqqqqqqqqqqqqwqqqqoooooqw
+wnnooooqqqqqqqqqqqqqqqnnqqqqwqqqqoooooqw
+wnnooooqoooqqqqqqqqqqqnnqqqqwqqqqoooooqw
+wnnqqqqqoooqwqqqqqqqqqnnqqqqwqqqqqqqqqqw
+wqqqqqqqqqqqwqooqqqqqqnnqqqqwqqqqqqqqqqw
+wqqqqqqqqqqqwqooqqqqqqnnqqqqwqqqqqqqqqqw
+wqqqqqqqqqqqwqqqqqqqqqnnqqqqqqqqqqqqqqqw
+wqqqqqqqqqqqoqqqqqqoooqqqqqqqqqqqqqqqqqw
+wqqqqqqqqqqqoqqqqqqoooqqqqqqqqqqqqqqqqqw
+wwwwwwwwwwwwwwwwwwwwqwwwwwwwwwwwwwwwwwww
+woooowqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqw
+woooowqqqqqqqqqqqqqoooqqqqqqqqqqqqqqqqqw
+wooooyqqqqqqqqqqqqqoooqqqqqqoooqqqqqqqqw
+wooooyqqqqqqqqqqqqqoooqqqqqqoooqqqqqqqqw
+woooowqqqqqqqqqqqqqqqqqqqqqqoooqqqqqqqqw
+woooowqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqw
+wwyywwqqqqqqqqqqqooqqqqqqqqqqqqqqqqqqqqw
+wqqqqqqqqqqqqqqqqooqqqqqqqqqqqqqqqqqqqqw
+wqqqqqqqqqqqqoooqqqqqqqqqqqqqqqqqqqqqqqw
+wqqqqqqqqqqqqoooqqqqqqqqqqqqqqqqqqqqqqqw
+wqqqqqqooooqqqqqqqqqqq>>>>>>>>>>>>>>>yqw
+wqqqqqqooooqqqqqqqqqqqqqqqqqqqqqqnnnnqqw
+wqqqqqqooooqqqqqqqqqqqqqqqqqqqqqqnnnnqqw
+wwwwwwwwoowwwwwwwwwwwwwwwwwwwwoowwwwwwww
+woooooooooooooooooooooooooooooooooooooow
+woooooooooooooooooooooooooooooooooooooow
+woooooooooooooooooooooooooooooooooooooow
+woooooooooooooooooooooooooooooooooooooow
+woooooooooooooooooooooooooooooooooooooow
+woooooooooooooooooooooooooooooooooooooow
+woooooooooooooooooooooooooooooooooooooow
+woooooooooooooooooooooooooooooooooooooow
+woooooooooooooooooooooooooooooooooooooow
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+[altura]
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kccccccccccccccccccccccccccckcccccccccck
+kccccccccccccccccccccccccccckcccccccccck
+keeccccccccccccccccccceecccckcccccccccck
+keeccccccccccccccccccceecccckcccccccccck
+keeccccccccckccccccccceecccckcccccccccck
+kccccccccccckccccccccceecccckcccccccccck
+kccccccccccckccccccccceecccckcccccccccck
+kccccccccccckccccccccceeccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kkkkkkkkkkkkkkkkkkkkckkkkkkkkkkkkkkkkkkk
+kcccckccccccccccccccccccccccccccccccccck
+kcccckccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccckccccccccccccccccccccccccccccccccck
+kcccckccccccccccccccccccccccccccccccccck
+kkcckkccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccceeeecck
+kcccccccccccccccccccccccccccccccceeeecck
+kkkkkkkkcckkkkkkkkkkkkkkkkkkkkcckkkkkkkk
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+[rampa]
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+[objetos]
+patrulla patrulla 34 4 0
+reloj casillero 9 5 2048 aparato=despertador
+v1 vigi 5 7 2048 texto=Vigi:_se_puso_antifaz._No_ve,_pero_oye._La_chapa_suena.
+v2 vigi 12 12 2048 texto=Vigi:_no_lo_toque._Deje_un_despertador_lejos_y_espere.
+v3 vigi 25 11 0 texto=Vigi:_la_cinta_se_lleva_lo_que_usted_deje_encima.
+v4 vigi 17 26 1024 texto=Vigi:_si_corre_con_el_mapache,_chilla._Y_sin_galleta,_también.
+v5 vigi 11 23 1024 texto=Vigi:_esa_puerta_tiene_oído._Solo_cuando_silba_la_caldera.
+atajo puerta 30 10 0 largo=2
+pal palanca 36 23 0 enlace=atajo
+gal casillero 36 33 2048 aparato=galletas cantidad=5
+cal caldera 31 17 2048
+pul pulsador 13.5 20.5 1024 enlace=puc dura=130
+puc puerta 5 20 0 largo=2 eje=1
+pub puerta 2 17 0 largo=2
+pal2 palanca 4 18.3 0 enlace=pub
+cred credencial 2 22 0
+m1 mapache 5 32 2048
+p1 punto 9 7 0
+p2 punto 8.5 12 0
+p3 punto 20 26 0
+p4 punto 15 32 0
+t1 tanque 23 3 0
+t2 tanque 25 3 0
+t3 tanque 37 22 0
+t4 tanque 24 30 0
+t5 tanque 2 13 0
+u1 tubos 16 2 0
+u2 tubos 3 27 1024
+u3 tubos 36 28 3072
+u4 tubos 26 23 2048
+g1 baliza_giro 6 11.4 0
+g2 baliza_giro 33 23 0
+g3 baliza_giro 22 34 0
+g4 baliza_giro 13 9 0
+ca1 cajon 33 21 0
+ca2 cajon 11 27 0
+mu0 maquina 15 6 0
+mu1 banco 16 6 0
+mu2 tuberia 23 7 0
+mu3 maquina 5 7 0
+mu4 maquina 12 16 0
+mu5 banco 11 17 1024
+mu6 maquina 26 18 0
+mu7 tuberia 27 17 0
+mu8 maquina 27 21 0
+mu9 banco 33 16 0
+mu10 maquina 36 18 0
+mu11 tuberia 9 15 1024
+mu12 maquina 18 29 0
+mu13 banco 19 29 0
+mu14 tuberia 25 30 1024
+mu15 maquina 25 33 0
+mu16 banco 21 31 0
+mu17 maquina 3 28 0
+mx0 maquina 2 34 0
+mx1 banco 6 29 0
+mx2 tuberia 6 34 0
+[tejon]
+puesto 20 23 2048 360
+puesto 24 18 1024 90
+puesto 20 23 2048 300
+puesto 13 16 3072 90
+[camaras]
+c1 3 2 44 600 420 Entrada
+c2 20 11 52 0 470 Nave de chapa
+c3 37 16 48 2900 430 Cinta
+c4 13 34 48 2600 430 Depósito norte

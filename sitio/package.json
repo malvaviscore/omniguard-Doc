@@ -1,0 +1,12 @@
+{
+  "name": "omniguard-sitio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node servidor/index.js",
+    "clave": "node servidor/clave.js",
+    "test": "node --test"
+  }
+}

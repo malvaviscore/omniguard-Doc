@@ -1,0 +1,92 @@
+# Contenido del Control de cambios. Se arma con ../../manual-instalacion/_generador/build_docx.py
+# Al publicar una versión nueva: agregarla arriba en OMNIGUARD y actualizar META y HISTORY.
+META = {
+    'overline': 'OMNIGUARD · CONTROL DE CAMBIOS',
+    'title': 'Control de cambios por versión',
+    'subtitle': 'Historial del instalador · Versiones 1.0.0 a 1.21.0',
+    'author': 'OmniGuard · Ingeniería',
+    'date': '2026-12-21',
+    'description': 'Cambios incluidos en cada versión del instalador de OmniGuard, paquetes de instalación y pruebas pendientes.',
+    'revision': '1.0',
+    'code': 'OG-CC R1.0',
+}
+HISTORY = [['1.0', '2026-12-21', '1.21.0', 'Primera emisión del documento.']]
+
+OMNIGUARD = [
+ ['1.21.0','21-12-2026','Nodos NVR: instalador aparte para Windows y Linux, botón "Agregar NVR" en Dispositivos y asignación de cámaras con control de capacidad.\nReproducción de grabaciones.\nInicio rápido del video: arranca en SD y muestra la última imagen mientras conecta. Viene activado y se puede cambiar en Video → Ajustes.'],
+ ['1.20.2','20-12-2026','Corrección de las llamadas al intercomunicador 2003 en Asterisk.\nMapa en vivo con menús de clic derecho en cámaras, dispositivos y mapas enlazados.'],
+ ['1.20.1','20-12-2026','Íconos nuevos: tipo de cámara (bala, domo, PTZ, 360°) y 19 íconos de dispositivo en listas, video, monitoreo, acceso y mapas.'],
+ ['1.20.0','20-12-2026','Consola única: la web y la app muestran las mismas pantallas de operación con pestañas.\nEl video pasa por el servidor y ya se ve en la web.\nPestaña Telefonía en la app.'],
+ ['1.19.1','20-12-2026','Corrección: permiso de micrófono en la app de escritorio y aviso más claro cuando falta.'],
+ ['1.19.0','19-12-2026','Módulo Intercomunicador con Asterisk: llamadas entrantes y salientes, abrir puerta durante la llamada, grabación de llamadas, megafonía e informe Llamadas.'],
+ ['1.18.0','19-12-2026','Exportar incidentes (XML, PDF, HTML, ZIP).\nAutomatizaciones SI/SINO con 15 acciones nuevas y protección contra bucles.\nIncidentes colaborativos y perfiles de operador.'],
+ ['1.17.0','19-12-2026','Paleta Azul con fondo negro y acentos #3D6BFF en la app, los informes, las credenciales y el material de marca.'],
+ ['1.16.0','18-12-2026','Activación manual de alarmas.\nEstados Nuevo, En curso, En espera, Resuelto y Cerrado.\nTomar, liberar y transferir alarmas.\nÍcono, color y sonido por tipo de alarma.'],
+ ['1.15.0','18-12-2026','Procedimientos: comentario obligatorio, omitir con motivo, tiempos por paso, hasta 10 respuestas con atajos, variables en los textos, esperas por tiempo o evento y bloque Unir.'],
+ ['1.14.0','18-12-2026','Diagrama de protocolos con conexiones múltiples, preguntas de varias respuestas, ramas en paralelo y nuevos tipos de bloque.'],
+ ['1.13.0','18-12-2026','Instaladores separados Rojo y Azul con paleta fija, y paquetes Linux por color.'],
+ ['1.12.0','17-12-2026','Selector de paleta Rojo / Azul.\nInformes PDF y credenciales con la paleta elegida.'],
+ ['1.11.0','17-12-2026','PTZ por gestos: arrastrar para mover, rueda para zoom y clic derecho para posiciones guardadas.'],
+ ['1.10.1','17-12-2026','Corrección: perfiles ONVIF con identificador "0" y comandos PTZ más tolerantes.'],
+ ['1.10.0','16-12-2026','Detección automática de streams (ONVIF y rutas RTSP por marca) y control PTZ.'],
+ ['1.9.0','16-12-2026','Impresión de credenciales de 54 × 86 mm con frente, dorso y código de barras.'],
+ ['1.8.0','16-12-2026','Protocolos como diagrama de flujo, prioridad propia de cada alarma y pestaña de alarma con mapa, cámaras y pasos.'],
+ ['1.7.0','16-12-2026','Cambio de nombre de OmniControl a OmniGuard, con logo y kit de marca nuevos.'],
+]
+OMNICONTROL = [
+ ['1.6.1','16-12-2026','Dispositivos agrupados en un árbol con cámaras, acceso y genéricos.\nCámaras incluidas en los informes.'],
+ ['1.6.0','16-12-2026','Módulo Informes con exportación PDF y CSV.\nAccesos en Mapas con foto y N° de tarjeta, sin nombre.'],
+ ['1.5.6','16-12-2026','Foto de perfil en Acreditaciones.\nFicha del mapa simplificada, sin mensajes en las acciones de puerta.'],
+ ['1.5.5','16-12-2026','Menú de clic derecho para los dispositivos de acceso en el mapa y ajustes de fluidez del video.'],
+ ['1.5.4','15-12-2026','Panel "Accesos en tiempo real" en Monitoreo y Mapas.\nBotones de simular acceso en el simulador.'],
+ ['1.5.3','15-12-2026','N° de tarjeta correlativo visible, estado de grabación y hora en 24 h.\nIncluye las correcciones de la 1.5.2.'],
+ ['1.5.2','15-12-2026','Correcciones del perfil DESFire: clave de fábrica, etiquetas y aviso de cambios sin guardar.\nNo se llegó a instalar.'],
+ ['1.5.1','15-12-2026','Acceso con tarjeta.\nRUN, dirección, teléfono y email en la acreditación.\nDatos de la tarjeta siempre cifrados.'],
+ ['1.5.0','14-12-2026','Acreditaciones y DESFire: empresas, departamentos, zonas, perfiles DESFire y grabación de tarjetas.'],
+ ['1.4.9','13-12-2026','Marcador verde también con el botón de salida en equipos que no avisan sus salidas.'],
+ ['1.4.8','13-12-2026','El color del marcador depende solo de la salida ("Salida activada").'],
+ ['1.4.7','13-12-2026','Corrección de la regla del marcador verde.'],
+ ['1.4.6','13-12-2026','Estado de las salidas en vivo por MQTT.\nPuerta en verde mientras la cerradura está activa.'],
+ ['1.4.5','13-12-2026','Corrección de la prueba RTSP con autenticación Digest.'],
+ ['1.4.4','13-12-2026','Cámaras por RTSP directo, con prueba de conexión.'],
+ ['1.4.3','13-12-2026','Configuración por entrada y salida (tipo, contacto, asociaciones).\nAlertas de puerta forzada y abierta demasiado tiempo.'],
+ ['1.4.2','13-12-2026','Módulo Mapas.\nCorrección de la calidad automática al cambiar la grilla.'],
+ ['1.4.1','10-12-2026','Calidad automática SD/HD por celda, menos atraso y reconexión del video congelado.\nPaquete para Linux.'],
+ ['1.4.0','09-12-2026','Instalador con modo Servidor + Cliente o Solo Cliente: servicios de Windows, reglas de firewall y datos en ProgramData.'],
+ ['1.3.1','09-12-2026','Ícono de cámara tachado cuando no hay imagen.'],
+ ['1.3.0','08-12-2026','Configuración dentro de la app, igual a la web, e ícono de cámara bala.'],
+ ['1.2.0','08-12-2026','Inicio con mosaicos según el rol: Monitoreo, Alarmas, Incidencias y Contraseñas de operadores.'],
+ ['1.1.0','08-12-2026','Tres roles: Administrador, Supervisor y Operador.'],
+ ['1.0.0','08-12-2026','Primera app de escritorio: video en vivo en grilla y control de acceso.'],
+]
+assert len(OMNIGUARD) + len(OMNICONTROL) == 43
+H = ['Versión', 'Fecha', 'Cambios']; W = [1050, 1400, 6055]
+
+BODY = [
+ ('h1', 'Resumen'),
+ ('p', 'La versión vigente del instalador es la **1.21.0** (21-12-2026), con nodos NVR, reproducción de grabaciones e inicio rápido del video. Desde la 1.0.0 (08-12-2026) se generaron 43 versiones.'),
+ ('p', 'La numeración sigue el orden mayor.menor.corrección: el segundo número cambia con funciones nuevas y el tercero, con correcciones y ajustes.'),
+ ('p', 'Hasta la 1.6.1 el producto se llamó **OmniControl**. Desde la 1.7.0 se llama **OmniGuard**.'),
+ ('note', 'Fuente: notas de cada entrega, del 08-12-2026 al 21-12-2026. En algunas versiones antiguas, como la 1.2.0, la 1.3.0 y la 1.5.5, la descripción proviene del plan de la versión.'),
+ ('h1', 'Cambios por versión'),
+ ('h2', 'OmniGuard: 1.7.0 a 1.21.0'),
+ ('table', H, OMNIGUARD, W),
+ ('h2', 'OmniControl: 1.0.0 a 1.6.1'),
+ ('table', H, OMNICONTROL, W),
+ ('h1', 'Paquetes de instalación'),
+ ('p', 'La versión 1.21.0 se entrega con estos archivos, en la carpeta `instalador` de cada color:'),
+ ('table', ['Archivo', 'Para qué sirve', 'Desde'], [
+   ['OmniGuard-Setup-1.21.0-<Color>.exe', 'App de Windows, en modo Servidor + Cliente o Solo Cliente', '1.4.0 (modos)\n1.13.0 (por color)'],
+   ['omnicontrol-linux-1.21.0-<color>.tar.gz', 'Servidor para Linux y Raspberry Pi', '1.4.1'],
+   ['OmniGuard-NVR-Setup-1.21.0.exe', 'Nodo NVR en Windows', '1.21.0'],
+   ['omniguard-nvr-linux-1.21.0.tar.gz', 'Nodo NVR en Linux', '1.21.0'],
+ ], [3700, 3005, 1800]),
+ ('p', 'Los paquetes Linux y NVR incluyen un archivo `.sha256` para comprobar que no se dañaron.'),
+ ('h2', 'Pruebas pendientes'),
+ ('bullets', [
+   'Instaladores NVR de la 1.21.0 en una máquina real, Windows y Linux.',
+   'Tiempo de arranque del video en la 1.21.0, medido sin el equipo al 100 % de CPU.',
+   'Llamada real del 2001 al intercomunicador 2003 (1.20.2).',
+   'Marcadores con los íconos nuevos en un mapa real (1.20.1).',
+   'Impresión de credenciales en una impresora real (1.9.0).']),
+]

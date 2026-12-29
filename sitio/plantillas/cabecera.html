@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{titulo}}</title>
+{{#sin_indice}}<meta name="robots" content="noindex">{{/sin_indice}}
+<meta name="description" content="{{descripcion}}">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OmniGuard">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="{{titulo}}">
+<meta property="og:description" content="{{descripcion}}">
+<meta property="og:image" content="{{og_imagen}}">
+{{#og_url}}<meta property="og:url" content="{{og_url}}">{{/og_url}}
+<link rel="icon" type="image/svg+xml" href="/img/escudo.svg">
+<link rel="stylesheet" href="/css/estilo.css">
+<script src="/js/sitio.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="encabezado">
+  <div class="ancho barra">
+    <a class="marca" href="/">
+      <picture>
+        <source media="(max-width: 26rem)" srcset="/img/escudo.svg">
+        <img src="/img/logo.svg" width="407" height="109" alt="OmniGuard, inicio">
+      </picture>
+    </a>
+    <nav id="menu" aria-label="Principal">
+      <a href="/"{{{actual_inicio}}}>Inicio</a>
+      <a href="/productos"{{{actual_productos}}}>Productos</a>
+      <a href="/quienes-somos"{{{actual_quienes}}}>Quiénes somos</a>
+      <a href="/demo"{{{actual_demo}}}>Solicita una demo</a>
+    </nav>
+    <a class="boton compra" href="/licencia"{{{actual_licencia}}}>Adquiere una licencia</a>
+    <button type="button" class="hamburguesa" aria-controls="menu" aria-expanded="false" hidden><span aria-hidden="true"></span><span class="oculto">Menú</span></button>
+  </div>
+</header>
+<main id="contenido">

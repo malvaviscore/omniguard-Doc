@@ -1,0 +1,186 @@
+# Vista, oído y galletas.
+[datos]
+nombre = El primero siempre es fácil
+modulo = 1
+inicio = 27 5 0
+vista = 13
+objetivo = Lleve al mapache a la patrulla.
+pista1 = Vigi: hay galletas en el casillero del fondo, al noroeste.
+pista2 = Vigi: un rastro de galletas lo trae hasta detrás de los estantes.
+pista3 = Vigi: mientras come no chilla. Muévase cuando Don Tejón mire a otro lado.
+[suelo]
+MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+Mpppppp............kkkkkkkkkkkkkkkpM
+Mpppppp............kkkkkkkkkkkkkkkpM
+Mpppppp............hhhhhhhhhhhhhhhpM
+Mpppppp...........................pM
+Mpppppp...........................pM
+Mp............EE..................pM
+MEEEE.........EE..................pM
+Mp............EEbbbbbbbbb.........pM
+Mp............EEbbbbbbbbb.........pM
+Mp............EEbbbbbbbbb.........pM
+MmmmmmmEE.....EEbbbbbbbbb.........pM
+MmmmmmmEE.....EEbbbbbbbbb.........pM
+MmmmmmmEE.....EEbbbbbbbbbggggg....pM
+MmmmmmmEE.....EEbbbbbbbbbggggg....pM
+MmmmmmmEE......bbbbbbbbbbggggg....pM
+MmmmmmmEE......bbbbbbbbbbggggg....pM
+MmmmmmmEE......bbbbbbbbbbggggg....pM
+MmmmmmmEE......bbbbbbbbbbggggg....pM
+MmmmmmmEE......bbbbbbbbbbggggg....pM
+MmmmmmmEE......bbbbbbbbMMMgggg....pM
+MmmmmmmEE......bbbbbbbbbbggggg....pM
+Mp.............bbbbbbbbbbggggg....pM
+MphhhhhhhhhhhhhhhhhhhhhhhggggghhhhpM
+MEEEEEEEEEEEEEEEEEEEEEEEE.....EEEEEM
+MEEEEEEEEEEEEEEEEEEEEEEEE.....EEEEEM
+Mp................................pM
+Mp................................pM
+Mhhhhhhhhhhhhhhhhhhhhhhhh.........pM
+Mkkkkkkkkkkkkkkkkkkkkkkkk....ppppppM
+Mkkkkkkkkkkkkkkkkkkkkkkkk....ppppppM
+Mkkkkkkkkkkkkkkkkkkkkkkkk....ppppppM
+Mkkkkkkkkkkkkkkkkkkkkkkkk....ppppppM
+Mkkkkkkkkkkkkkkkkkkkkkkkk....ppppppM
+Mkkkkkkkkkkkkkkkkkkkkkkkk....ppppppM
+MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+[altura]
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kccccccccccccccccccfffffffffffffffck
+kccccccccccccccccccfffffffffffffffck
+kcccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccck
+kcccccccccccccmmccccccccccccccccccck
+kkkkkcccccccccmmccccccccccccccccccck
+kcccccccccccccmmccccccccccccccccccck
+kcccccccccccccmmccccccccccccccccccck
+kcccccccccccccmmccccccccccccccccccck
+kcccccckkcccccmmccccccccccccccccccck
+kcccccckkcccccmmccccccccccccccccccck
+kcccccckkcccccmmccccccccccccccccccck
+kcccccckkcccccmmccccccccccccccccccck
+kcccccckkcccccccccccccccccccccccccck
+kcccccckkcccccccccccccccccccccccccck
+kcccccckkcccccccccccccccccccccccccck
+kcccccckkcccccccccccccccccccccccccck
+kcccccckkcccccccccccccccccccccccccck
+kcccccckkcccccccccccccckkkccccccccck
+kcccccckkcccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccck
+kkkkkkkkkkkkkkkkkkkkkkkkkccccckkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkccccckkkkkk
+kcccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccck
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+[rampa]
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+....................................
+[objetos]
+patrulla patrulla 32 5 0
+v1 vigi 25 6 2048 texto=Vigi:_Don_Tejón_cuida_al_mapache._Triángulo_abre_las_cámaras.
+p1 punto 5.5 12.5 0
+p2 punto 26.5 12.5 0
+p3 punto 11 30 0
+p4 punto 30 26 0
+silla silla 20 19 0
+m1 mapache 20 23 2048
+gal casillero 3 33 2048 aparato=galletas
+cred credencial 14.5 28 0
+cajon1 cajon 10 27 0
+a1 arbusto 10 15 0
+a2 arbusto 11 22 0
+a3 arbusto 5 27 0
+a4 arbusto 27 24 0
+a5 arbusto 23 30 0
+a6 arbusto 31 14 0
+a7 arbusto 12 32 0
+a8 arbusto 18 13 0
+a9 arbusto 23 13 0
+a10 arbusto 10 13 0
+mc montacargas 29 24 0
+mc2 montacargas 4 19 2048
+cam1 camion 25 29 1024
+cam2 camion 16 4 1024
+k1 contenedor 28 17 1024
+k2 contenedor 20 28 0
+k3 contenedor 13 16 1024
+b1 barrera 30 26 0
+b2 barrera 19 29 0
+b3 barrera 27 21 1024
+t1 tambor 22 15 0
+t2 tambor 24 14 0
+t3 tambor 2 29 0
+t4 tambor 33 12 0
+q1 pila 17 15 0
+q2 pila 22 27 1024
+q3 pila 23 27 0
+q4 pila 11 19 0
+q5 pila 2 13 1024
+q6 pila 25 33 0
+ta1 tarima 27 8 0
+ta2 tarima 17 6 1024
+ta3 tarima 10 33 0
+c1 cono 25 12 0
+c2 cono 29 22 0
+c3 cono 9 4 0
+c4 cono 9 6 0
+car1 cartel 24 9 2048 texto=Atajo:_la_grava_cruje.
+f1 flores 2 32 0
+f2 flores 32 3 0
+arb1 arbol -2 8 0 arriba=20
+arb2 arbol -2 28 0 arriba=20
+arb3 arbol 38 18 0 arriba=20
+arb4 arbol 14 38 0 arriba=20
+[tejon]
+puesto 20 19 0 120
+puesto 20 19 1024 120
+puesto 20 19 2048 90
+puesto 20 19 2048 150 duerme
+[camaras]
+c1 20 2 40 0 420 Portón sur
+c2 34 20 40 3072 400 Pasillo este
+c3 8 34 40 1550 400 Fondo

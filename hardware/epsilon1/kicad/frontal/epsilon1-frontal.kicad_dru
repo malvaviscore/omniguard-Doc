@@ -1,0 +1,27 @@
+(version 1)
+# Reglas personalizadas EPSILON 1 - placa frontal (ver docs/EPSILON1-diseno.md sec.7)
+
+# Cobre ajeno a 2 mm de la antena DENTRO del area de la antena (x 1,5-41,5 / y 30-70); fuera de ella (zona de los terminales,
+# R40/R41, vias de salida) basta 0,5 mm: ahi la proximidad es inherente a la red de adaptacion.
+(rule "antena_nfc_cobre_exclusivo"
+  (constraint clearance (min 2mm))
+  (condition "A.NetClass == 'NFC_ANT' && B.NetClass != 'NFC_ANT' && B.Type != 'Zone' && B.insideArea('KO_ANT_NFC')"))
+
+(rule "antena_nfc_vecinos"
+  (constraint clearance (min 0.5mm))
+  (condition "A.NetClass == 'NFC_ANT' && B.NetClass != 'NFC_ANT' && B.Type != 'Zone' && !B.insideArea('KO_ANT_NFC')"))
+
+(rule "antena_nfc_ancho_0.5"
+  (constraint track_width (min 0.5mm))
+  (condition "A.NetClass == 'NFC_ANT'"))
+
+(rule "relleno_fuera_de_antena"
+  (constraint clearance (min 2mm))
+  (condition "A.NetClass == 'NFC_ANT' && B.Type == 'Zone'"))
+
+(rule "potencia_ancho_0.5mm"
+  (constraint track_width (min 0.5mm))
+  (condition "A.NetClass == 'POWER'"))
+
+(rule "borde_cobre_0.3"
+  (constraint edge_clearance (min 0.3mm)))

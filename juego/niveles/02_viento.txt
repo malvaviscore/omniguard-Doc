@@ -1,0 +1,164 @@
+# Ventilador, molinete, puerta y olor con viento.
+[datos]
+nombre = Viento a favor
+modulo = 1
+inicio = 5 4 0
+objetivo = El mapache está al otro lado del foso.
+pista1 = Vigi: con el ventilador, sople el molinete del este y entre por las galletas.
+pista2 = Vigi: deje una galleta frente al tablón y ponga el ventilador detrás, soplando hacia la isla.
+pista3 = Vigi: la reja deja pasar el viento; la pared, no.
+[suelo]
+MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+MppppppppppppppppppppppppppppppppppppppM
+MppppppppppppppppppppppppppppppppppppppM
+MppppppppppppppppbbbbbpppppppppppppppppM
+MppppppppppppppppbbbbbpppppppppppppppppM
+MppppppppppppppppbbbbbpppppppppppppppppM
+MppppppppppppppppbbbbbpppppppppppppppppM
+MppppppppppppppppbbbbbpppppppppppppppppM
+MppppppppppppppppbbbbbpppppppppppppppppM
+MppppppppppppppppppppppppppppppppppppppM
+MppppppppppppppppppppppppppppppppppppppM
+MffffffffffffffffffffffffffffffffffffffM
+MffffffffffffffffffffffffffffffffffffffM
+MffffffffffffffffffffffffffffffffffffffM
+MffffffffffffffffffffffffffffffffffffffM
+M..................h...................M
+MEEEEE.............h...........EEEEEEEEM
+MEEEEE.............h...........EkkkkkkkM
+MEEEEE..........rrrrrrr.........kkkkkkkM
+MEEEEE..........................kkkkkkkM
+M..............................EkkkkkkkM
+M.................MMM..........EkkkkkkkM
+M..............................EEEEEEEEM
+M..................h...................M
+M..................h...................M
+M..............................hkkkkkkkM
+M..............................hkkkkkkkM
+M..............................hkkkkkkkM
+M..............................hkkkkkkkM
+M..............................hkkkkkkkM
+Mpppppppppp.ppppppppppppppppppphkkkkkkkM
+MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+[altura]
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+k00000000000000000000000000000000000000k
+k00000000000000000000000000000000000000k
+k00000000000000000000000000000000000000k
+k00000000000000000000000000000000000000k
+kcccccccccccccccccccccccccccccccccccccck
+kmmmmmccccccccccccccccccccccccckkkkkkkkk
+kmmmmmccccccccccccccccccccccccckccccccck
+kmmmmmccccccccccccccccccccccccccccccccck
+kmmmmmccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccckccccccck
+kccccccccccccccccckkkcccccccccckccccccck
+kcccccccccccccccccccccccccccccckkkkkkkkk
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kcccccccccccccccccccccccccccccccccccccck
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+[rampa]
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+[objetos]
+patrulla patrulla 35 4 0
+ven casillero 3 6 1024 aparato=ventilador
+v1 vigi 7 4 2048 texto=Vigi:_el_ventilador_está_en_el_casillero.
+v2 vigi 25 10 2048 texto=Vigi:_sople_el_molinete_y_se_abre_la_puerta.
+mol molinete 28 12 3072 enlace=pue
+pue puerta 31 12 0 largo=2 eje=1
+gal casillero 36 12 3072 aparato=galletas
+v3 vigi 14 15 2048 texto=Vigi:_el_tablón_no_lo_aguanta._Que_venga_él,_con_viento.
+tab tablon 19 17 0 largo=4 eje=1 arriba=12
+m1 mapache 19 25 2048
+cajon1 cajon 9 13 0
+cred credencial 2 14 0
+p1 punto 5 9 0
+p2 punto 24 9 0
+p3 punto 24 15 0
+p4 punto 14 4 0
+k1 contenedor 13 8 1024
+k2 contenedor 24 6 0
+k3 contenedor 29 7 1024
+k4 contenedor 13 26 0
+k5 contenedor 27 24 1024
+a1 arbusto 16 15 0
+a2 arbusto 22 15 0
+a3 arbusto 10 4 0
+a4 arbusto 20 3 0
+a5 arbusto 30 14 0
+a6 arbusto 23 26 0
+a7 arbusto 8 24 0
+b1 barrera 22 9 1024
+b2 barrera 31 3 1024
+q1 pila 11 12 0
+q2 pila 33 14 0
+q3 pila 6 28 1024
+t1 tambor 26 16 0
+t2 tambor 8 16 0
+t3 tambor 36 29 0
+mc montacargas 35 24 1024
+cam camion 16 2 1024
+c1 cono 18 16 0
+c2 cono 20 16 0
+c3 cono 30 10 0
+ta1 tarima 5 24 0
+ta2 tarima 23 2 1024
+arb1 arbol -2 8 0 arriba=20
+arb2 arbol -2 26 0 arriba=20
+arb3 arbol 42 20 0 arriba=20
+arb4 arbol 14 34 0 arriba=20
+[tejon]
+puesto 12 6 1024 120
+puesto 26 9 2048 120
+puesto 27 3 3072 120
+[camaras]
+c1 6 2 40 512 420 Entrada
+c2 30 4 40 0 420 Molinete
+c3 30 30 44 2600 420 La isla

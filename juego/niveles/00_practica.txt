@@ -1,0 +1,226 @@
+# Recorrido lineal que enseña a jugar.
+[datos]
+nombre = Patio de práctica
+modulo = 0
+inicio = 9.5 5 0
+carton = 1
+objetivo = Aprenda y entregue al mapache.
+pista1 = Vigi: siga el sendero hacia el norte. Cada cartel enseña un movimiento.
+pista2 = Vigi: el cartón gira. Cruce cuando mire hacia otro lado.
+pista3 = Vigi: deje una galleta junto al corral, espere y cárguelo.
+[suelo]
+MMMMMMMMMMMMMMMMMMMM
+Mpppppp......ppppppM
+Mprrrrrrrr...ppppppM
+Mprpppp..r...ppppppM
+Mprpppp..r...ppppppM
+Mprpppp......ppppppM
+Mprpppp......ppppppM
+Mprpppp..r...ppppppM
+Mprrrrrrrr...ppppppM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+MMMMMMM......MMMMMMM
+MMMMMMM......MMMMMMM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+M..................M
+M..................M
+M..................M
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+M..................M
+M..................M
+M..................M
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+MffffffffffffffffffM
+MffffffffffffffffffM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+MmmmmmmmmmmmmmmmmmmM
+MmmmmmmmmmmmmmmmmmmM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+Mpppppp......ppppppM
+MMMMMMMMMMMMMMMMMMMM
+[altura]
+kkkkkkkkkkkkkkkkkkkk
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kkkkkkkcccccckkkkkkk
+kkkkkkkcccccckkkkkkk
+kcccccccccccccccccck
+kcccccccccccccccccck
+kmmmmmmmmmmmmmmmmmmk
+kmmmmmmmmmmmmmmmmmmk
+kmmmmmmmmmmmmmmmmmmk
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kjjjjjjjjjjjjjjjjjjk
+kjjjjjjjjjjjjjjjjjjk
+kjjjjjjjjjjjjjjjjjjk
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+k000000000000000000k
+k000000000000000000k
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kffffffffffffffffffk
+kffffffffffffffffffk
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kcccccccccccccccccck
+kkkkkkkkkkkkkkkkkkkk
+[rampa]
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+....................
+[objetos]
+v1 vigi 7 5 2048 texto=Vigi:_camine_con_la_cruceta._L2_y_R2_giran_la_vista.
+v2 vigi 12 7 2048 texto=Vigi:_pulse_Equis_para_saltar._Manténgala_para_subir_más.
+p1 punto 9.5 12 0
+v3 vigi 7 13 2048 texto=Vigi:_un_foso._Corra_con_R1_y_salte_en_el_borde.
+p2 punto 9.5 19 0
+v4 vigi 12 20 2048 texto=Vigi:_salte_contra_el_muro_para_colgarse._Equis:_subir.
+p3 punto 9.5 27 0
+v5 vigi 7 28 2048 texto=Vigi:_muy_alto._Con_Cuadrado_empuje_el_cajón_hasta_el_borde_y_súbase.
+cajon1 cajon 10 28 0
+p4 punto 10 33 0 arriba=22
+v6 vigi 12 36 2048 texto=Vigi:_es_de_cartón,_pero_avisa._L1_quieto_en_un_arbusto_y_no_lo_verá.
+a1 arbusto 8 40 0
+a2 arbusto 11 42 0
+a3 arbusto 8 44 0
+p5 punto 10 45 0
+gal casillero 14 47 2048 aparato=galletas
+v7 vigi 12 46 2048 texto=Vigi:_tome_galletas._Con_Círculo_deje_una_cerca_del_mapache.
+v8 vigi 11 49 2048 texto=Vigi:_mientras_come,_Cuadrado_lo_carga._Llévelo_a_la_patrulla.
+m1 mapache 5 50 1024
+patrulla patrulla 15 51 3072
+cred credencial 17 33 0
+caja1 pila 2 4 0
+caja2 pila 17 12 1024
+t1 tambor 16 18 0
+t2 tambor 3 26 0
+c1 cono 6 14 0
+c2 cono 13 14 0
+mc montacargas 3 30 1024
+ta tarima 16 29 0
+f1 flores 4 8 0
+f2 flores 15 41 0
+f3 flores 4 44 0
+arb1 arbol -2 10 0 arriba=20
+arb2 arbol 22 20 0 arriba=20
+arb3 arbol -2 34 0 arriba=20
+arb4 arbol 22 46 0 arriba=20
+[tejon]
+puesto 4 41 1024 70
+puesto 4 41 2048 45
+puesto 4 41 1024 60
+puesto 4 41 2048 45
+[camaras]
+c1 10 2 36 0 330 Entrada
+c2 18 44 34 3300 360 Corral
